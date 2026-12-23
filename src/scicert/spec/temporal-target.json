@@ -1,0 +1,54 @@
+{
+  "format": "scicert-temporal-target-contract/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "profile": "single-exact-rational-axis-conversion/v1",
+  "certificate_format": "scicert-temporal-target-conversion/0.1",
+  "certificate_fields": [
+    "format",
+    "target",
+    "destination",
+    "converted"
+  ],
+  "target_fields": [
+    "id",
+    "kind",
+    "dimension",
+    "scale",
+    "axis",
+    "support",
+    "operator"
+  ],
+  "axis_fields": [
+    "convention_id",
+    "canonical_meaning",
+    "unit",
+    "direction",
+    "epoch_offset",
+    "source_digest"
+  ],
+  "canonical_meaning": "years-CE/v1",
+  "axis_units": [
+    "year",
+    "kiloyear"
+  ],
+  "axis_directions": [
+    "forward",
+    "reverse"
+  ],
+  "conversion": "Canonical CE support is epoch_offset + direction_sign * unit_scale * reading. Conversion recomputes destination readings from that exact-rational support, orders both endpoints, and preserves target kind, dimension, scale, structural identity and declared averaging operator.",
+  "native_replay": {
+    "module": "SciCert.General.TemporalTargetSource",
+    "original_byte_decoding": true,
+    "conversion_count": 1,
+    "maximum_source_bytes": 16384,
+    "host_only_verification": "NOT_DEFINED",
+    "host_fallback": false,
+    "sha256_target_identity_recomputed_by_lean": false
+  },
+  "not_established": [
+    "Chronology inference, arbitrary calendar systems or units beyond this bounded axis adapter.",
+    "Averaging integrals, physical calibration, empirical validity or realized target membership.",
+    "Mathematical or physical qualification, profile admission and production use."
+  ],
+  "production_admitted": false
+}

@@ -1,0 +1,7 @@
+{
+  "format": "scicert-thermoelastic-thermal-continuum-certificate/0.2",
+  "model": "two-way-p1-with-dual-continuum/v1",
+  "compatibility": "In addition to the 0.1 thermal checks, cellwise mechanical base loads integrate to the supplied vector nodal loads. The interface P1 extension used by C must make the mechanical body source constant on each cell. The full candidate displacement and Dirichlet trace are shared with the stress certificate.",
+  "results": "The verifier returns independent algebraic, frozen-source thermal continuum and frozen-source mechanical continuum error bounds. Thermal flux and symmetric mechanical stress are externally supplied and independently checked.",
+  "scope": "No total coupled-continuum error is asserted because cross-field continuum residual transport is not yet certified. No candidate correction or algebraic/continuous solve is performed."
+}

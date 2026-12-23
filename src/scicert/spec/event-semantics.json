@@ -1,0 +1,30 @@
+{
+  "format": "scicert-event-semantics/0.2",
+  "profile": "canonical-bernoulli-coverage/v1",
+  "success": "Good(theta,D) := forall trace : Procedure.Trace N q numerical, intervalLower(trace,D) <= theta*q and theta*q <= intervalUpper(trace,D)",
+  "failure": "Bad(theta,D) := exists trace : Procedure.Trace N q numerical, not (intervalLower(trace,D) <= theta*q and theta*q <= intervalUpper(trace,D))",
+  "quantifier_order": "forall theta, probability_D(Bad(theta,D)) <= delta; there is no probability over theta or numerical choices",
+  "trace_closure": {
+    "construction": "Procedure.diagonal(select).field(i,D) = select(D).field(i,D)",
+    "theorem": "SciCert.Procedure.simultaneous_of_uniform",
+    "reason": "A failing trace chosen separately for every D forms one valid total trace. Uniform coverage over these total traces therefore bounds the simultaneous failure event.",
+    "restriction": "This does not justify swapping forall trace and probability for an arbitrary family lacking diagonal closure."
+  },
+  "identity": [
+    "complete experiment reference",
+    "parameter_scope",
+    "conditioning",
+    "typed success predicate including procedure reference"
+  ],
+  "composition": {
+    "deduplication": "Only identical complete event references under identical experiment, scope and conditioning. Retain smallest proved upper bound.",
+    "joint_failure": "Probability(union Bad_i) <= min(1,sum delta_i); no independence premise.",
+    "success_inclusion": "Good_source subset Good_destination implies Bad_destination subset Bad_source. Transport the source upper bound to the destination.",
+    "risk_shortcuts_forbidden": [
+      "product formulas without an independence theorem",
+      "deduplication by label or equal numerical bounds",
+      "conditioning or retry selection without a registered theorem"
+    ]
+  },
+  "qualification_scope": "Principal experiment scopes are derived from the conclusion proposition, following typed experiment/procedure/event/certificate references. A nonempty witness must cover these scopes even through cut/event composition. Arbitrary semantic-world nonvacuity remains open."
+}

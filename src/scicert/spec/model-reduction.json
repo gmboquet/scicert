@@ -1,0 +1,32 @@
+{
+  "format": "scicert-model-reduction/0.1",
+  "profile": "reduction/v1",
+  "model": "Resolved affine dynamics x'=A*x+b and reduced dynamics z'=P*(A*Q*z+b), with exact P*Q=I checked entry by entry.",
+  "scheme": "Both resolved and reduced states advance by explicit Euler. Every submitted stage endpoint is recomputed from its predecessor and rejected unless its exact rational residual is zero.",
+  "error_dynamics": "For e=x-Q*z, the exact identity e'=A*e+(I-Q*P)*(A*Q*z+b) is checked against the piecewise-linear resolved and reduced trajectories. The affine defect at each stage is recomputed at both endpoints, which exactly bounds its linear interpolation.",
+  "accumulation": "The maximum absolute row sum of A supplies the max-norm Lipschitz constant. The recomputed endpoint defect and explicit roundoff channel enter a checked rational Grönwall recurrence. Observable enclosures use a checked max-norm Lipschitz bound for the supplied linear observable; bounds above accuracy_bound return OPEN.",
+  "quadratic_reaction_reduction": {
+    "library_entry": "scicert.numerics.model_reduction.verify_quadratic_reduction",
+    "language_entry": "dynamics.quadratic_reduction",
+    "request": "scicert-quadratic-reaction-reduction-request/1 adopts original model, aggregate prior and retained spread by SHA-256 and selects a conservative domain and maximum_mean_error. The prior and spread repeat their exact model identity. The spread repeats the exact prior state identity.",
+    "model": "Two homogeneous nonnegative cells advance one implicit quadratic reaction step with equal positive volume. The effective coefficient is duration times rate divided by volume squared. No parameter or horizon outside the original selected domain is admitted.",
+    "report": "scicert-quadratic-reaction-reduction-report/1 binds the selected request bytes and supplies mobile mass, product, mean concentration, closure center and radius, solver residual, mass radius and concentration radius. The verifier checks aggregate conservation and recomputes every reported term.",
+    "error": "The original spread s bounds the unresolved difference after the step. For coefficient c, the closure center and radius are both c*s^2/4. The solver residual plus this radius bounds both total mobile and product. Division by twice the volume bounds the mean-concentration error.",
+    "authority": "For this fixed reaction, the enclosure is conditional on the adopted assumptions about the actual law, aggregate masses and prior spread. Native, field and multi-stage qualification are separate."
+  },
+  "resources": {
+    "maximum_dimension": 8,
+    "maximum_stages": 512,
+    "maximum_gronwall_series_degree": 256,
+    "rational_input_max_bits": 4096
+  },
+  "not_established": [
+    "projection error at intermediate refinements",
+    "unresolved memory or general nonlinear closure",
+    "asymptotic convergence or empirical validation",
+    "event completeness",
+    "physical model qualification",
+    "production admission"
+  ],
+  "qualification_status": "NOT_QUALIFIED"
+}

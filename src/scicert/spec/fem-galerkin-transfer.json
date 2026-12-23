@@ -1,0 +1,31 @@
+{
+  "format": "scicert-fem-galerkin-transfer/0.1",
+  "profile": "fem-galerkin-transfer/v1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "input_fields": [
+    "format",
+    "functional_transfer",
+    "parent_free_vertices",
+    "child_free_vertices",
+    "parent_solution",
+    "child_solution",
+    "parent_target",
+    "child_target",
+    "parent_competitor",
+    "child_competitor"
+  ],
+  "trial_spaces": "Every Dirichlet-facet vertex is constrained. Solutions and competitors vanish at constrained vertices. A child vertex is free exactly when at least one nonzero coefficient in its global parent prolongation row refers to a free parent vertex; it is constrained only when every nonzero parent coefficient is constrained.",
+  "solution_correspondence": "Verify Ku=f at every free parent and child vertex using the independently assembled total functionals. Require child_solution=P parent_solution exactly.",
+  "target_scope": "Parent and child targets and competitors are independently submitted. A prolonged parent target is not assumed to satisfy the richer child space's projection equations.",
+  "best_approximation": "Verify A(target-solution)_i=0 on every free row via A target=f. These normal equations certify energy-seminorm best approximation to each submitted target from its homogeneous P1 trial space. Independently verify ||target-competitor||_A^2 = ||target-solution||_A^2 + ||solution-competitor||_A^2 for the submitted competitor.",
+  "scope": "Discrete submitted-target best approximation only. No unavailable continuum solution, convergence rate, physical source derivation, or production qualification is inferred.",
+  "not_established": [
+    "physical source-field, quadrature or acquisition derivation of submitted functionals",
+    "best approximation to an unavailable continuum PDE solution",
+    "approximation accuracy, convergence rates and asymptotic refinement families",
+    "physical domain adequacy and empirical validation",
+    "public original-byte native Galerkin-transfer replay",
+    "independent review, production admission and measured capacity"
+  ],
+  "qualification_status": "NOT_QUALIFIED"
+}

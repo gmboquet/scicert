@@ -1,0 +1,17 @@
+name = "scicert"
+version = "0.2.0"
+defaultTargets = ["SciCert"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+
+[[lean_lib]]
+name = "SciCert"
+srcDir = "../src/scicert/proofs"
+
+[[lean_lib]]
+name = "Examples"
+srcDir = "../src/scicert/proofs"

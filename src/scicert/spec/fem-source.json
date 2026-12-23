@@ -1,0 +1,76 @@
+{
+  "format": "scicert-fem-source-semantics/0.1",
+  "status": "EXPERIMENTAL_SOURCE_PROFILE_NOT_ADMITTED",
+  "profile": "fem-energy/v1",
+  "packet_format": "scicert-fem-energy-certificate/0.1",
+  "request_format": "scicert-fem-energy-claim/0.1",
+  "dimensions": [
+    2,
+    3
+  ],
+  "coordinate_system": "normalized-cartesian/v1",
+  "material": "positive exact-rational constant isotropic diffusion",
+  "load": "exact-rational cellwise constant",
+  "candidate": "source-node affine P1 with homogeneous Dirichlet boundary",
+  "original_model": [
+    "dimension",
+    "coordinate_system",
+    "points",
+    "cells",
+    "loads",
+    "diffusion"
+  ],
+  "original_candidate": [
+    "nodal_values"
+  ],
+  "witness": [
+    "geometry",
+    "gradients",
+    "conormals",
+    "flux_constants",
+    "flux_drifts",
+    "energy_radius"
+  ],
+  "geometry": [
+    "separations",
+    "mates",
+    "permutations",
+    "boundary_separations",
+    "slab"
+  ],
+  "plane": [
+    "normal",
+    "level"
+  ],
+  "slab": [
+    "lower",
+    "upper"
+  ],
+  "finite_checks": "Strict complete object fields and shapes, original source node indices, nonzero source cell determinants, rational separating planes, complete mate range/involution, facet-permutation range/bijection, actual source vertex matching, strict retained-facet exclusions, source slab vertices, forward-matrix gradients and Jacobian-scaled conormals, internal value/normal matching, whole-face nodal boundary zeros, RT0 source equilibrium and flux trace balance, and a nonnegative exact energy radius satisfying the complete physical residual-moment inequality.",
+  "model_independence": "The original finite model and candidate are independent of witness tables. SourceModel constructs a canonical actual mesh from a proved property of those original arrays; proof irrelevance establishes independence of the proof used. The domain, load, diffusion, candidate value and actual PDE target cannot be selected by a submitted flux, gradient or separation table. Source-valued Dirichlet states are unique.",
+  "meaning": "Claim.Holds requires a well-formed original model, correctly shaped original candidate, nonnegative requested radius, an actual Dirichlet state with exactly the source-defined L2 value, nonempty valid source slabs, and the actual fixed-model weak-solution energy-error bound for every valid slab. SourceWitness constructs all obligations from finite checks. No exact solution, desired function-space membership, desired value/gradient correspondence or error integral is a packet field.",
+  "byte_binding": "SourceWire uses the existing strict verified byte/JSON/number/field decoder independently for the original packet and separate requested claim. It proves model and candidate equality, finite witness validity and radius widening. OriginalCertificate.sound derives the actual requested PDE error, not a host parameter echo. Primitive byte capture remains in the host TCB; JSON-to-parameter interpretation is checked in Lean.",
+  "composition": "The requested radius must be at least the packet witness radius. The public common verification API dispatches this profile to its fixed owned generator and shared proof engine. A supplied native backend checks the original byte decoder, finite witness predicate, actual residual and majorant reports and final actual PDE conclusion. Without that backend the result is finite host replay only. Physical/policy qualification remains separate. The common proof-program fem-energy-source/v1 leaf retains this actual certificate and participates in conservative logical rules; see fem-proof-program.json. A realized FEM leaf is not a uniform numerical accuracy premise.",
+  "public_api": "scicert.api.verify(packet_bytes, requested_claim=request_bytes, proof_backend=approved_LeanInstallation, limits=Limits(...))",
+  "limits": {
+    "packet_and_request_max_bytes_each": 16384,
+    "generated_lean_max_bytes": 100000,
+    "rational_input_bits_max": 4096,
+    "source_node_index_max": 100000,
+    "source_mate_index_max": 1000000,
+    "wire_dimensions": [
+      2,
+      3
+    ],
+    "source_integer_tables": "Indices must also be in the actual decoded source ranges; modulo cannot admit out-of-range values.",
+    "byte_literal_elaboration": "Bounded 256-byte named declarations, combined by a balanced append tree; plain Nat literals map to UInt8 inside the kernel. No raised heartbeat limit."
+  },
+  "common_proof_program_fem_atom_established": true,
+  "producer_lean_execution_authorized": false,
+  "production_admitted": false,
+  "not_established": [
+    "Scientific physical unit/frame transport and independent physical-domain interpretation.",
+    "Variable/tensor materials, mixed/inhomogeneous boundaries, higher-order fields, geometry/quadrature/reconstruction errors, dual outputs, refinement and uniform FEM/solver/statistical families.",
+    "Actual solver execution conformance, experimental validation, independent production admission, default/large-input capacity and full-project completion."
+  ]
+}

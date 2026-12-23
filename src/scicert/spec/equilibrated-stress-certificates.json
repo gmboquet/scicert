@@ -1,0 +1,10 @@
+{
+  "format": "scicert-equilibrated-stress-certificate/0.1",
+  "model": "equilibrated-stress-p1-elasticity/v1",
+  "stress": "Each external stress is symmetric and affine on its simplex. The verifier checks div(stress)=-body_load, opposite traction vectors on interior facets and zero traction on homogeneous Neumann facets.",
+  "candidate": "The P1 vector displacement matches every supplied Dirichlet value. Every facet-connected component has a Dirichlet facet.",
+  "error_bound": "With R=stress-(2*mu*sym(grad(u_h))+lambda*div(u_h)*I), the elastic energy error squared is bounded by the exact integral of R_dev:R_dev/(2*mu)+trace(R)^2/(dimension*lambda+2*mu). Affine moments are integrated exactly.",
+  "scope": "Constant-free continuum elastic energy error with frozen cellwise constant body load. It is not a pointwise bound, a nonlinear-contact certificate or a coupled-continuum result.",
+  "facet_trace_geometry": "Use the shared exact physical facet conormal from sorted face coordinates: rotated edge in 2D or cross product in 3D, sign chosen away from the apex. Compare opposite traces at the same face scale; do not compare bare inverse-height barycentric gradients.",
+  "kernel_scope": "General face/normal/trace algebra is mechanized separately. Host checks do not establish independent full-packet decoding, mesh-to-Sobolev/H(div) interpretation, weak-solution existence or complete instance reliability."
+}

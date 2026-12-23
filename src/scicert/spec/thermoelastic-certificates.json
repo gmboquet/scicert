@@ -1,0 +1,17 @@
+{
+  "format": "scicert-thermoelastic-certificate/0.1",
+  "model": "one-way-discrete-thermoelastic/v1",
+  "equations": [
+    "A_T T = f_T",
+    "tau = I T",
+    "A_U U = f_U + C tau"
+  ],
+  "candidate": "The producer supplies temperature theta, interface temperature t and displacement u. The verifier independently evaluates r_T=f_T-A_T theta, r_I=I theta-t and r_U=f_U+C*t-A_U u in exact rational arithmetic.",
+  "stability": "Both square operators use the original symmetric diagonal-dominance certificate. Rectangular transfer/load norms are bounded by their checked Frobenius norms.",
+  "error_bounds": {
+    "temperature": "eta_T=r_T/s_T",
+    "interface": "eta_I=r_I+norm(I)*eta_T",
+    "displacement": "eta_U=(r_U+norm(C)*eta_I)/s_U"
+  },
+  "scope": "This certifies enclosures for the unique solution of one finite-dimensional, steady, one-way coupled thermoelastic weak system. It does not by itself certify continuum discretization, nonlinear contact, two-way coupling, transient dynamics, material-model adequacy or physical validation."
+}

@@ -1,0 +1,192 @@
+{
+  "format": "scicert-uq-certificate/0.1",
+  "interface": "I06",
+  "strict_modes": [
+    "forward/v2",
+    "continuous-posterior/v2",
+    "robust-global-dual/v2"
+  ],
+  "legacy_modes": {
+    "modes": [
+      "forward/v1",
+      "continuous-posterior/v1",
+      "robust-global-dual/v1"
+    ],
+    "status": "OPEN",
+    "reason": "The legacy profiles check premises and arithmetic but do not establish theorem/witness correspondence. They remain parseable for migration and never return BOUND_VERIFIED."
+  },
+  "common": {
+    "law": {
+      "family": "continuous-nonfinite/v1 or general-nonfinite/v1; finite-table/v1 is rejected",
+      "source_digest": "Exact input-law identity. A posterior prior_digest must equal this value.",
+      "model_premises": "Nonempty explicit distribution/model assumptions. These remain visible and are not discharged by sampling or a surrogate fit."
+    },
+    "channels": [
+      "distribution",
+      "sampling",
+      "discretization",
+      "solver",
+      "surrogate",
+      "numerical"
+    ],
+    "channel_semantics": "Every channel has an exact nonnegative rational bound and a basis, with a null bound for an unresolved obligation. The result's error_channels preserves each bound and its declared basis, alongside the separate input_law declaration and the existing channel_bounds projection. The sum is used conservatively without an independence assumption. Any null channel makes the result OPEN.",
+    "confidence": "statistical_risk + numerical_failure_risk = total_risk, with each in [0,1]. Addition is a conservative union bound. The result retains all three source values under confidence.",
+    "proof": "Each strict profile names SciCert.UQ.Transport, its theorem, and the exact source digest sha256:0a766c4520cf1815c72350056e6b2264c108d1b9b358591dad02836141d8284a. A changed theorem or digest is rejected."
+  },
+  "forward/v2": {
+    "theorem": "SciCert.UQ.forward_affine_pushforward_enclosure",
+    "parameters": {
+      "domain": "compact-real-interval/v1 with ordered exact rational lower and upper endpoints",
+      "exact_output": "Affine slope and intercept. Endpoint evaluation gives the exact model enclosure for either slope sign.",
+      "computed_enclosure": "Checked enclosure of the computed output.",
+      "certified_enclosure": "Must equal [computed_lower - sum(channels), computed_upper + sum(channels)] and contain the exact affine model enclosure.",
+      "pushforward_digest": "Identity of the source-bound pushforward derivation; it is not a substitute for the enclosure checks."
+    },
+    "effect": "For any probability law on the compact-interval subtype, the exact affine pushforward assigns mass one to the certified enclosure.",
+    "profile_bound": "Maximum absolute exact model-enclosure endpoint.",
+    "end_to_end_bound": "Maximum absolute certified-enclosure endpoint. Channels expand the interval once, not once per model evaluation."
+  },
+  "continuous-posterior/v2": {
+    "theorems": [
+      "SciCert.UQ.normalizedPosterior_isProbability",
+      "SciCert.UQ.normalizedPosterior_absolutelyContinuous",
+      "SciCert.UQ.integral_normalizedPosterior",
+      "SciCert.UQ.posterior_expectation_transport_with_errors"
+    ],
+    "parameters": {
+      "domain": "Declared compact real parameter support; no finite enumeration is used by the theorem.",
+      "prior_digest": "Must equal law.source_digest.",
+      "likelihood_digest": "Exact likelihood identity, distinct from sampler diagnostics.",
+      "normalizers": "exact_normalizer and approximate_normalizer are positive and at least normalizer_lower, which is strictly positive.",
+      "likelihood_error": "Bounds |exact_normalizer - approximate_normalizer|.",
+      "test_bound": "Nonnegative bound M satisfying |exact_unnormalized_expectation - approximate_unnormalized_expectation| <= M * likelihood_error and |approximate_unnormalized_expectation| <= M * approximate_normalizer.",
+      "approximation_error": "Separate posterior approximation/computation error.",
+      "sampler_diagnostics": "Retained diagnostics only; an ESS or successful sampler status is not a coverage certificate."
+    },
+    "normalization": "For integrable nonnegative likelihood ell with integral Z > 0, normalizedPosterior prior ell Z is a probability measure and is absolutely continuous with respect to prior. Its test expectation is the unnormalized test moment divided by Z.",
+    "transport_formula": "mathematical = 2 * test_bound * likelihood_error / normalizer_lower; profile_bound = mathematical + approximation_error; end_to_end_bound = profile_bound + sum(channels). The submitted end_to_end_bound must equal this exact rational value.",
+    "result": "posterior_transport retains the prior and likelihood identities, the checked normalizers and lower bound, likelihood error, test bound, and approximation error. The original certificate carries sampler_diagnostics separately from these checked values.",
+    "scope": "The host checks the scalar moment premises of the general measure theorem. Establishing those moments from a concrete scientific prior/likelihood/quadrature remains a source-bound obligation; the numeric fields alone are not empirical evidence."
+  },
+  "robust-global-dual/v2": {
+    "theorem": "SciCert.UQ.global_affine_dual_upper",
+    "parameters": {
+      "domain": "A compact real interval [a,b].",
+      "objective": "Three exact rational coefficients [c0,c1,c2] denoting c0 + c1*x + c2*x^2.",
+      "moment": "Two exact rational coefficients [m0,m1] denoting m0 + m1*x.",
+      "dual": "Affine intercept and slope.",
+      "primal_point": "Must lie in the interval, have moment equal to moment_target, and have feasible_value exactly equal to the objective there.",
+      "dual_bound": "Must equal intercept + slope * moment_target.",
+      "duality_gap": "Must equal dual_bound - feasible_value and be nonnegative.",
+      "end_to_end_upper": "Must equal dual_bound + sum(channels).",
+      "scope": "Must be global."
+    },
+    "global_feasibility": "The residual dual_intercept + dual_slope*moment(x) - objective(x) must be nonnegative on the entire interval, where moment(x)=m0+m1*x. Exact rational arithmetic checks both endpoints and, for a convex residual, its interior vertex when present. Endpoint-only acceptance and local optima are rejected.",
+    "result": "robust_dual retains the checked domain, witness digest, moment target, feasible primal point and dual bound. residual_minimum records an exact minimizing point and value computed by the host.",
+    "theorem_effect": "For every probability law with integrable objective/moment and the fixed moment expectation, the objective expectation is at most the affine dual value. The feasible primal value gives the other side of the explicit gap."
+  },
+  "original_byte_source_adapter": {
+    "entrypoint": "scicert.evidence.uq_certificates.verify_uq_source",
+    "source": "Original bytes of scicert-uq-certificate/0.1. Only forward/v2, continuous-posterior/v2 and robust-global-dual/v2 are accepted; legacy modes are rejected.",
+    "request_format": "scicert-uq-request/0.2",
+    "request_fields": {
+      "source": "Raw SHA-256 of the exact certificate bytes, including insignificant JSON whitespace and key order.",
+      "mode": "Must equal the certificate mode.",
+      "end_to_end_upper": "Nonnegative requested upper bound. A BOUND_VERIFIED result must not exceed it.",
+      "total_risk_upper": "Requested risk ceiling in [0,1]. A BOUND_VERIFIED result must not exceed it.",
+      "required_channels": "Exactly distribution, sampling, discretization, solver, surrogate and numerical in sorted order."
+    },
+    "artifact_format": "scicert-uq-source-artifact/0.2",
+    "artifact_fields": {
+      "kind": "input-law/v2 for every mode, plus pushforward/v2, likelihood/v2 or dual-witness/v2 according to the mode.",
+      "origin": "synthetic-fixture, empirical-declaration or retained-producer. Origin does not confer authority.",
+      "assumptions": "Nonempty unique explicit mathematical/empirical assumptions retained in the result.",
+      "qualification": "Must be NOT_QUALIFIED; producer claims cannot self-upgrade authority.",
+      "projection": "Exact source declaration of the corresponding certificate fields. Input law binds family/model premises; pushforward binds law/domain/output/computed enclosure; likelihood binds prior/domain/normalizers/unnormalized moments; dual witness binds law/domain/objective/moment/dual."
+    },
+    "attachments": "A digest-keyed mapping of original artifact bytes. Every referenced artifact must be present, hash to its key and have the expected kind and projection.",
+    "result": "Adds source_sha256, request_sha256, resolved artifact identities/assumptions and requested ceilings to the ordinary /v2 result. Unresolved channels remain OPEN.",
+    "authority": "HOST_ORIGINAL_BYTE_IDENTITY_AND_DECLARATION_PROJECTION only; kernel_checked=false and source mathematical, empirical and physical premises remain unestablished. This is not native original-byte decoding or source admission."
+  },
+  "native_forward_replay": {
+    "entrypoint": "scicert.evidence.uq_certificates.replay_uq_forward_source",
+    "mode": "forward/v2 only at this entrypoint. continuous-posterior/v2 and robust-global-dual/v2 have separate owned replay entrypoints. Legacy modes remain rejected by the strict source adapter.",
+    "method_module": "SciCert.UQ.ForwardSource",
+    "confidence_module": "SciCert.UQ.ConfidenceComposition",
+    "confidence_source_digest": "sha256:559ee2120170627d87702968699eaaf9888ceca424752840c8d5d43ea52fcca6",
+    "joint_failure_premise": "The two adopted marginal failure ceilings hold on the same probability space. The sum then bounds the union for arbitrary overlap.",
+    "method_source_digest": "sha256:ae8cd3fff34d588fc39ba82c14013680009e2fdb167069c8d45af55b9bee84b4",
+    "transport_source_digest": "sha256:0a766c4520cf1815c72350056e6b2264c108d1b9b358591dad02836141d8284a",
+    "original_documents": "The per-input owned Lean proof independently decodes the exact source, request, input-law artifact and pushforward artifact byte arrays, checks both declaration projections and proves all numeric guards and request ceilings.",
+    "raw_identity_boundary": "Lean does not compute SHA-256. Python independently recomputes raw SHA-256 for all four documents and checks the request source identity and both attachment identities before and after compilation. native_raw_sha256_computed=false and host_raw_sha256_binding_in_tcb=true make this combined binding explicit.",
+    "numeric_scope": "All six channels must have resolved nonnegative rational radii. Their exact sum expands the computed enclosure once; the exact affine endpoint enclosure, requested end-to-end ceiling and additive statistical/numerical risk ceiling are checked. Null channels are never coerced to zero and reject with UQ_NATIVE_UNRESOLVED_CHANNELS.",
+    "theorem_effect": "For every probability measure on the declared compact-real-interval subtype, the exact affine pushforward assigns mass one to the certified enclosure. This is a non-finite measure-theoretic conclusion, not a finite-table or empirical qualification.",
+    "resource_bound": "Each of the four original documents is limited to 65536 bytes and the shared input parser/arithmetic limits; generated proof source and the pinned environment retain the common owned-kernel limits.",
+    "audits": "19 method declarations and 16 per-input declarations are printed and restricted to propext, Classical.choice and Quot.sound.",
+    "qualification": "Native replay establishes original-byte decoding, declaration projection and the bounded mathematical forward theorem only. Source mathematical premises, empirical qualification, physical qualification, production admission, general continuous uncertainty quantification remain unestablished."
+  },
+  "affine_posterior_realization": {
+    "artifact_format": "scicert-uq-affine-likelihood-source-artifact/1",
+    "profile": "continuous-posterior/v2",
+    "original_inputs": "The original likelihood artifact includes its existing integral projection plus the uniform prior identifier, exact and approximate affine likelihoods, affine observable and computed value. The input-law declaration includes the same prior identifier.",
+    "check": "For the declared nondegenerate compact interval, derive both normalizers and both unnormalized moments from the original affine functions. Require nonnegative likelihoods everywhere on the interval and check the original computed value against the approximate normalized expectation and its resolved error budget.",
+    "native_module": "SciCert.UQ.AffinePosteriorRealization",
+    "native_source_digest": "sha256:9b0bc09c7c6cabe82af69d4287bb5314d41afe5138b1ffe74501434c7970e371",
+    "native_theorem": "SciCert.UQPosteriorInput.original_affine_application",
+    "qualification": "The adopted input law and coefficients are explicit model premises."
+  },
+  "native_posterior_replay": {
+    "entrypoint": "scicert.evidence.uq_certificates.replay_uq_posterior_source",
+    "mode": "continuous-posterior/v2 only. robust-global-dual/v2 remains natively unsupported at this entrypoint and rejects with UNSUPPORTED_UQ_NATIVE_MODE; it has a separate owned replay entrypoint. Legacy modes remain rejected by the strict source adapter.",
+    "method_module": "SciCert.UQ.PosteriorSource",
+    "method_source_digest": "sha256:6fb32884c5cb9a0172972a5ae19919625f3357292d2a461799acf1aab85a7ae9",
+    "transport_source_digest": "sha256:0a766c4520cf1815c72350056e6b2264c108d1b9b358591dad02836141d8284a",
+    "original_documents": "The per-input owned Lean proof independently decodes the exact source, request, input-law artifact and likelihood artifact byte arrays. It binds raw source identity to the request, binds the same raw input-law identity to law.source_digest and profile.prior_digest, binds the raw likelihood identity to profile.likelihood_digest, and checks both exact declaration projections and all numeric guards and request ceilings.",
+    "raw_identity_boundary": "Lean does not compute SHA-256. Python independently recomputes raw SHA-256 for all four documents before and after compilation and checks the request source identity and both attachment identities. native_raw_sha256_computed=false and host_raw_sha256_binding_in_tcb=true make this combined binding explicit.",
+    "numeric_scope": "All six channels must have resolved nonnegative rational radii and are summed exactly once. normalizer_lower is strictly positive and no greater than either normalizer; normalizer/moment gaps, test bounds, approximation error, exact end-to-end composition, exact and approximate posterior expectations, requested end-to-end ceiling and additive risk ceiling are checked. Null channels reject with UQ_NATIVE_UNRESOLVED_CHANNELS.",
+    "theorem_effect": "For an arbitrary probability prior on the declared compact-interval subtype and arbitrary exact/approximate likelihood and test functions, given explicit measurability, nonnegativity, normalizer-integral and moment identities and a declared approximate-posterior computed gap, the exact normalized-posterior expectation differs from that computed value by at most end_to_end_bound. This invokes SciCert.UQ.posterior_expectation_transport_with_errors with approximationError=profile.approximation_error and numericalError=sum(channels).",
+    "sampler_diagnostics": "The native decoder requires an object but never uses it as evidence. ESS, sampler success and retained diagnostics do not discharge any theorem premise or establish empirical qualification.",
+    "resource_bound": "Each of the four original documents is limited to 65536 bytes and the shared input parser/arithmetic limits; generated proof source and the pinned environment retain the common owned-kernel limits.",
+    "audits": "22 method declarations and 17 per-input declarations are printed and restricted to propext, Classical.choice and Quot.sound.",
+    "qualification": "Native replay establishes original-byte decoding, declaration projection and the bounded mathematical posterior theorem only. Compact support is a type premise; actual prior/likelihood/test measurability, nonnegativity, integrals, moments and computed gaps remain premises. Source authentication, empirical/physical qualification, production admission, general continuous uncertainty quantification remain unestablished."
+  },
+  "native_robust_replay": {
+    "entrypoint": "scicert.evidence.uq_certificates.replay_uq_robust_source",
+    "mode": "robust-global-dual/v2 only at this entrypoint; forward/v2 and continuous-posterior/v2 have their own owned replay entrypoints. Legacy modes remain rejected by the strict source adapter.",
+    "method_module": "SciCert.UQ.RobustSource",
+    "method_source_digest": "sha256:dd862c77de94d180efbff1c2b0297c5c56a0a71938802cd2071b78ac533a1bff",
+    "transport_source_digest": "sha256:0a766c4520cf1815c72350056e6b2264c108d1b9b358591dad02836141d8284a",
+    "original_documents": "The per-input owned Lean proof independently decodes the exact source, request, input-law artifact and dual-witness artifact byte arrays. It binds raw source identity to the request, raw input-law identity to law.source_digest, raw dual-witness identity to profile.dual_witness_digest, and checks both exact declaration projections and all numeric guards and request ceilings.",
+    "raw_identity_boundary": "Lean does not compute SHA-256. Python independently recomputes raw SHA-256 for all four documents before and after compilation and checks the request source identity and both attachment identities. native_raw_sha256_computed=false and host_raw_sha256_binding_in_tcb=true make this combined binding explicit.",
+    "numeric_scope": "All six channels must have resolved nonnegative rational radii and are summed exactly once. The corrected residual is dual_intercept + dual_slope*moment(x) - objective(x), including a non-identity affine moment. Whole-interval endpoint and interior-vertex feasibility, compact support, primal moment/objective, dual value, nonnegative exact gap, end-to-end composition, requested end-to-end ceiling and additive risk ceiling are checked. Literal scope=global is required; null channels reject with UQ_NATIVE_UNRESOLVED_CHANNELS.",
+    "theorem_effect": "For every probability law on the declared compact-interval subtype, given objective and moment integrability and the fixed law-moment expectation identity, the polynomial objective expectation is at most end_to_end_upper. Primal support, moment/objective values, dual value and nonnegative exact duality gap are also concluded. These law premises are not inferred from the bytes.",
+    "resource_bound": "Each of the four original documents is limited to 65536 bytes and the shared input parser/arithmetic limits; generated proof source and the pinned environment retain the common owned-kernel limits. Transport, ForwardSource and RobustSource are pinned in one source-bound reusable library cohort.",
+    "audits": "23 method declarations and 16 per-input declarations are printed and restricted to propext, Classical.choice and Quot.sound.",
+    "qualification": "Native replay establishes original-byte decoding, declaration projection and the bounded mathematical robust theorem only. Objective/moment integrability and the fixed law-moment identity remain explicit premises. Source mathematical premises, empirical/physical qualification, production admission, general continuous uncertainty quantification remain unestablished."
+  },
+  "polynomial_moment_ouq": {
+    "profile": "polynomial-moment-ouq/v1",
+    "certificate_format": "scicert-polynomial-ouq-certificate/1",
+    "model_format": "scicert-polynomial-ouq-model/1",
+    "request_format": "scicert-polynomial-ouq-request/1",
+    "model": "A compact box of one to three real coordinates. The objective has a registered reference coordinate type. Each rational moment polynomial has a closed expectation interval. The objective and moments have total degree at most four.",
+    "primal": "Positive rational atom masses sum to one. Every point is in the box and every computed expectation satisfies its original moment band. The actual objective expectation is a lower bound for the supremum.",
+    "dual": "Add an intercept to the moment polynomials weighted by signed rational multipliers. Derive the full Cartesian partition from sorted interior cuts and the original box. Certify nonnegative dual-minus-objective through exact tensor Bernstein bounds on every cell. Use the upper moment endpoint for a nonnegative multiplier and the lower endpoint for a negative multiplier.",
+    "scope": "All probability laws supported by the original box and satisfying all moment bands. Equal primal and dual values establish attainment of the supremum.",
+    "request": "The separate original request binds the raw model SHA-256, full objective type, maximum upper bound and maximum gap. Upper bound certification and satisfaction of the requested limits are reported separately.",
+    "unresolved": "A negative Bernstein lower bound leaves the global bound open unless exact evaluation provides a violating point. Only a complete certified partition supplies a global upper bound.",
+    "assurance": "Model-conditional host verification of original bytes. Native replay, physical model adequacy and release qualification remain open."
+  },
+  "adversarial_rejections": [
+    "zero normalizer or normalizer_lower above either normalizer",
+    "changed prior/likelihood identity or inconsistent normalizer/moment transport",
+    "wrong theorem name or transport-source digest",
+    "missing channel, negative radius, or claimed end-to-end bound that drops a channel",
+    "primal point outside support, wrong primal moment/objective, or wrong dual value/gap",
+    "dual residual negative only in the interval interior",
+    "local scope substituted for a global witness",
+    "finite-table law substituted for a non-finite law",
+    "statistical and numerical risks multiplied or otherwise not added exactly"
+  ],
+  "qualification": "Host arithmetic and native theorem checks are development evidence only. They do not qualify a scientific prior/likelihood, a sampler, an arbitrary optimization problem, a physical model, or a complete uncertainty analysis. Independent review and installed/source-bound qualification remain separate."
+}

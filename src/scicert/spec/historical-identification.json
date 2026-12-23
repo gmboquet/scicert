@@ -1,0 +1,52 @@
+{
+  "format": "scicert-historical-identification/0.1",
+  "profile": "historical-identification/v1",
+  "scope": "Bounded exact-rational identification of historical target and mechanism sets from observation-equivalent robust histories and independent discriminating observations. This profile recomputes compatible-world and identified-set conclusions; it does not establish empirical history selection or real-world causation.",
+  "composition": "The nested historical-uq/v1 certificate is fully reverified, including its chronology, competing uplift/forcing/preservation histories, numerical/structural errors and held-out proxy. Each identified world binds a unique nested history and separate chronology, physics, observation and sampling premise digests. The roster must include every nested history compatible with the baseline observation.",
+  "baseline_equivalence": "At least two baseline-compatible worlds with different mechanisms are required. Their nested held-out predictions must be compatible with the same historical observation and their declared positive baseline observable likelihoods must be exactly equal. Best fit, temporal precedence or synchronized curves cannot select a mechanism.",
+  "discriminating_observations": "Every constraint is source-bound, independent-of-candidate/v1 and carries an exclusion-assumption digest. Its source identity must be disjoint from the nested historical inverse, held-out and chronology-withheld observation sources, so already-consumed evidence cannot be relabelled as an additional independent constraint. Each world supplies a sourced prediction interval. A world is excluded only by non-overlap with an independent observation interval; all exclusions remain listed. Equivalent constraint order is canonicalized and cannot change the identified set.",
+  "canonical_units": "Target values, observed values and prediction values use canonical = raw * unit_scale + unit_offset with a positive rational scale. Observation and prediction errors are multiplied by the same scale. Display-unit changes therefore preserve compatibility and canonical identified conclusions.",
+  "identified_conclusions": "The result recomputes baseline worlds, retained worlds, the full identified target-value set and enclosure, and retained mechanisms. Multiple mechanisms require abstention even if their target values coincide. A singleton mechanism permits only model-conditional-mechanism/v1. An empty retained class returns OPEN/WORLD_CLASS_EMPTY with no target enclosure and cannot produce vacuous qualification.",
+  "causal_authority": "The default causal authority is not-established. model-conditional-intervention/v1 additionally requires a singleton retained mechanism, intervention-identification/v1 and explicit exclusion of chronology, preservation and common-forcing confounders. Even then empirical causal identification remains false; no observational fit or numerical certificate alone establishes causation.",
+  "claims": "Submitted baseline/retained world sets, target enclosure, mechanism selection, target identification and causal authority reject on mismatch. Source and assumption digests retain but do not prove their scientific premises.",
+  "joint_lipschitz_discrepancy": {
+    "profile": "joint-lipschitz-discrepancy/v1",
+    "model_format": "scicert-joint-discrepancy-model/1",
+    "request_format": "scicert-joint-discrepancy-request/1",
+    "reading_format": "scicert-joint-discrepancy-reading/1",
+    "law": "For each declared history the response at each registered scalar regime equals its nominal center plus a bounded numerical freedom and one shared Lipschitz discrepancy function. Each instrument has one bounded additive bias for all readings. Coordinates and quantities use registered reference types.",
+    "calibration_groups": "The original model may declare calibration_groups from group IDs to common_bias bands and member instrument lists. Each instrument can belong to one group. Readings from group members add the same group offset to the instrument's own residual bias. Readings from other instruments use only their own bias. The model supplies the membership and interval premises, and the result retains the exact group roster and its common bias coordinates in endpoint and exclusion evidence.",
+    "request": "An independent original request binds the original model, target site, full target type and disjoint calibration and confirmation reading identities. Use at least one calibration reading. Every reading is decoded and rehashed from its original bytes.",
+    "method": "Build the common affine rows from nominal numerical intervals, adjacent discrepancy differences, instrument bias bands and original reading intervals. Piecewise-linear interpolation of feasible discrepancy values gives a Lipschitz function of the declared constant. Exact polytope projection gives attained endpoints or a checked contradiction for each history.",
+    "result": "Retain the union of closed target components for calibration alone and separately after conditioning on confirmation. Preserve feasible endpoint witnesses and the support of every exclusion. Empty classes stay open and multiple compatible mechanisms require abstention.",
+    "assurance": "Host-checked model-conditional results. Empirical stability, prospective issuance, acquisition provenance, causal authority, native replay and qualification remain open."
+  },
+  "resources": {
+    "maximum_worlds": 64,
+    "maximum_constraints": 64,
+    "rational_input_max_bits": 4096
+  },
+  "not_established": [
+    "independent scientific acceptance of historical identification",
+    "empirical history selection, validation or causal identification",
+    "actual-study sampling or acquisition",
+    "completeness of the declared historical world class",
+    "general continuous posterior or non-interval identification",
+    "native original-byte profile replay",
+    "physical or production qualification"
+  ],
+  "qualification_status": "NOT_QUALIFIED",
+  "finite_mechanism_attribution": {
+    "entry_point": "scicert.evidence.historical_identification.verify_finite_historical_worlds",
+    "request": "The mechanism-attribution claim in scicert-finite-historical-world-request/2 selects one original attribution plan and change record, the mechanism, the original intervention design and the signed exact effect.",
+    "plan": "scicert-finite-historical-mechanism-plan/1 binds the original study, target coordinate, graph, intervention design, transport premise, measurement operator and every post-fit baseline world's prediction. Recompute the predictions from the same checked operator and use the held-out reading to exclude at least one compatible rival, with only the selected mechanism surviving.",
+    "change": "scicert-finite-historical-mechanism-change/1 binds the exact plan and two distinct original measurement acquisitions. The ordered before and after samples must match both the original chronology and the design control and treated outcomes in every surviving world. The nonzero signed change must equal the checked controlled contrast.",
+    "authority": "Attribution is conditional on the finite model, acquisition and intervention premises. Validity of the scientific premises, prospective custody, empirical causation and native admission require separate evidence."
+  },
+  "adopted_discriminator_originals": {
+    "entry_point": "scicert.evidence.historical_identification.verify_selected_historical_identification",
+    "selection": "scicert-historical-identification-warrant-request/1 selects the exact original candidate and every adopted discrimination role.",
+    "measurement": "Each original measured value and error, acquisition, per-world prediction and interval-disjointness warrant uses the original model and target.",
+    "boundary": "The finite closed-interval arithmetic retains compatible targets and ambiguous mechanisms under the adopted source declarations. Independent acquisition, world validity, intervention evidence and physical qualification retain their own obligations."
+  }
+}

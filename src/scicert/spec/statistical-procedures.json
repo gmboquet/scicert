@@ -1,0 +1,165 @@
+{
+  "format": "scicert-statistical-procedure/0.1",
+  "methods": ["bounded-real-iid/v1", "filtration-sequential/v1", "declared-dependence/v1", "exchangeable-split-conformal/v1", "supported-rare-event/v1", "measurable-joint-calibration/v1"],
+  "law": "A real-valued measurable law family with explicit parameter space, nonempty-class witness and actual-study sampling status; finite toy histories are not a substitute.",
+  "coverage": "A genuine theorem profile must derive coverage over the declared laws/parameters/executions. Legacy methods validate record shape and risk arithmetic and return coverage NOT_ESTABLISHED; opaque premise digests do not establish coverage. measurable-joint-calibration/v1 reverifies an exact embedded adaptive-composition document and exposes model-conditional joint coverage with native replay still required. The separate scicert-bounded-iid/0.1 profile constructs an exact numerical witness and supports actual per-input kernel checking for bounded independent common-mean observations.",
+  "risk": "Statistical, numerical, execution-failure and optional-selection allocations are simultaneous and sum to the declared total; no product or repeated spending is inferred. The joint-calibration method requires statistical risk to equal adaptive prediction risk, numerical risk to be zero, failure and selection allocations to equal their adaptive channels, and total risk to complement the recomputed joint coverage bound.",
+  "joint_procedure_integration": "The procedure source digest must equal the canonical embedded adaptive document digest, and its theorem profile must be SciCert.Statistics.AdaptiveComposition.stopped_selected_failure_coverage. General law parameter space and study sampling must match the adaptive measurable law, stopping must be filtration-valid, selection identities must match exactly, and numerical failure must be declared. This composition remains OPEN with empirical risk and realized target membership unestablished.",
+  "reports": "A realized report exposes endpoints and procedure coverage only. Membership of a fixed realized target requires separate evidence.",
+  "qualification": "Contract checks and generic source theorems are development evidence. Kernel audit, actual-study sampling evidence and independent statistical review remain separate.",
+  "original_study": {
+    "format": "scicert-original-statistical-study/1",
+    "entry_point": "scicert.evidence.statistical_study.prepare_original_statistical_study",
+    "selection": "Use an independently adopted request digest and raw SourceIndex references with byte counts.",
+    "law": "Bind the sample space, parameterized law, observation and target originals, and check a named rational point in the selected closed real coordinate box.",
+    "conditioning": "Use a single unconditional scope or a selected measurable event with a positive-mass warrant on the same law and the exact selected conditional analysis law. All charges bind the same conditioning scope.",
+    "execution": "Select the input contract, exact-reference or numerical-enclosure semantics, terminal failure or conservative fallback, stopping rule and optional selection roster.",
+    "risk": "Bind separate original sampling, numerical, execution-failure and selection warrants to the adopted law, procedure, execution and conditioning. The prepared lower bound complements the additive risk sum, conditional on formal and scientific premises.",
+    "status": "Preparation only. Measurability, law interpretation, warrants, fallback and numerical validity, empirical sampling and realized membership require separate evidence."
+  },
+  "original_method_intake": {
+    "format": "scicert-registered-statistical-family-preparation/1",
+    "entry_point": "scicert.evidence.statistical_family_intake.prepare_registered_statistical_family",
+    "selection": "Use the method request index and theorem role in the independently adopted study, and preserve the original report identity.",
+    "scope": "Check the method report's law, typed output and registered stopping rule where those fields are carried by the method format, and cap its failure bound at the study's sampling allocation. A bounded-iid claim quantifies over its explicit law premises and requires per-study correspondence.",
+    "intake": "GEOLEAN-IN-W44-A01",
+    "status": "Preparation only. The proof, scoped compiler and import evidence, candidate-specific law correspondence and independent approval remain required."
+  },
+  "checkpoint_campaign_intake": {
+    "request": "geolean-checkpoint-campaign-request/1",
+    "report": "geolean-checkpoint-campaign-report/1",
+    "entry_point": "scicert.evidence.checkpoint_campaign_intake.prepare_original_checkpoint_campaign",
+    "w49_capture": {
+      "format": "scicert-w49-checkpoint-capture/1",
+      "entry_point": "scicert.campaign.checkpoint_campaign.prepare_recorded_checkpoint_campaign",
+      "authority": "An independently adopted capture pins the request, report, shared-risk coordinator and exact campaign lineage heads. Compare all recorded tickets, original comparisons and source-family holdout inventories against those authorities. The original journal and capture must name the same first exposure sequence as the verified lineage head. A completed outcome must name the exact selected exposed cases and match the independently signed evaluation and decision.",
+      "scope": "The native ticket and capture pin describe the adopted prefix. Completeness across external stores, conditional validity on the actual prior history and scientific identification of independent physical blocks require separate evidence."
+    },
+    "w49_charge_preservation": {
+      "format": "scicert-w49-checkpoint-charge-preservation/1",
+      "entry_point": "scicert.campaign.checkpoint_campaign.prepare_recorded_checkpoint_charge_preservation",
+      "selected_issuance_contrast": {
+        "format": "scicert-w49-checkpoint-charge-selection/1",
+        "entry_point": "scicert.campaign.checkpoint_campaign.prepare_selected_checkpoint_charge_preservation",
+        "result": "scicert-w49-selected-checkpoint-charge-preparation/1",
+        "roles": "An independently adopted selection digest pins the original request and the issued and declined report/capture pairs. All five roles have distinct raw digests. The issued original must select a current signed promotion, and the declined original must select no reservation. Both preserve the exact same declared risk and exposure history."
+      },
+      "proof_input_publication": {
+        "format": "scicert-w49-checkpoint-charge-proof-inputs/1",
+        "entry_point": "scicert.evidence.checkpoint_charge_publication.publish_checkpoint_charge_proof_inputs",
+        "scope": "Retain the adopted selection, exact request and both report/capture pairs, the host preparation and the generated Lean source under the selected candidate. Both original reports use the same wire limits. The generated checks compare the ordered reservation identities and dispositions, charged risk and each issuance decision. Current GeoLean replay and independent review remain required."
+      },
+      "proof_return": {
+        "format": "scicert-w49-checkpoint-charge-geolean-handoff/1",
+        "selection_format": "scicert-w49-checkpoint-charge-geolean-selection/1",
+        "entry_point": "scicert.evidence.checkpoint_charge_geolean_intake.review_checkpoint_charge_return",
+        "scope": "Rebuild the package from the adopted original requests and retained authenticated stores under the selected candidate. Authenticate the exact publication and proof return with separate producer and review keys. Check the selected compiler, imported source and object identities, generated object and unique named axiom audit. The authenticated replay applies to the declared journal and carries no coverage of outside history."
+      },
+      "release_host_approval": {
+        "format": "scicert-w49-checkpoint-charge-approval/1",
+        "scope": "The release host independently selects the approval digest and exact return selection, risk snapshot, campaign worker snapshots, and original input and proof rosters. Replay uses disposable copies of the protected stores and retains their digest identities. Independent controls for conflicting recorder identities, aliases and chronology remain required for independent release review.",
+        "recorder_chronology": "Optional independently anchored terminal inventories use each exact shared-risk ticket as the canonical recorder run. Bind a completed or failed recorder outcome to the original outcome named by both reports. The witnessed registration time lies between the signed risk allocation and any signed exposure times. The witnessed outcome time is no earlier than the selected worker exposures and decision. Report unwitnessed reservations explicitly and preserve their charge.",
+        "administrative_dispositions": "Optional independent signed scicert-w49-checkpoint-administrative-disposition/1 originals bind a selected ticket, campaign, checkpoint protocol and administrative action to the same outcome original in both reports. Check withholding against the selected worker records, withdrawal against durable ancestry, and rollback against the prior signed promotion and exact retained rollback authorization and history. Keep each reservation charged.",
+        "recorder_conflict_controls": "Select an admitted sealed audit head and separately retain its forged-signature, conflicting-alias and retimed-outcome snapshot controls. Replay against identical positive roster, chronology, outcome and expected-head originals. Require the named rejection for each control and check an extra recorder, displaced head and omitted outcome with the fixed consumer. Independent review requires the approved verifier-owned return, these observed refusals and coverage of all declared terminal and administrative reservations. Pending reservations retain their charge, and activity outside the declared scope stays unknown."
+      },
+      "intake": "GEOLEAN-IN-W49-A04",
+      "theorem": "GeoLean.RecordedRun.checkpoint_replays_preserve_declared_charge",
+      "authority": "The host selects the exact original request and two report/capture pairs. Each capture is independently digest-pinned and binds its own report to the same selected risk and exposure history.",
+      "scope": "Prepare equal ordered reservation/disposition receipts and charged risk over the verified declared journal. Keep issuance separate. The exact original-bound theorem and independent coverage beyond the selected histories remain open."
+    },
+    "scope": "Check the selected original journal and material identities, whole-block roster, ordered irreversible reservations, exposure chronology, complete dispositions and exact risk. Declining issuance preserves every charge.",
+    "intake": "GEOLEAN-IN-W44-RSI01",
+    "status": "Preparation only. The candidate-bound proof, independent original custody and prior-history validity remain required."
+  },
+  "coupled_coverage_intake": {
+    "adoption": "scicert-e2e-coupled-coverage-adoption/1",
+    "manifest": "geolean-coupled-witnessed-coverage-handoff/1",
+    "availability": "External contract only. This distribution includes no implementation.",
+    "scope": "Prepare the independently selected study, checker cohort, exact execution and procedure, sampler and authenticated campaign release pins before the protected statistical documents are opened.",
+    "intake": "GEOLEAN-IN-E2E-STATISTICAL-COVERAGE",
+    "status": "Preparation only. Completing the authorized campaign and certifying the identical original procedure require the selected native preflight and completion proofs."
+  },
+  "original_language_trace": {
+    "request": "geolean-statistical-program-request/1",
+    "trace": "geolean-statistical-program-trace/1",
+    "report": "geolean-statistical-program-report/1",
+    "entry_point": "scicert.evidence.language_statistics.prepare_original_language_statistics",
+    "executed_finite_trace_entry_point": "scicert.language.v1.statistical_trace.prepare_executed_language_statistics",
+    "scope": "Preserve the raw typed procedure, ordered stream identities and complete trace. Check exact failed and pending fallback contributions, held-out role separation and non-duplicated marginal risk on the same law.",
+    "intake": "GEOLEAN-IN-W44-LANG01",
+    "status": "Preparation only. Typed execution and original law, acquisition, stopping and scientific correspondence require the candidate and independently scoped proof.",
+    "finite_source_selection": "The finite score and sampling profile records its actual stopping prefix. Issuance requires a separate source-selected operation."
+  },
+  "typed_evidence_review": {
+    "package": "statistical_evidence@1.0",
+    "operators": ["conditioned_inference", "inference_evidence", "discovery_test", "optimization_search", "streaming_decision", "finite_detection", "finite_equivalence", "dependent_meta_analysis", "measured_gain_arms"],
+    "scope": "Check the original request and result selected by the typed source. Preserve target and diagnostic scope, distinguish observational and predictive evidence, keep discovery mode, search roster and entity identification separate, and bind an optimization claim to its feasible class, objective, direction and requested gap. The streaming operator binds the exact issued evidence cutoff and adopted protocol to its original campaign and risk audit. A later checkpoint must extend the issued history. Late corrections change current applicability while preserving the original decision and nonrefundable charges.",
+    "finite_binary_conclusions": {
+      "detection": "Recompute the original exact binary design, support exclusion, rejection probability, minimum effect and selected alternative power. Distinguish statistically adverse, logically impossible, and inconclusive outcomes. Failure to reject leaves absence open.",
+      "equivalence": "The original fixed-count common-Bernoulli design selects two equivalence margins and a count acceptance window. Use exact binomial tails at both nonequivalence boundaries to bound type I error. Retain both directional bounds, the observed counts and the power at the separately selected interior reference mean. A result establishes conditional arithmetic and preserves unestablished acquisition, independence and measurement correspondence."
+    },
+    "dependent_meta_analysis": "Combine the outward numerical enclosures of all included study reports. A connected component of the original corpus has one fixed weight and uses the hull of its included reports, retaining contrary studies and exclusions. Under the original joint finite law, compute each report's exact failure event, charge identical events once, and preserve the exact simultaneous and pooled failure probabilities separately from the union bound. Dependency groups do not certify independent samples. The result describes fixed observed intervals under the selected joint finite law.",
+    "measured_gain_arms": {
+      "request": "geolean-measured-gain-request/1",
+      "result": "geolean-measured-gain-result/1",
+      "source": "Select the original request, result and discovery registration from statistical_evidence.measured_gain_arms. Both comparisons preserve the selected checkpoints, evaluator, metric, resource ceiling, and every registered score axis.",
+      "confirmation": "A supplied fixed single-block confirmation must bind an original approval, release clock and reviewer independent of the declared discovery observers. Reopen both checkpoint journals, confirm the issued reservations and risk, and exclude discovery observations, reads, development originals and physical blocks from confirmation.",
+      "authority": "The synthetic packet supplies conditional score and journal arithmetic. An independent reviewer key, scientific validity, eligible reward and checkpoint transition retain separate authority."
+    },
+    "host_selected_reviews": {
+      "installed_command": "scicert-review-statistical-decision",
+      "matched_gain": {
+        "selection": "scicert-measured-gain-authority-selection/1",
+        "decision": "scicert-measured-gain-authority-decision/1",
+        "result": "scicert-measured-gain-authority-result/1",
+        "scope": "Independently select the exact installed candidate, current trust, request, result, discovery/confirmation registrations and conditional receipt. Authenticate separate validity, reward and checkpoint decision documents with independent enrolled authorities. Rebuild the original score/risk comparison and bind selected policies and checkpoint predecessor, successor and rollback. Keep decision authentication distinct from the scientific premise and any credit or transition.",
+        "production": {
+          "selection": "scicert-production-measured-gain-selection/1",
+          "result": "scicert-production-measured-gain-result/1",
+          "command": "scicert-review-statistical-decision matched-gain-production",
+          "scope": "Independently pin the production host snapshot, trainer attempt, promotion protocol, verifier report, fit dataset, fit record and reward event. Re-assess the original executed comparison and its held-out custody, require the observer-signed report and exact per-harness compute, and independently re-admit the original fit row against the selected request and reward contract. Report the persisted gate decision and current head separately. Review uses disposable copies of the databases and grants no new reward or transition."
+        }
+      },
+      "registered_schedule": {
+        "selection": "scicert-registered-scientific-schedule-selection/1",
+        "method": "scicert-authored-scientific-schedule/1",
+        "registration": "scicert-scientific-schedule-registration/1",
+        "execution": "scicert-scientific-schedule-execution/1",
+        "result": "scicert-registered-scientific-schedule-result/1",
+        "scope": "Prospectively adopt the authored original method, schedule, command and resource ceilings. Require separate producer and observer attestations on the exact registered execution. Reopen original inputs, outputs, failed slots and timed exchanges. Recompute the schedule and work totals while retaining the exact static or temporal structure and separate physical and sampling-law premises.",
+        "moving_box_ensemble": {
+          "registration": "scicert-coupled-statistical-schedule-registration/1",
+          "execution": "scicert-coupled-statistical-schedule-execution/1",
+          "publication_review": "scicert-moving-box-ensemble-observed-publication-review/1",
+          "publication_selection": "Pass the independent manifest path with --publication. The signed execution pins its exact bytes, the typed packet and workflow output, and complete production work. The prospective registration pins the authored source, coupled request, original finite-law draw request, binding, command, resource ceilings and current candidate.",
+          "scope": "Reproduce the exact publication under current trust. Preserve every accepted and rejected draw, the stop boundary, the selected case targets and generated histories, even when the attempt limit leaves no accepted draws. Scope remains conditional to the original model and nominal draw law."
+        }
+      }
+    },
+    "status": "Preparation only. Native meaning, independent acquisition and scientific qualification require separately reviewed evidence."
+  },
+  "original_pilot_endpoint_risk": {
+    "request": "geolean-pilot-endpoint-risk-request/1",
+    "report": "geolean-pilot-endpoint-risk-report/1",
+    "availability": "External contract only. This distribution includes no implementation.",
+    "intake": "GEOLEAN-IN-W44-PIL01",
+    "scope": "Recompute every required whole-block endpoint in the frozen physical regimes. Enforce eligible controls, pre-exposure timing, stopping, power and authority for a pass. Preserve adverse and unresolved decisions and charge exact common-law risk events once.",
+    "status": "Preparation only. Candidate-bound proof and independently authenticated field, measurement, law and power evidence remain required."
+  },
+  "adaptive_composition": {
+    "format": "scicert-adaptive-composition/0.1",
+    "claim_format": "scicert-adaptive-composition-claim/0.1",
+    "theorem": "SciCert.Statistics.AdaptiveComposition.stopped_selected_failure_coverage",
+    "coverage": "On one arbitrary measurable probability law, measurable stopping uses a time-uniform bad-event bound for each selectable procedure; finite-family selection, prediction and explicit execution failure share capped additive union budgets without independence or success conditioning.",
+    "source_binding": "The host adapter independently decodes and raw-hashes the original certificate and request bytes. The owned native driver separately decodes both byte strings inside Lean and checks exact source/request correspondence; witness digest syntax alone establishes no premise.",
+    "native_replay": {
+      "driver": "scicert.evidence.statistical_procedures.replay_adaptive_composition",
+      "source": "SciCert.Statistics.AdaptiveCompositionSource",
+      "scope": "bounded-canonical-continuous-adaptive-composition/v1",
+      "coverage": "The normalized unit-Lebesgue fixture derives 7/16 coverage for stopped and selected calibration conjoined with prediction and execution success. The stopping rule is non-constant, while the concrete time-indexed calibration events are constant in time.",
+      "limits": "Only the exact reviewed identities, two ordered calibration entries, witness digests, hypothetical sampling label and canonical risks are supported. Host-valid noncanonical profiles and changed or foreign bytes fail closed; whitespace-only changes may replay under a new raw digest.",
+      "not_established": "Arbitrary adaptive identities, actual filtration/acquisition correspondence, empirical risks, actual-study sampling, producer execution failure rates, physical qualification, production admission, native capacity/isolation qualification, full dependency source rebuild and independent statistical/domain review remain unestablished."
+    },
+    "routing_status": "NATIVE_DRIVER_IMPLEMENTED"
+  }
+}

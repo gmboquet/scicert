@@ -1,0 +1,140 @@
+[
+  {
+    "rule": "assume/v1",
+    "available_theorems": [
+      "SciCert.Semantics.assume"
+    ],
+    "strict_bundle_reconstruction": "IMPLEMENTED_KERNEL_REPLAY",
+    "qualification": "LOCAL_MACOS_KERNEL_TESTS_PASSED; SHARED_REGISTERED_CERTIFICATE_DAG; CROSS_PLATFORM_RELEASE_AUDIT_PENDING"
+  },
+  {
+    "rule": "cut/v1",
+    "available_theorems": [
+      "SciCert.Semantics.cut"
+    ],
+    "strict_bundle_reconstruction": "IMPLEMENTED_KERNEL_REPLAY",
+    "qualification": "LOCAL_MACOS_KERNEL_TESTS_PASSED; SHARED_REGISTERED_CERTIFICATE_DAG; CROSS_PLATFORM_RELEASE_AUDIT_PENDING"
+  },
+  {
+    "rule": "spd-gershgorin/v1",
+    "available_theorems": [
+      "SciCert.MatrixBounds.squared_stability",
+      "SciCert.MatrixBounds.unique_solution"
+    ],
+    "strict_bundle_reconstruction": "IMPLEMENTED_KERNEL_REPLAY",
+    "qualification": "LOCAL_MACOS_KERNEL_TESTS_PASSED; SHARED_REGISTERED_CERTIFICATE_DAG; CROSS_PLATFORM_RELEASE_AUDIT_PENDING"
+  },
+  {
+    "rule": "linear-residual/v1",
+    "available_theorems": [
+      "SciCert.Composition.residual_error",
+      "SciCert.Composition.unique_solution"
+    ],
+    "strict_bundle_reconstruction": "IMPLEMENTED_KERNEL_REPLAY",
+    "qualification": "LOCAL_MACOS_KERNEL_TESTS_PASSED; SHARED_REGISTERED_CERTIFICATE_DAG; CROSS_PLATFORM_RELEASE_AUDIT_PENDING"
+  },
+  {
+    "rule": "coordinate-qoi/v1",
+    "available_theorems": [
+      "SciCert.Composition.coordinate_of_norm"
+    ],
+    "strict_bundle_reconstruction": "IMPLEMENTED_KERNEL_REPLAY",
+    "qualification": "LOCAL_MACOS_KERNEL_TESTS_PASSED; SHARED_REGISTERED_CERTIFICATE_DAG; CROSS_PLATFORM_RELEASE_AUDIT_PENDING"
+  },
+  {
+    "rule": "bernoulli-enclosure/v1",
+    "available_theorems": [
+      "SciCert.ModelMean.bit_coordinate",
+      "SciCert.Procedure.bit_enclosure"
+    ],
+    "strict_bundle_reconstruction": "IMPLEMENTED_KERNEL_REPLAY",
+    "qualification": "LOCAL_MACOS_KERNEL_TESTS_PASSED; SHARED_REGISTERED_CERTIFICATE_DAG; CROSS_PLATFORM_RELEASE_AUDIT_PENDING"
+  },
+  {
+    "rule": "exp-lower/v1",
+    "available_theorems": [
+      "SciCert.Analysis.taylor_exp_lower"
+    ],
+    "strict_bundle_reconstruction": "IMPLEMENTED_KERNEL_REPLAY",
+    "qualification": "LOCAL_MACOS_KERNEL_TESTS_PASSED; SHARED_REGISTERED_CERTIFICATE_DAG; CROSS_PLATFORM_RELEASE_AUDIT_PENDING"
+  },
+  {
+    "rule": "bounded-mean/v1",
+    "available_theorems": [
+      "SciCert.Bernoulli.sample_expectation",
+      "SciCert.Procedure.mean_coverage"
+    ],
+    "strict_bundle_reconstruction": "IMPLEMENTED_KERNEL_REPLAY",
+    "qualification": "LOCAL_MACOS_KERNEL_TESTS_PASSED; SHARED_REGISTERED_CERTIFICATE_DAG; CROSS_PLATFORM_RELEASE_AUDIT_PENDING"
+  },
+  {
+    "rule": "coverage-event/v1",
+    "available_theorems": [
+      "SciCert.Procedure.mean_coverage",
+      "SciCert.Procedure.simultaneous_of_uniform"
+    ],
+    "strict_bundle_reconstruction": "IMPLEMENTED_KERNEL_REPLAY",
+    "qualification": "LOCAL_MACOS_KERNEL_TESTS_PASSED; SHARED_REGISTERED_CERTIFICATE_DAG; CROSS_PLATFORM_RELEASE_AUDIT_PENDING"
+  },
+  {
+    "rule": "event-union/v1",
+    "available_theorems": [
+      "SciCert.EventBounds.finite_union",
+      "SciCert.Procedure.simultaneous_of_uniform"
+    ],
+    "strict_bundle_reconstruction": "IMPLEMENTED_KERNEL_REPLAY",
+    "qualification": "LOCAL_MACOS_KERNEL_TESTS_PASSED; SHARED_REGISTERED_CERTIFICATE_DAG; CROSS_PLATFORM_RELEASE_AUDIT_PENDING"
+  },
+  {
+    "rule": "event-implication/v1",
+    "available_theorems": [
+      "SciCert.EventBounds.success_inclusion"
+    ],
+    "strict_bundle_reconstruction": "IMPLEMENTED_KERNEL_REPLAY",
+    "qualification": "LOCAL_MACOS_KERNEL_TESTS_PASSED; SHARED_REGISTERED_CERTIFICATE_DAG; CROSS_PLATFORM_RELEASE_AUDIT_PENDING"
+  },
+  {
+    "rule": "physical-transport/v1",
+    "available_theorems": [
+      "SciCert.PhysicalDecision.transport"
+    ],
+    "strict_bundle_reconstruction": "IMPLEMENTED_KERNEL_REPLAY",
+    "qualification": "LOCAL_MACOS_KERNEL_TESTS_PASSED; SHARED_REGISTERED_CERTIFICATE_DAG; CROSS_PLATFORM_RELEASE_AUDIT_PENDING"
+  },
+  {
+    "rule": "false-accept/v1",
+    "available_theorems": [
+      "SciCert.Analysis.false_acceptance_bound"
+    ],
+    "strict_bundle_reconstruction": "IMPLEMENTED_KERNEL_REPLAY",
+    "qualification": "LOCAL_MACOS_KERNEL_TESTS_PASSED; SHARED_REGISTERED_CERTIFICATE_DAG; CROSS_PLATFORM_RELEASE_AUDIT_PENDING"
+  },
+  {
+    "rule": "nonempty-bernoulli/v1",
+    "available_theorems": [],
+    "strict_bundle_reconstruction": "IMPLEMENTED_KERNEL_REPLAY",
+    "qualification": "LOCAL_MACOS_KERNEL_TESTS_PASSED; SHARED_REGISTERED_CERTIFICATE_DAG; CROSS_PLATFORM_RELEASE_AUDIT_PENDING"
+  },
+  {
+    "rule": "nonempty-compartment-box/v1",
+    "available_theorems": [
+      "SciCert.CompartmentOriginals.original_trajectory",
+      "SciCert.CompartmentTrajectory.checked_inhabited_at"
+    ],
+    "strict_bundle_reconstruction": "PARTIAL_ORIGINAL_BYTE_KERNEL_REPLAY",
+    "qualification": "Direct discrete Cartesian-box certificate with literal SciCert source and four original byte sequences. The kernel checks the constructed trajectory and its reported endpoint. The host selects the binding, verifies SHA-256 identities and supplies the matching bytes. Continuous dynamics, imports, assumption/cut composition and release qualification remain open."
+  },
+  {
+    "rule": "compartment-memory-error/v1",
+    "available_theorems": [
+      "SciCert.CompartmentReductionOriginals.original_uniform_error",
+      "SciCert.CompartmentErrorBound.checked_uniform",
+      "SciCert.CompartmentErrorBound.checked_original_trajectory",
+      "SciCert.NetworkMemoryOriginals.original_uniform_error",
+      "SciCert.NetworkMemoryBound.checked_uniform",
+      "SciCert.NetworkMemoryBound.checked_original_trajectory"
+    ],
+    "strict_bundle_reconstruction": "PARTIAL_ORIGINAL_BYTE_KERNEL_REPLAY",
+    "qualification": "Direct discrete positive finite networks with an ordered, proper retained partition, named retained target and Cartesian rational inputs. Both native paths prove an inhabited class and same-input error at every grid knot within the requested tolerance. The network path also verifies the decoded partition, shape and rational input width against the stated bounds. Host hashing, original selection and execution resource limits apply."
+  }
+]

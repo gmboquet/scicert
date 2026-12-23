@@ -1,0 +1,126 @@
+{
+  "format": "scicert-measures-contract/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "carrier": "scicert-proof-program/0.5",
+  "atom_profiles": [
+    "measure-eval/v1",
+    "unit-mean/v1"
+  ],
+  "dimension": {
+    "order": [
+      "length",
+      "mass",
+      "time",
+      "current",
+      "temperature",
+      "amount",
+      "luminous_intensity"
+    ],
+    "integer_exponents": [
+      -127,
+      127
+    ]
+  },
+  "types": {
+    "difference": [
+      "kind",
+      "dimension"
+    ],
+    "point": [
+      "kind",
+      "dimension",
+      "origin"
+    ]
+  },
+  "origin": "Nominal lowercase sha256 identity for an affine line; no physical datum or calibration admission",
+  "unit_fields": [
+    "type",
+    "scale",
+    "offset"
+  ],
+  "unit_guards": [
+    "scale > 0",
+    "difference offset = 0"
+  ],
+  "reference_equation": "reference = scale * coordinate + offset",
+  "conversion": "Equal full type; target coordinate = (reference - target.offset) / target.scale",
+  "operations": {
+    "difference_difference": [
+      "add: difference",
+      "sub: difference",
+      "mul: product dimension",
+      "div: quotient dimension, nonzero denominator"
+    ],
+    "point_difference": [
+      "add: point",
+      "sub: point"
+    ],
+    "difference_point": [
+      "add: point"
+    ],
+    "same_origin_points": [
+      "sub: difference"
+    ]
+  },
+  "calculation": {
+    "format": "scicert-measure-calculation/0.1",
+    "fields": [
+      "format",
+      "operation",
+      "left",
+      "right",
+      "result"
+    ],
+    "datum_fields": [
+      "unit",
+      "value"
+    ],
+    "conversion_right": null,
+    "binary_right": "Required datum",
+    "effects": [],
+    "soundness": "SciCert.Scientific.MeasureCalculation.Certificate.sound"
+  },
+  "unit_mean": {
+    "format": "scicert-unit-mean-claim/0.1",
+    "fields": [
+      "format",
+      "base",
+      "unit",
+      "radius",
+      "risk"
+    ],
+    "premise": "Exact matching affine-mean/v1 proof",
+    "guards": [
+      "unit.Valid",
+      "unit.type = base.model.outputType",
+      "count > 0",
+      "base.total_radius >= 0",
+      "base.total_radius / scale <= radius",
+      "radius >= 0",
+      "base.risk <= risk",
+      "0 < risk <= 1"
+    ],
+    "effects": "All active assumptions from the premise",
+    "semantics": "Universal native-coordinate model-mean coverage; interval centered on mean of individually converted mathematical predictor outputs",
+    "radius_type": "difference of the output dimension",
+    "coordinate_radius": "unchanged normalized state bound",
+    "qoi_radius": "base numerical output error / scale",
+    "endpoints": "(reference endpoint - offset) / scale",
+    "soundness": "SciCert.Statistics.UnitMean.compose"
+  },
+  "source_decoding": "Owned independent Lean decoding of original bytes and separate request; no producer proof source",
+  "displayed_value_binding": [
+    "SciCert.ProofInput.reported_binding",
+    "SciCert.ProofInput.reported_bounds",
+    "SciCert.ProofInput.reported_display"
+  ],
+  "excluded": [
+    "negative unit scale",
+    "implicit point/difference casts",
+    "origin or spatial frame transport",
+    "physical calibration",
+    "actual sampling validity",
+    "floating predictor conformance",
+    "profile/platform/producer admission"
+  ]
+}

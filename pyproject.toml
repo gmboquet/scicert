@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scicert"
+version = "0.2.0b2"
+readme = "README.md"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering",
+]
+description = "Composable numerical, statistical and empirical scientific certification"
+requires-python = ">=3.11"
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "LICENSES/*.txt"]
+dependencies = ["jsonschema==4.26.0", "cryptography==51.0.1"]
+
+[project.optional-dependencies]
+# Existing installers may still request this extra.
+crypto = []
+test = ["pytest>=8,<10"]
+grib = ["eccodes"]
+
+[project.scripts]
+scicert = "scicert.cli:main"
+scicert-language = "scicert.language.v1.cli:main"
+scicert-review-dry-bed-benchmark = "scicert.evidence.dry_bed_reference_cli:main"
+scicert-darcy-travel = "scicert.evidence.darcy_travel:main"
+scicert-theis = "scicert.evidence.theis:main"
+scicert-structural-orientation = "scicert.evidence.structural_orientation:main"
+scicert-review-lake-at-rest-benchmark = "scicert.evidence.dry_bed_reference_cli:lake_at_rest"
+scicert-prepare-foreign-solver-readout = "scicert.evidence.language_solver_readout_cli:solver_main"
+scicert-prepare-resolved-fem-graph = "scicert.evidence.resolved_fem_graph_preparation:main"
+scicert-publish-resolved-fem-inputs = "scicert.evidence.resolved_fem_publication:main"
+scicert-shallow-water-publish-inputs = "scicert.evidence.shallow_water_publication:main"
+scicert-publish-scientific-chain-inputs = "scicert.evidence.scientific_chain_publication:main"
+scicert-prepare-analytic-derivative = "scicert.evidence.analytic_derivative_preparation:main"
+scicert-prepare-temporal-schedule-report = "scicert.language.v1.temporal_schedule_publication:prepare_report_main"
+scicert-review-scientific-chain = "scicert.evidence.scientific_chain_handoff:main"
+scicert-review-statistical-decision = "scicert.evidence.statistical_decision_review:main"
+scicert-review-composed-native = "scicert.language.v1.workflow_native:main"
+
+[tool.setuptools]
+package-dir = { scicert = "src/scicert" }
+
+[tool.setuptools.package-data]
+scicert = [
+    "docs/usage-quickstart.md",
+    "spec/*.json",
+    "spec/*.ebnf",
+    "evidence/calibrated_history/compatible.json",
+    "evidence/calibrated_history/compatible.claim.json",
+    "evidence/calibrated_history/contradictory.json",
+    "evidence/calibrated_history/contradictory.claim.json",
+    "proofs/*.lean",
+    "proofs/**/*.lean",
+    "language/v1/templates/*.sci",
+    "language/v1/standard/*.sci",
+    "language/v1/studies/*.lean",
+]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["scicert", "scicert.*"]

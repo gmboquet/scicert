@@ -1,0 +1,38 @@
+{
+  "format": "scicert-fem-proof-program-contract/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "atom_profile": "fem-energy/v1",
+  "rule": "fem-energy-source/v1",
+  "claim_format": "scicert-fem-energy-claim/0.1",
+  "dimension_index": "Physical dimension 2 or 3 decodes to d=dimension-1; Atom.femEnergy d claim denotes claim.Holds d. Dimension is independent of the witness.",
+  "source_binding": "FEMLeaf contains the original source/request bytes and OriginalCertificate; both BlobRef membership/equality obligations and the independently decoded graph/request are checked. Content hashes and primitive byte acquisition remain in the declared host TCB.",
+  "method_discrimination": "Leaf.kind distinguishes solver, statistical mean and FEM source methods. Exact atom equality independently checks claim/profile/dimension before a leaf can inhabit a node.",
+  "effects": {
+    "and": "union of both premise effects",
+    "implies_intro": "remove the discharged identity from the source effects",
+    "cut": "union(source effects minus the discharged identity, replacement effects)",
+    "validate": "preserve main effects; retain check-branch assumptions separately"
+  },
+  "claim_syntax": "Pure claim syntax does not prove mesh validity, positive diffusion, Dirichlet membership, solution existence or the requested bound. Such claims may be explicit mathematical assumptions. Actual source leaves derive these obligations.",
+  "statistical_composition": "Logical conjunction or exact assumption discharge preserves a FEM conclusion and a statistical theorem. It does not establish uniform PDE accuracy over random inputs, discharge statistical semantic conditions or prove observed sampling conformance.",
+  "implementation": [
+    "SciCert.Proof.Program.FEMLeaf",
+    "SciCert.Proof.Program.Leaf.sound",
+    "SciCert.Proof.Source.formula?",
+    "SciCert.Proof.Source.OriginalCertificate.sound",
+    "scicert.proof.ProofBuilder.fem_energy"
+  ],
+  "shared_components": [
+    "strict verified JSON/field/rational decoder",
+    "owned proof engine",
+    "measured method library service",
+    "kernel-confirmed bounded rejection diagnostics"
+  ],
+  "producer_lean_execution_authorized": false,
+  "production_admitted": false,
+  "not_established": [
+    "Uniform parameterized PDE-family/QoI accuracy and statistical transport from FEM errors.",
+    "Scientific unit/frame/physical-domain transports and broader FEM materials/boundaries/refinement.",
+    "Independent physical, execution, native-capacity and production qualification."
+  ]
+}

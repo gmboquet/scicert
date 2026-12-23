@@ -1,0 +1,232 @@
+(* SciCert target source grammar, SCL-1.0-DRAFT-6, 2026-11-13.
+   This grammar describes the 1.0 source design. Support depends on the
+   installed parser, type checker and selected scientific profile.
+   For examples and limits, see docs/language-reference.md and docs/features.md.
+   Notation: comma means sequence, | means alternative, { } means repetition,
+   [ ] means optional, quoted text means a literal, ? ? means a lexical rule.
+   Whitespace and comments separate tokens and otherwise have no semantic role.
+   Identifiers are ASCII. Strings and comments can contain Unicode scalars.
+   Unknown constructs or fields never acquire semantics from this grammar alone.
+*)
+
+source = language_header, module_header, { declaration }, end_of_file ;
+language_header = "language", string, ";" ;
+module_header = "module", module_path, "version", string, ";" ;
+
+declaration = import_declaration | input_declaration | type_declaration
+            | record_declaration | enum_declaration | function_declaration
+            | foreign_declaration | let_statement | scientific_declaration
+            | question_declaration | investigation_declaration | component_declaration ;
+
+import_declaration = "import", module_path, "version", string,
+                     [ "as", identifier ], [ export_selection ], ";" ;
+export_selection = "only", "[", function_name, { ",", function_name }, "]" ;
+(* "only" is contextual in an import declaration. *)
+input_declaration = "input", identifier, ":", type, ";" ;
+type_declaration = "type", identifier, [ type_parameters ], "=", type, ";" ;
+record_declaration = "record", identifier, [ type_parameters ], "{",
+                     { field_name, ":", type, ";" }, "}" ;
+enum_declaration = "enum", identifier, [ type_parameters ], "{",
+                   enum_case, { enum_case }, "}" ;
+enum_case = identifier, [ "(", type, { ",", type }, ")" ], ( ";" | "," ) ;
+
+type_parameters = "<", type_parameter, { ",", type_parameter }, ">" ;
+type_parameter = identifier, ":", type ;
+type = named_type | function_type ;
+named_type = qualified_name, [ "<", type_argument, { ",", type_argument }, ">" ] ;
+function_type = "(", "fn", "(", [ type, { ",", type } ], ")", "->", type,
+                [ effects ], ")" ;
+type_argument = type | string | unsigned_integer | shape ;
+shape = "[", shape_axis, { ",", shape_axis }, "]" ;
+shape_axis = unsigned_integer | qualified_name ;
+(* A bare qualified name in a type argument resolves to a type or a static index.
+   Its kind comes from the declared constructor interface, never a heuristic.
+   Type and Integer are the kinds used for generic types and bounded size indices.
+   A size index must be a nonnegative integer before an array is allocated.
+*)
+
+function_declaration = "fn", function_name, [ type_parameters ],
+                       "(", [ parameters ], ")", "->", type,
+                       [ effects ], [ call_limit ], block ;
+call_limit = "limit", "(", expression, ")" ;
+parameters = parameter, { ",", parameter } ;
+function_name = identifier | "and" ;
+parameter = identifier, ":", type ;
+foreign_declaration = "foreign", "fn", identifier,
+                      "(", [ parameters ], ")", "->", type,
+                      effects, "=", qualified_name, ";" ;
+effects = "with", "{", effect, { ",", effect }, "}" ;
+effect = "pure" | "read" | "random" | "solver" | "service" | "interact" | "write" ;
+(* No annotation means pure. pure cannot appear with another effect.
+   A foreign binding must be an admitted, immutable ForeignBinding object.
+   Physical preparation, intervention, and acquisition require interact.
+   Remote apparatus calls also retain their service effect. Effect declarations
+   do not grant host permission or create new specimens by copying a handle.
+*)
+
+(* Contextual words introduce question members only inside a question. *)
+question_declaration = "question", identifier, "{", { question_member }, "}" ;
+question_member = "unknown", identifier, { ",", identifier }, ":", type, ";"
+                | ( "assume" | "constraint" | "decision" | "alternative"
+                  | "minimize" | "maximize" ), identifier, "=", expression, ";"
+                | "budget", identifier, "=", unsigned_integer, ";"
+                | "evidence", identifier, "via", question_route, [ "for", identifier ],
+                  [ "given", identifier, { ",", identifier } ], "=", expression, ";"
+                | "distinguish", identifier, [ "for", identifier ],
+                  "between", identifier, ",", identifier, ";"
+                | "revision", identifier, "using", identifier, "=", expression, ";"
+                | "progress", identifier, "for", identifier, "=", expression, ";" ;
+question_route = "deduction" | "witness" | "counterexample" | "observation" ;
+
+(* SCL-1.0-DRAFT-6/A1. See the scientific components in docs/language-reference.md. *)
+investigation_declaration = "investigation", identifier, "for", identifier, "{",
+                            investigation_member, { investigation_member }, "}" ;
+investigation_member = identifier, [ ":", type ], "=", investigation_callee, "(",
+                       [ investigation_field, { ",", investigation_field } ], ")", ";" ;
+investigation_callee = identifier, { ".", field_name } ;
+investigation_field = field_name, "=", expression ;
+(* The callee is a scientific operation or a component name. An imported
+   component may be qualified by an alias or module path. Computed receivers
+   cannot select operations. Arguments are checked against the selected form. *)
+
+component_declaration = "component", identifier, "(", [ parameters ], ")", "->", type,
+                        "{", { property }, "}" ;
+(* Component properties describe the operation, applicability, frame, support,
+   missingness, uncertainty, authority and evidence prerequisites. Parsing a
+   declaration does not admit its scientific contract. *)
+
+scientific_declaration = scientific_kind, identifier, "{",
+                         { scientific_member }, "}" ;
+scientific_kind = "model" | "dataset" | "observation" | "distribution"
+                | "coupling" | "experiment" | "inference" | "validation"
+                | "claim" | "assurance" | "submission" | "study" ;
+scientific_member = property | model_variable | equation | constraint ;
+property = field_name, "=", expression, ";" ;
+model_variable = "state", identifier, ":", type, ";"
+               | model_role, identifier, ":", type, [ "=", expression ], ";" ;
+model_role = "parameter" | "input" | "output" ;
+equation = "equation", identifier, "=", sum, "==", sum, ";" ;
+constraint = "constraint", identifier, "=", expression, ";" ;
+(* model_variable, equation, and constraint are admitted only inside an inline model.
+   A model variable initializer is a parameter default or an explicit port value.
+   State initial conditions use the model's initial property.
+   The outer == constructs a typed equation, not an observed Boolean.
+   A conditional or other general expression on either side must be parenthesized.
+   Inner comparisons keep their ordinary typed meaning.
+   Constraints create applicability obligations; they do not supply evidence.
+   See section 17 for closed field sets and kind-specific semantic requirements.
+*)
+
+block = "{", { statement }, "}" ;
+statement = let_statement | var_statement | assignment | return_statement
+          | if_statement | for_statement | while_statement | parallel_statement
+          | emit_statement | break_statement | continue_statement
+          | expression_statement ;
+let_statement = "let", identifier, [ ":", type ], "=", expression, ";" ;
+var_statement = "var", identifier, [ ":", type ], "=", expression, ";" ;
+assignment = identifier, ":=", expression, ";" ;
+return_statement = "return", expression, ";" ;
+if_statement = "if", ( "(", expression, ")" | expression ), block,
+               [ "else", ( block | if_statement ) ] ;
+for_statement = "for", identifier, "in", expression, [ "collect", identifier ], block ;
+while_statement = "while", "(", expression, ")", "limit", expression, block ;
+parallel_statement = "parallel", "for", identifier, "in", expression,
+                     "collect", identifier, block ;
+emit_statement = "emit", expression, ";" ;
+break_statement = "break", ";" ;
+continue_statement = "continue", ";" ;
+expression_statement = expression, ";" ;
+(* var and assignment have function-local scope. Global let expressions are pure.
+   emit terminates the nearest collecting iteration normally with its one result.
+   A for with collect evaluates the iterable once and carries enclosing local
+   changes forward in input order. Its immutable result has one item per input.
+   Parallel tasks cannot change outer variables or share mutable values.
+   break and continue are restricted to sequential loops in the current function/task.
+   return, break, and continue cannot cross a collecting iteration boundary.
+   A statement starting with if uses the statement form above. Parentheses
+   can enclose the guard or group part of it.
+   An if expression in statement position must be parenthesized as an expression.
+   Function control flow must return a value on every normal terminal path.
+*)
+
+expression = conditional | match_expression | disjunction ;
+conditional = "if", expression, "then", expression, "else", expression ;
+match_expression = "match", expression, "{", match_arm, { match_arm }, "}" ;
+match_arm = pattern, "=>", expression, ( ";" | "," ) ;
+pattern = "_" | literal | qualified_name, [ "(", identifier,
+          { ",", identifier }, ")" ] ;
+disjunction = conjunction, { "or", conjunction } ;
+conjunction = negation, { "and", negation } ;
+negation = "not", negation | comparison ;
+comparison = sum, [ comparison_operator, sum ] ;
+comparison_operator = "==" | "!=" | "<" | "<=" | ">" | ">=" ;
+sum = product, { ( "+" | "-" ), product } ;
+product = unary, { ( "*" | "/" ), unary } ;
+unary = ( "+" | "-" ), unary | power ;
+power = postfix, [ "^", unary ] ;
+postfix = primary, { call_suffix | field_suffix | index_suffix } ;
+call_suffix = "(", [ arguments ], ")" ;
+field_suffix = ".", field_name ;
+index_suffix = "[", expression, { ",", expression }, "]" ;
+arguments = argument, { ",", argument } ;
+argument = [ field_name, "=" ], expression ;
+primary = quantity | literal | identifier | array | record_value
+        | lambda | "(", expression, ")" ;
+lambda = "fn", "(", [ parameters ], ")", "->", type,
+         [ effects ], [ call_limit ], block ;
+array = "[", [ expression, { ",", expression } ], "]" ;
+record_value = "{", [ record_field, { ",", record_field } ], "}" ;
+record_field = field_name, ":", expression ;
+literal = number | string | "true" | "false" ;
+quantity = number, "[", unit_expression, "]" ;
+unit_expression = unit_factor, { ( "*" | "/" ), unit_factor } ;
+unit_factor = unit_atom, [ "^", signed_integer ] ;
+unit_atom = identifier | "1" | "(", unit_expression, ")" ;
+(* A numeric token followed directly by [ starts a quantity, even across spaces.
+   It cannot start numeric indexing. Quantity is chosen before a plain number.
+   Units must resolve through the pinned unit registry.
+   Affine point literals use the typed point constructor, not quantity brackets.
+   Calls and field access resolve only through typed values or imported modules.
+   Arbitrary reflective access or computed module imports are not supported.
+*)
+
+qualified_name = identifier, { ".", identifier } ;
+module_path = identifier, { ".", ( identifier | "study" | "submission" ) } ;
+field_name = identifier | keyword ;
+identifier = identifier_start, { identifier_continue } ;
+(* The words model, observation, limit, question, investigation, component,
+   coupling and state are contextual. They can name values and module path components.
+   The declaration, member or loop position determines their grammatical role.
+   The words collect and emit remain reserved. *)
+identifier_start = letter | "_" ;
+identifier_continue = identifier_start | digit ;
+letter = ? ASCII A through Z or a through z ? ;
+digit = ? ASCII 0 through 9 ? ;
+nonzero_digit = ? ASCII 1 through 9 ? ;
+unsigned_integer = "0" | nonzero_digit, { digit } ;
+signed_integer = [ "+" | "-" ], unsigned_integer ;
+number = unsigned_integer, [ ".", digit, { digit } ],
+         [ ( "e" | "E" ), signed_integer ] ;
+string = '"', { string_character | escape }, '"' ;
+string_character = ? Unicode scalar except quote, backslash, unescaped C0 controls, DEL, CR, or LF ? ;
+escape = "\", ( '"' | "\" | "/" | "b" | "f" | "n" | "r" | "t"
+                  | "u", hex_digit, hex_digit, hex_digit, hex_digit ) ;
+hex_digit = digit | ? ASCII A through F or a through f ? ;
+comment = ( "#" | "//" ), { ? Unicode scalar except CR or LF ? } ;
+whitespace = " " | ? horizontal tab ? | ? LF ? | ? CR followed by LF ? ;
+end_of_file = ? no remaining tokens ? ;
+keyword = "language" | "module" | "version" | "import" | "as" | "input"
+        | "type" | "record" | "enum" | "fn" | "foreign" | "with"
+        | "let" | "var" | "return" | "if" | "then" | "else" | "for"
+        | "in" | "while" | "limit" | "parallel" | "collect" | "emit"
+        | "break" | "continue" | "match" | "true" | "false" | "and"
+        | "or" | "not" | "parameter" | "state" | "output" | "equation" | "constraint"
+        | scientific_kind ;
+(* Reserved keywords are admitted in field-name positions. The token and
+   can also name a function declaration and be called as a qualified field.
+   The lexer uses the longest operator and number token, then keyword recognition.
+   Surrogate escapes must form a valid scalar or be rejected.
+   A byte order mark and a bare CR are errors.
+   Version, duplicate, scope, exhaustive-match, shape, and unit rules are semantic.
+   Resource limits apply before and during lexical and syntactic analysis.
+*)

@@ -1,0 +1,22 @@
+{
+  "format": "scicert-parameter-box-contract/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "owner_module": "SciCert.Statistics.ParameterBox",
+  "parameter_type": "Finite vector of real coefficients refined by the original rational lower/upper bounds. Parameter dimension may be zero.",
+  "input_law": "Map the finite product of normalized Lebesgue U[0,1] laws by lower+(upper-lower)*u, then use a product of this entire input law for independent observations.",
+  "required_checks": "Ordered bounds are proved from the original source model; candidates, error radii and statistical procedure parameters cannot select this law.",
+  "proved": [
+    "Nonempty input refinement and nonzero probability law.",
+    "Measurable input map and law independence from ordering-proof choices.",
+    "Singleton intervals produce fixed coordinates, without dividing by zero box volume.",
+    "Coordinate magnitude bounds and integrability under every finite input measure.",
+    "Independence and marginal expectation of measurable outputs under the finite product sample law."
+  ],
+  "shared_callers": [
+    "SciCert.Statistics.UniformBox",
+    "SciCert.Statistics.FEMMean"
+  ],
+  "compatibility": "Existing affine-system law/input/sample names remain wrappers of the same concrete measure. New shared-law equality theorems and existing end-to-end regressions are checked.",
+  "physical_acquisition_established": false,
+  "production_admitted": false
+}

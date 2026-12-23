@@ -1,0 +1,26 @@
+{
+  "format": "scicert-historical-uq/0.1",
+  "profile": "historical-uq/v1",
+  "scope": "Bounded exact-rational robust inverse and held-out prediction enclosures for at least two distinct declared uplift/forcing/preservation histories, composed with the chronology-inference/v1 joint age/state mixture checker and an optional independently integrable continuous age/history reference. This verifies submitted model-conditional bounds, not history selection, empirical/frequentist coverage or general continuous-posterior qualification.",
+  "composition": "The nested chronology certificate is fully reverified. Its baseline state enclosure and every declared prior-alternative state mean, expanded by chronology integration error, determine the robust analysis state interval. Prior sensitivity therefore remains distinct from forward and structural errors.",
+  "continuous_reference": "A historical document may additionally contain continuous_reference and continuous_claim; both must be present together. The reference is checked by chronology_inference.verify_continuous_age_history and must bind exactly the declared history identities, with at least two separated age components per history. Exact continuous component weights and affine state enclosures are composed with the same inverse and held-out affine models. Observation, forward-approximation, structural-discrepancy and target-specific integration errors all expand each inverse enclosure; forward, structural and prediction-integration errors expand each prediction enclosure. All components remain separately visible in the result.",
+  "continuous_coverage": "model_conditional_coverage is the exact posterior mass of components whose nominal history uplift lies inside the fully error-expanded inverse hull. pointwise_model_conditional_coverage integrates the fitted density over ages where the inverse interval contains the nominal uplift at that age, then divides by the positive posterior normalizer. The bounded original-byte native replay recomputes both probabilities. Missing errors, dropped or overlapping modes, undersized enclosures, incorrect component-hull coverage or reuse of the inverse source as held-out confirmation reject closed. Both probabilities are conditional on the declared model and error bounds.",
+  "histories": "Each history binds uplift, forcing gain, preservation, state coefficient, forward approximation error, structural discrepancy and a model-premise digest. At least two distinct structural signatures are required. Every history is retained; best-fit-only selection and biased-sampler exact-posterior authority reject closed.",
+  "inverse": "For observed y, forcing f, gain g, preservation p, state coefficient a and state s, the model is y=uplift+g*f+p+a*s. Exact endpoint arithmetic encloses uplift over the full analysis state interval. Observation error, forward approximation error and structural discrepancy all expand this interval outward. Nominal uplift containment is reported but does not select a history.",
+  "held_out": "The same declared history model predicts a separate physical/proxy observation using its held-out forcing. Its source identity must differ from the inverse-observation source identity so the same declared observation cannot be reused as held-out evidence. Full state and model-error enclosures are recomputed for every history and combined by minimum lower and maximum upper endpoints. Compatibility with the observation-error interval is reported without becoming an empirical validation decision.",
+  "claims": "Submitted per-history and global inverse/prediction enclosures are recomputed exactly and reject on mismatch. selection must be none and retained_histories must include every declared history. The inference authority is only robust-model-conditional-enclosure/v1 and sampler_kind must be not-used.",
+  "sensitivity": "Chronology prior alternatives and structural history alternatives remain visible. Perturbing structural discrepancy changes only the corresponding error-expanded bounds; it cannot erase other histories or establish empirical model adequacy.",
+  "resources": {
+    "maximum_histories": 64,
+    "rational_input_max_bits": 4096
+  },
+  "not_established": [
+    "continuous-posterior coverage or general non-finite-law inverse transport",
+    "posterior sampler correctness or exact posterior authority",
+    "empirical history selection, validation or physical adequacy",
+    "actual-study sampling or acquisition",
+    "native replay outside the bounded original-byte base and continuous historical profiles",
+    "production qualification"
+  ],
+  "qualification_status": "NOT_QUALIFIED"
+}

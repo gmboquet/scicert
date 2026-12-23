@@ -1,0 +1,11 @@
+{
+  "format": "scicert-independent-producer-reference/0.1",
+  "profile": "independent-producer-reference/v1",
+  "attachment_roles": ["source_sha256", "producer_output_sha256", "reference_output_sha256"],
+  "maximum_native_attachment_bytes": 16384,
+  "native_profile": "bounded-original-byte-independent-affine-producer-reference/v1",
+  "meaning": "Compare the bounded affine producer and independent reference outputs for the same original source. Check the complete supplied output contracts and, with an approved Lean installation, check the owned original-byte witness and its named audits.",
+  "production_admitted": false,
+  "external_producer_qualification_established": false,
+  "physical_qualification_established": false
+}

@@ -1,0 +1,276 @@
+{
+  "format": "scicert-scientific-language-grammar/0.1",
+  "language_version": "0.1",
+  "grammar_version": "0.1",
+  "implementation": "scicert/language/syntax.py",
+  "scope": "bounded_syntax_ast_name_resolution_and_formatting_slice",
+  "language_capability_established": false,
+  "verified_compilation_established": false,
+  "semantics": {
+    "included": [
+      "lexical_structure",
+      "context_free_parsing",
+      "source_locations",
+      "exact_literal_representation",
+      "module_and_lexical_name_resolution",
+      "deterministic_formatting"
+    ],
+    "excluded": [
+      "type_checking",
+      "unit_checking",
+      "effect_safety_checking",
+      "execution",
+      "typed_ir_lowering",
+      "verified_compilation",
+      "module_imports"
+    ]
+  },
+  "source": {
+    "encoding": "UTF-8",
+    "byte_identity": "sha256:<64 lowercase hexadecimal digits>",
+    "digest_input": "the exact supplied bytes, or the UTF-8 encoding of a supplied Python str, before parsing or formatting",
+    "normalization": "none",
+    "byte_order_mark": "rejected as a non-ASCII token",
+    "newlines": ["LF", "CRLF"],
+    "bare_carriage_return": "rejected",
+    "span_interval": "half-open [start, end)",
+    "position": {
+      "offset": "zero-based Unicode code-point offset",
+      "byte_offset": "zero-based UTF-8 byte offset",
+      "line": "one-based line; CRLF is one newline",
+      "column": "one-based Unicode code-point column; a tab advances one column"
+    },
+    "unicode_policy": {
+      "identifiers_keywords_and_operators": "ASCII only",
+      "identifiers": "[A-Za-z_][A-Za-z0-9_]*",
+      "module_path": "ASCII identifiers separated by ASCII full stops",
+      "comments": "Unicode scalar values are admitted until LF or CRLF",
+      "strings": "Unicode scalar values except unescaped C0 controls, DEL, LF and CR; escapes are ASCII",
+      "quantity_units": "nonempty printable ASCII after string escape decoding",
+      "normalization_or_case_folding": "never performed",
+      "surrogates": "rejected in source and string escapes; a UTF-16 surrogate pair escape is combined into one scalar"
+    }
+  },
+  "lexical": {
+    "whitespace": ["U+0020", "U+0009", "U+000A", "U+000D U+000A"],
+    "comment": "# code-points-until-newline",
+    "comment_preserved_by_formatter": false,
+    "string": "\" ( unicode-scalar | escape )* \"",
+    "escapes": ["\\\"", "\\\\", "\\/", "\\b", "\\f", "\\n", "\\r", "\\t", "\\uXXXX"],
+    "integer": "0 | [1-9][0-9]*",
+    "rational": "integer / positive-integer-without-leading-zeroes",
+    "rational_rule": "maximal munch: digits immediately followed by / and digits form one exact literal; whitespace around / denotes division",
+    "rational_storage": "coprime numerator and positive denominator; sign is a unary expression",
+    "floating_point_literals": "rejected",
+    "multi_character_symbols": ["==", "!=", "<=", ">=", "->"],
+    "single_character_symbols": ["{", "}", "(", ")", "[", "]", "<", ">", ":", ";", ",", "+", "-", "*", "/", "^", "=", ".", "!"],
+    "unsupported_single_character_symbols": "accepted as tokens only to produce a positioned parser diagnostic",
+    "keywords": [
+      "language",
+      "module",
+      "version",
+      "let",
+      "fn",
+      "model",
+      "observation",
+      "distribution",
+      "claim",
+      "with",
+      "if",
+      "then",
+      "else",
+      "true",
+      "false",
+      "Real",
+      "Bool",
+      "Quantity",
+      "Interval",
+      "Array"
+    ]
+  },
+  "grammar_notation": {
+    "star": "zero or more",
+    "plus": "one or more",
+    "question": "optional",
+    "vertical_bar": "ordered alternative",
+    "quoted_text": "literal ASCII token"
+  },
+  "grammar": {
+    "source_file": "language_header module_header declaration* EOF",
+    "language_header": "'language' STRING ';' ; the decoded string must equal language_version",
+    "module_header": "'module' IDENT ('.' IDENT)* 'version' nonempty_STRING ';'",
+    "declaration": "let_declaration ';' | function_declaration | scientific_declaration",
+    "let_declaration": "'let' IDENT ':' annotation '=' expression effect_annotation",
+    "function_declaration": "'fn' IDENT '(' parameters? ')' '->' annotation effect_annotation '{' function_statement* expression '}'",
+    "parameters": "parameter (',' parameter)*",
+    "parameter": "IDENT ':' annotation",
+    "function_statement": "let_declaration ';'",
+    "scientific_declaration": "('model' | 'observation' | 'distribution' | 'claim') IDENT ':' annotation '=' expression effect_annotation ';'",
+    "effect_annotation": "'with' '{' effect (',' effect)* '}'",
+    "effect": "'pure' | 'random' | 'io' | 'solver'",
+    "annotation": "'Real' | 'Bool' | 'Quantity' '<' printable_ascii_STRING '>' | 'Interval' '<' annotation '>' | 'Array' '<' annotation '>'",
+    "expression": "if_expression",
+    "if_expression": "'if' expression 'then' expression 'else' expression | comparison",
+    "comparison": "additive (comparison_operator additive)?",
+    "comparison_operator": "'==' | '!=' | '<' | '<=' | '>' | '>='",
+    "additive": "multiplicative (('+' | '-') multiplicative)*",
+    "multiplicative": "unary (('*' | '/') unary)*",
+    "unary": "('+' | '-') unary | power",
+    "power": "primary ('^' unary)?",
+    "primary": "INTEGER | RATIONAL | STRING | 'true' | 'false' | call | IDENT | '(' expression ')'",
+    "call": "IDENT '(' arguments? ')'",
+    "arguments": "expression (',' expression)*"
+  },
+  "precedence_and_associativity": [
+    {
+      "level": 1,
+      "construct": "if then else",
+      "associativity": "prefix with mandatory else"
+    },
+    {
+      "level": 2,
+      "operators": ["==", "!=", "<", "<=", ">", ">="],
+      "associativity": "non-associative; chaining requires parentheses"
+    },
+    {
+      "level": 3,
+      "operators": ["+", "-"],
+      "associativity": "left"
+    },
+    {
+      "level": 4,
+      "operators": ["*", "/"],
+      "associativity": "left"
+    },
+    {
+      "level": 5,
+      "operators": ["unary +", "unary -"],
+      "associativity": "prefix; lower precedence than power"
+    },
+    {
+      "level": 6,
+      "operators": ["^"],
+      "associativity": "right; exponent may be unary"
+    },
+    {
+      "level": 7,
+      "construct": "literals, names, calls and parenthesized expressions",
+      "associativity": "atomic"
+    }
+  ],
+  "effects": {
+    "names": ["pure", "random", "io", "solver"],
+    "annotation_required_on": [
+      "every module let",
+      "every function-local let",
+      "every function",
+      "every model observation distribution and claim"
+    ],
+    "empty_set": "rejected",
+    "duplicates": "rejected",
+    "unknown_names": "rejected",
+    "pure_composition": "pure must occur alone",
+    "checking_boundary": "annotations are syntax and declared intent only; this slice does not prove that expressions respect them"
+  },
+  "name_resolution": {
+    "module_declarations": "let, fn, model, observation, distribution and claim share one namespace",
+    "module_references": "forward references and recursion are syntactically admitted",
+    "duplicates": "module declarations, function parameters, same-function local bindings and effects are rejected",
+    "function_scope": "parameters precede local lets; each local let becomes visible after its initializer; the body result sees all locals",
+    "shadowing": "parameters and locals may shadow module names; duplicate parameters or locals in one function are rejected",
+    "unknown_names": "rejected with UNKNOWN_DECLARATION at the name span",
+    "intrinsics": ["array", "interval", "normal", "uniform"],
+    "intrinsic_rule": "an unresolved callee may name an intrinsic; no arity or type checking is performed here; a module declaration with the same name takes precedence",
+    "cycles": "not rejected by this syntax-only pass"
+  },
+  "ast": {
+    "all_nodes": "immutable dataclasses with precise spans",
+    "module_identity_fields": ["language_version", "module.path", "module.version", "source.byte_length", "source.sha256"],
+    "nodes": {
+      "Module": ["language_version", "module", "declarations", "source", "span"],
+      "ModuleDeclaration": ["path", "path_span", "version", "version_span", "span"],
+      "LetDeclaration": ["name", "name_span", "annotation", "value", "effects", "span"],
+      "FunctionDeclaration": ["name", "name_span", "parameters", "return_annotation", "effects", "body", "span"],
+      "FunctionBody": ["statements", "result", "span"],
+      "ScientificDeclaration": ["kind", "name", "name_span", "annotation", "value", "effects", "span"],
+      "Parameter": ["name", "name_span", "annotation", "span"],
+      "Effect": ["name", "span"],
+      "RealAnnotation": ["span"],
+      "BoolAnnotation": ["span"],
+      "QuantityAnnotation": ["unit", "unit_span", "span"],
+      "IntervalAnnotation": ["element", "span"],
+      "ArrayAnnotation": ["element", "span"],
+      "IntegerLiteral": ["value", "span"],
+      "RationalLiteral": ["numerator", "denominator", "span"],
+      "StringLiteral": ["value", "span"],
+      "BooleanLiteral": ["value", "span"],
+      "NameExpr": ["name", "span"],
+      "GroupExpr": ["expression", "span"],
+      "UnaryExpr": ["operator", "operand", "span"],
+      "BinaryExpr": ["operator", "left", "right", "span"],
+      "CallExpr": ["callee", "arguments", "span"],
+      "IfExpr": ["condition", "then_expression", "else_expression", "span"]
+    }
+  },
+  "limits": {
+    "max_source_bytes": 1000000,
+    "max_tokens": 100000,
+    "max_depth": 128,
+    "max_integer_digits": 128,
+    "max_string_bytes": 4096,
+    "max_declarations": 1024,
+    "max_parameters": 128,
+    "max_arguments": 256,
+    "max_effects": 16,
+    "override_rule": "Limits accepts positive integer overrides; every exceeded budget fails closed with a source-bound diagnostic",
+    "diagnostic_codes": ["BYTE_LIMIT", "RESOURCE_LIMIT", "DEPTH_LIMIT", "INTEGER_LIMIT", "STRING_LIMIT"]
+  },
+  "formatter": {
+    "entry_point": "format_module",
+    "indentation": "four ASCII spaces per function-body level",
+    "line_ending": "LF",
+    "final_newline": true,
+    "declaration_order": "source order",
+    "effect_order": "source order",
+    "blank_lines": "one between top-level declarations",
+    "comments": "discarded",
+    "strings": "JSON-compatible double-quoted escapes with non-ASCII scalars retained",
+    "parentheses": "explicit GroupExpr nodes retained; otherwise the minimum required by AST structure and precedence",
+    "roundtrip": "format(parse(format(parse(source)))) equals format(parse(source)); formatting creates new source bytes and therefore a new exact-source digest"
+  },
+  "diagnostics": {
+    "exception": "ParseError",
+    "fields": ["code", "message", "span", "source_sha256"],
+    "machine_readable_method": "diagnostic()",
+    "fail_closed": true,
+    "codes": [
+      "SOURCE_ENCODING",
+      "SOURCE_TOKEN",
+      "SOURCE_SYNTAX",
+      "UNSUPPORTED_LANGUAGE_VERSION",
+      "UNSUPPORTED_CONSTRUCT",
+      "DUPLICATE_DECLARATION",
+      "UNKNOWN_DECLARATION",
+      "UNKNOWN_EFFECT",
+      "INVALID_EFFECT",
+      "INVALID_LITERAL",
+      "INVALID_STRING",
+      "UNTERMINATED_STRING",
+      "INVALID_UNIT",
+      "BYTE_LIMIT",
+      "RESOURCE_LIMIT",
+      "DEPTH_LIMIT",
+      "INTEGER_LIMIT",
+      "STRING_LIMIT"
+    ]
+  },
+  "explicitly_unsupported_examples": [
+    "imports and linked module resolution",
+    "floating point and decimal literals",
+    "array record and tensor value literals",
+    "loops pattern matching and implicit returns",
+    "equations units as expressions and user-defined operators",
+    "optional or inferred effect annotations",
+    "execution type checking and compilation"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "format": "scicert-thermoelastic-thermal-continuum-certificate/0.1",
+  "model": "two-way-p1-with-thermal-continuum/v1",
+  "compatibility": "The discrete certificate and continuum certificate use the same mesh, thermal Dirichlet trace, full candidate temperature and candidate displacement. Cellwise base loads must integrate to exactly the supplied thermal nodal loads. The feedback projection direction*displacement must be constant on each cell in this version, making the total thermal source cellwise constant.",
+  "algebraic_result": "The existing vector-elasticity two-way verifier checks all three discrete residuals and returns small-gain enclosures around the external candidate.",
+  "thermal_continuum_result": "With candidate displacement frozen as a source, the existing equilibrated-flux verifier checks the thermal H(div) flux and returns a constant-free continuum energy-error bound for the scalar thermal weak solution.",
+  "scope": "The two errors are reported separately. This does not add them, establish a total coupled-continuum error or bound mechanical continuum error. No candidate correction or algebraic/continuous solve is performed."
+}

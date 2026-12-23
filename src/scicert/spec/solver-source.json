@@ -1,0 +1,23 @@
+{
+  "format": "scicert-linear-solve-claim/0.1",
+  "packet_format": "scicert-solver-certificate/0.1",
+  "claim_fields": ["format", "operator", "rhs", "candidate", "qoi", "coordinate_radius"],
+  "meaning": "The original rational CSR operator and RHS define a unique real solution. Every coordinate differs from the declared candidate by at most coordinate_radius; an optional affine QoI has the corresponding sum-absolute-weights bound. The target depends on operator/RHS, not the candidate, tolerance or inverse witness.",
+  "witness_methods": ["symmetric-diagonal-dominance/v1", "verified-approximate-inverse/v1"],
+  "source_semantics": "Owned Lean JSON, field, rational and CSR decoders interpret original packet and separate request bytes. Original-byte decoding strictly validates the preconditioner identity, all seven error-channel bases/status-dependent bounds and positive resource declarations; their physical or actual-resource semantics are not proved. Exact rational witness checks are lifted to real existence/uniqueness, coordinate and affine-QoI theorems. Primitive byte capture and hashing remain host obligations.",
+  "composition": "The reported algebraic radius is independently kernel-checked. A separate request may widen it under an explicit checked inequality; a narrower request or a foreign original problem/candidate/QoI rejects.",
+  "finite_ieee_witnesses": {
+    "finite-ieee-enclosure/v1": "Check directed binary32 or binary64 endpoints of the exact rational residual upper bound.",
+    "finite-ieee-residual-magnitudes/v1": "Also check one same-format outward enclosure for the exact magnitude of each original CSR residual row, in row order. The sum of squared upper endpoints must fit the squared residual bound.",
+    "scope": "The witnesses concern arithmetic on the original discrete problem. They do not establish producer execution roundoff or physical error-channel bounds."
+  },
+  "bounds": {"packet_bytes":8192,"request_bytes":8192,"source_rational_bits":4096,"maximum_dimension":100000,"maximum_operator_nonzeros":2000000,"generated_proof_bytes":100000},
+  "kernel_scope": ["unique-original-discrete-solution", "algebraic-coordinate-radius", "affine-qoi-formula", "requested-coordinate-bound", "auxiliary-source-contract-decoding"],
+  "excluded_source_fields": [],
+  "kernel_auxiliary_source_decoding_established": true,
+  "kernel_auxiliary_physical_or_resource_semantics_established": false,
+  "physical_error_channel_bounds_established": false,
+  "physical_qualification_established": false,
+  "production_admitted": false,
+  "large_sparse_kernel_capacity_established": false
+}

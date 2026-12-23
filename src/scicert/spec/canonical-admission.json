@@ -1,0 +1,23 @@
+{
+  "format": "scicert-canonical-admission-contract/0.1",
+  "profile": "spd-bernoulli-mean-admission/v1",
+  "source_format": "scicert-canonical-admission-source/0.1",
+  "request_format": "scicert-canonical-admission-request/0.1",
+  "receipt_format": "scicert-canonical-admission-receipt/0.1",
+  "source": "Independently supplied canonical JSON bytes whose sorted native-world-invariant/v1 declarations bind exact canonical assumption and statement digests",
+  "request": "Independently supplied canonical JSON bytes binding the selected certificate root, source SHA-256, profile and sorted actual retained assumption closure",
+  "world_witness": "For every selected physical mean_discrepancy/v1 assumption, recompute the exact model solution and construct one shared linear target per physical target with the existing uniform_linear_world rule",
+  "native_effect": "Every retained mathematical assumption must have exactly one source declaration with the exact statement identity; physical, legacy, duplicate, unknown and unselected substitutions fail closed",
+  "native_replay": "Verifier-owned Lean captures exact source/request bytes, decodes them under the caller's bounded wire limits, proves every shared linear discrepancy witness from the actual matrix solution, proves declared native claims world-invariant, and audits SciCertReplay.admission separately",
+  "identity_tcb": "Host SHA-256 and graph/attachment identity checks bind exact bytes; Lean checks their bounded decoding and mathematical content but does not compute SHA-256",
+  "preservation": "Existing spd-bernoulli-mean/v1 and compartment-box-trajectory/v1 roots do not acquire these requirements",
+  "establishes": [
+    "Restricted uniform-Bernoulli linear-discrepancy nonvacuity",
+    "World invariance of source-declared native mathematical effects"
+  ],
+  "does_not_establish": [
+    "General joint-world consistency",
+    "Empirical adequacy or physical truth",
+    "Production qualification"
+  ]
+}

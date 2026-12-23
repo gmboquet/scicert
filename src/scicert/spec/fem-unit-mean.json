@@ -1,0 +1,41 @@
+{
+  "format": "scicert-fem-unit-mean-contract/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "profile": "fem-unit-mean/v1",
+  "claim_format": "scicert-fem-unit-mean-claim/0.1",
+  "claim_fields": [
+    "format",
+    "base",
+    "units",
+    "energy_scale",
+    "output_scale",
+    "energy_radius",
+    "output_radius",
+    "total_radius"
+  ],
+  "base_contract": "scientific-context.json",
+  "scale_contract": "unit-scale.json",
+  "rule_fields": [
+    "method",
+    "output",
+    "procedure",
+    "energy_witness",
+    "output_witness"
+  ],
+  "premises": [
+    "exact fem-typed-integral/v1 for the base output/context",
+    "exact fem-box-mean/v1 for the base procedure"
+  ],
+  "composition": "Reconstruct the typed base mean from the two proved premises, preserving every effect. Derive energy and output unit-scale claims from the same seven unit bases and exact base signature. Independently check both root witnesses through UnitScale. Require all converted radii nonnegative and each original energy/output/total radius no greater than its certified lower scale times the corresponding converted radius.",
+  "meaning": "Retain original typed energy/integral and conditional/canonical reference-mean theorems, both actual positive-real scale enclosures and exact converted bounds. Actual source Dirichlet energy magnitudes and actual weighted integral differences are divided by their coherent unit scales. The converted mean is the integral of the actual converted PDE output. Under the same mathematical box product law, the exact converted predictor average plus/minus the requested converted total radius covers that mean at the original risk.",
+  "irrational_center": "The center uses the actual positive real output scale. A lower enclosure is used only to certify a conservative radius; it is not substituted for the scale in the center. This profile does not certify a numerical enclosure of an observed/rounded center.",
+  "display_binding": "Native proofs bind the original requested unit-reading atom, complete reference context/types/derived dimensions/values, all unit bases, both scale enclosures, and all three converted radii. The source-decoded owned definition fixes the center semantics.",
+  "identity": "Reference target identity is preserved separately. Reading target identity includes the exact reference target and declared unit system, excluding candidates, radii, scale-enclosure tolerances and root witnesses. Identity hashes remain host TCB.",
+  "not_established": [
+    "Physical coordinate changes, measurement calibration, affine origins/offsets or empirical validation.",
+    "Actual study sampling, finite-IEEE execution, observed converted-center enclosures or realized target membership.",
+    "General physical transports, broader scientific/method coverage, native capacity and independent profile/production qualification."
+  ],
+  "production_admitted": false,
+  "project_completion_established": false
+}

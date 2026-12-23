@@ -1,0 +1,13 @@
+{
+  "format": "scicert-bounded-iid/0.1",
+  "claim_format": "scicert-bounded-iid-claim/0.1",
+  "theorem": "SciCert.Statistics.BoundedIID.coverage",
+  "meaning": "Conditional coverage of the common expectation by the numerical sample mean plus/minus total_radius, uniformly over probability spaces and bounded measurable independent common-mean observations, under an explicit uniform per-observation numerical error premise.",
+  "tail_witness": "Exact rational Taylor lower bound for exp(2*n*sampling_radius^2/(upper-lower)^2) must be at least 2/risk. total_radius must cover sampling_radius + numerical_error.",
+  "bounds": {"minimum_count": 1, "maximum_count": 2147483647, "maximum_degree": 32, "maximum_rational_bits": 256},
+  "actual_study_sampling_established": false,
+  "numerical_accuracy_established": false,
+  "source_binding": "Numeric-only checking uses the host JSON/rational decoder. Actual kernel replay independently decodes embedded original packet bytes and separate request bytes through the owned Lean JSON and rational codecs, proves their exact scientific parameter correspondence and derives coverage. Primitive input capture and hashing remain in the host TCB.",
+  "kernel_execution": "The public API and replay tool freshly compile the shared wire proofs, statistical method and input-specific exact_witness, source_packet, source_request, original_meaning and conclusion. Only actual compiler acceptance and all axiom audits establish kernel checking; generation alone and ordinary development receipts do not.",
+  "production_admitted": false
+}

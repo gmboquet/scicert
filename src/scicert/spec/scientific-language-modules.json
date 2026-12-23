@@ -1,0 +1,70 @@
+{
+  "format": "scicert-scientific-language-modules-contract/1",
+  "declaration_resolution": {
+    "entrypoint": "scicert.language.modules.resolve_modules",
+    "declaration": "scicert-language-module/0.1",
+    "interface": "scicert-language-module-interface/0.1",
+    "effects": "scicert-language-module-effects/0.1",
+    "dependency": "scicert-language-module-dependency/0.1",
+    "resolution": "scicert-language-module-resolution/0.1",
+    "semantic_version": "scicert-language-semantics/0.1",
+    "dependency_identity_fields": [
+      "path",
+      "version",
+      "module_sha256",
+      "source_sha256",
+      "interface_sha256",
+      "effect_sha256",
+      "semantic_version",
+      "adapter",
+      "adapter_identity",
+      "pinning"
+    ],
+    "expected": "Use a deterministic dependency-first closure with one selected version per path. Check authorized effects, axioms and semantic versions and retain the exact profile and proof obligations.",
+    "scope": "module-resolution-admission-only",
+    "proof_obligation_status": "PINNED_NOT_DISCHARGED",
+    "qualification_status": "NOT_QUALIFIED"
+  },
+  "historical_adapter": {
+    "format": "scicert-language-historical-adapter/0.1",
+    "identity_fields": [
+      "historical_module",
+      "historical_source",
+      "from_semantic_version",
+      "to_semantic_version",
+      "interface_sha256",
+      "effect_sha256",
+      "preservation_evidence",
+      "relation"
+    ],
+    "required": "Resolve the exact historical module and require the host to approve the exact adapter identity in the selected admission policy."
+  },
+  "bounded_native_graph": {
+    "entrypoint": "scicert.language.v1.modules_native.validate_native",
+    "profile": "scicert-v1-bounded-source-module-graph-native/1",
+    "lock": "scicert-v1-local-module-lock/1",
+    "report": "scicert-v1-module-native-report/1",
+    "host_inputs": ["original source and dependency bytes", "approved Lean environment", "host SHA-256 binding", "explicit filesystem authority when claimed"]
+  },
+  "governed_package": {
+    "manifest": "scicert-source-package/1",
+    "entrypoint": "scicert.language.v1.source_package.SourcePackagePolicy",
+    "authority_scope": "source-package-admission-only",
+    "required": "The host selects an active signed method/profile binding for each exact package manifest and independently reviews the currently installed build. Check the source package closure under the same host trust."
+  },
+  "proof_consumer_handoff": {
+    "entrypoint": "scicert.campaign.admission.PublicAdmissionAdapter.prepare_language_proof_consumer",
+    "binding_format": "scicert-language-proof-consumer-request/1",
+    "preparation_format": "scicert-language-proof-consumer-preparation/1",
+    "intake": "GEOLEAN-IN-W40-LANG01",
+    "producer_handoff": "GL-W40-LANG01-HANDOFF",
+    "formal_request": "GeoLean.General.ProofConsumerBinding",
+    "request_roles": ["consumer", "request", "logicalFoundation", "answerSlot", "target"],
+    "expected_statements": [
+      "GeoLean.General.ProfileAdmission.bindProofConsumer_accepts",
+      "GeoLean.General.ProfileAdmission.bindProofConsumer_exact"
+    ],
+    "required": "Bind the admitted profile and independently selected statement to the original request, foundations and answer slot. Retain the checked proof, named axiom audit and exact candidate interpreter and compiler identities.",
+    "candidate_evidence": "PENDING"
+  }
+}

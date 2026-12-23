@@ -1,0 +1,18 @@
+{
+  "format": "scicert-navier-stokes-stefan-certificate/0.1",
+  "profile": "navier-stokes-stefan/v1",
+  "model": "space-time-3d-incompressible-navier-stokes-enthalpy-stefan/v1",
+  "coordinates": "Polynomials use normalized x,y,z,t coordinates on [0,1]^4. Exact rational arithmetic evaluates derivatives, products, face restrictions and integrals.",
+  "equations": [
+    "density*(velocity_t + (velocity dot grad) velocity) - dynamic_viscosity*laplacian(velocity) + grad(pressure) + density*darcy_drag*(1-liquid_fraction)*velocity = density*body_force",
+    "divergence(velocity) = 0",
+    "enthalpy = heat_capacity*temperature + latent_heat*liquid_fraction",
+    "enthalpy_t + velocity dot grad(enthalpy) - thermal_conductivity*laplacian(temperature) = climate_source",
+    "liquid_fraction = (temperature-melting_temperature+transition_half_width)/(2*transition_half_width)",
+    "thermal_conductivity*temperature_z = climate_top_heat_flux at z=1; temperature is Dirichlet on the other five faces"
+  ],
+  "checks": "All three momentum equations, continuity, energy and phase constitution are checked as exact polynomial identities. Six velocity faces, five thermal faces, the top heat flux and all initial fields are checked exactly. Integral residual-square witnesses must bound the independently recomputed values.",
+  "outputs": "The checker integrates initial and final mean liquid fraction, melt-volume change, climate energy and time-average density-weighted x-directed outlet discharge. The threshold-exceeded flag only compares this declared outlet discharge with the supplied threshold; it is not a flood forecast.",
+  "results": "CLASSICAL_SOLUTION_VERIFIED requires every PDE residual and all declared initial and boundary residuals to vanish exactly. RESIDUAL_BOUND_VERIFIED only certifies integral residual-square bounds and never a solution-error bound.",
+  "scope": "Verification of an externally supplied candidate for the declared regularized equations on one normalized space-time rectangular cell. The regularized linear enthalpy constitution and Darcy drag are the declared phase model. This does not solve or correct a candidate, establish a free-surface air/water interface, mesh convergence, physical validation, a real climate prediction or an inundation map."
+}

@@ -1,0 +1,70 @@
+language "1.0";
+module hydrology.issue version "1";
+
+question flood {
+    unknown risk: Rational;
+    unknown action_limit: Rational;
+    assume probability = risk >= 0 and risk <= 1;
+    constraint fixed_policy = action_limit > 0 and action_limit <= 1;
+    decision warn = risk >= action_limit;
+    evidence timely via observation for warn = warn;
+    revision partition using timely = not timely;
+    progress preserve for warn = fixed_policy;
+    budget observations = 0;
+    budget proposals = 16;
+}
+
+investigation warning for flood {
+    times = timeline(epoch="UTC", schedule="issue_calendar", reserve=900[s]);
+    map_grid = frame(axes="east,north", datum="catchment_survey", unit="m");
+    basin = region(frame=map_grid, clock=times, geometry="connected_basins", support="catchment");
+    rain: Quantity<"m/s"> = source(asset="precipitation", role="issue", on=basin);
+    demand: Quantity<"m/s"> = source(asset="potential_evaporation", role="issue", on=basin);
+    area: Quantity<"m^2"> = source(asset="basin_area", role="fixed", on=basin);
+    capacity: Quantity<"m"> = source(asset="capacity", role="fit", on=basin);
+    direct: Rational = source(asset="direct_fraction", role="fit", on=basin);
+    delivered: Rational = source(asset="delivered_fraction", role="fit", on=basin);
+    drain: Quantity<"1/s"> = source(asset="soil_drain", role="fit", on=basin);
+    rapid: Quantity<"1/s"> = source(asset="fast_release", role="fit", on=basin);
+    base: Quantity<"1/s"> = source(asset="base_release", role="fit", on=basin);
+    route: Quantity<"1/s"> = source(asset="channel_release", role="fit", on=basin);
+    soil0: Quantity<"m"> = source(asset="opening_soil", role="initial", on=basin);
+    fast0: Quantity<"m"> = source(asset="opening_fast", role="initial", on=basin);
+    deep0: Quantity<"m"> = source(asset="opening_deep", role="initial", on=basin);
+    stream0: Quantity<"m"> = source(asset="opening_channel", role="initial", on=basin);
+    soil = stock(initial=soil0);
+    fast = stock(initial=fast0);
+    deep = stock(initial=deep0);
+    stream = stock(initial=stream0);
+    admissible = guard(test=capacity > 0[m] and soil >= 0[m] and soil <= capacity and fast >= 0[m] and deep >= 0[m] and stream >= 0[m] and area > 0[m^2] and rain >= 0[m/s] and demand >= 0[m/s] and direct >= 0 and direct <= 1 and delivered >= 0 and delivered <= 1 and drain > 0[1/s] and rapid > 0[1/s] and base > 0[1/s] and route > 0[1/s]);
+    saturation = law(value=magnitude_in(soil / capacity, "1"));
+    uptake = law(value=(1 - direct) * rain);
+    infiltration = law(value=uptake * (1 - saturation));
+    overflow = law(value=uptake - infiltration);
+    evaporation = law(value=demand * saturation);
+    recharge = law(value=drain * soil);
+    quick = law(value=rapid * fast);
+    slow = law(value=base * deep);
+    routed = law(value=route * stream);
+    soil_budget = balance(field=soil, rate=infiltration - evaporation - recharge);
+    fast_budget = balance(field=fast, rate=direct * rain + overflow - quick);
+    deep_budget = balance(field=deep, rate=recharge - slow);
+    stream_budget = balance(field=stream, rate=quick + slow - routed);
+    exterior = boundary(on=basin, part="lumped", family="ledger", value=rain - evaporation - routed);
+    integrator = method(space="lumped", time="euler", step=900[s], levels=3, tolerance=1/1000);
+    path = solve(equations=[soil_budget, fast_budget, deep_budget, stream_budget], boundaries=[exterior], guards=[admissible], method=integrator, iterations=1);
+    discharge = law(value=area * delivered * routed);
+    hourly = summary(solution=path, value=discharge, mode="mean", window=3600[s]);
+    threshold: Quantity<"m^3/s"> = source(asset="physical_threshold", role="fixed", on=basin);
+    cutoff: Rational = source(asset="frozen_action_limit", role="fixed", on=basin);
+    weights: Rational = source(asset="weather_path_weights", role="issue", on=basin);
+    first = crossing(series=hourly, level=threshold, weights=weights, direction="up");
+    chance = answer(target=risk, value=first);
+    policy = answer(target=action_limit, value=cutoff);
+    alert = requirement(decision=warn, answers=[chance, policy], lead=3600[s]);
+    gauge: Quantity<"m^3/s"> = source(asset="withheld_discharge", role="score", on=basin);
+    hydrometer = sensor(readings=gauge, calibration="rating_curve", errors="rating_errors", support="hourly_outlet");
+    matchup = observe(prediction=hourly, sensor=hydrometer, operator="outlet_mean");
+    comparison = assess(goal=alert, observations=[matchup], groups="basin_storm", protocol="first_crossing", reference="same_issue_forecast");
+    nonlinear = revise(site=infiltration, value=uptake * (1 - saturation) * (1 - saturation), trigger=partition, comparison=comparison, expect="less_infiltration_at_partial_saturation", contrary="no_separation_or_worse_warning", rounds=4, slots=4);
+}

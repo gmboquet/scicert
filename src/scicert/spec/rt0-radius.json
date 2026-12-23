@@ -1,0 +1,22 @@
+{
+  "format": "scicert-rt0-radius-semantics/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "kind": "OWNED_FORMAL_NUMERICAL_COMPONENT_NOT_A_PUBLIC_PACKET_PROFILE",
+  "geometry": "Source rational vertices define edge matrix A and J=abs(det A). Actual cell equality with Cell.ofRationalVertices, and nonzero source determinant, bind these data to the existing separated mesh. No submitted Jacobian, orientation sign, norm or quadrature formula is trusted.",
+  "basis": "The complete affine reference basis is [1,x_0,...,x_(D-1)], represented by the existing weighted finite-polynomial language with zero height exponent. The physical Piola flux component coefficients are [J^(-1)*sum_k A_jk*a_k, J^(-1)*A_j0*b, ..., J^(-1)*A_j(D-1)*b]. Actual pointwise component equality is proved using the source matrix and inverse cell map.",
+  "norm": "Cell norm squared is J times sum_j squaredMoment(component_coefficients_j), using the existing exact arbitrary-degree reference-simplex moment theorem and every ordered cross term. Actual integral(sum_j q_j^2) equals this rational value. The global squared norm is the finite sum over cells; actual a.e. cell agreement, null overlaps and zero exterior fields justify integral assembly.",
+  "residual": "For positive constant rational material k and physical piecewise constant gradient data g_i, residual coefficients subtract k*g_ij from the constant component coefficient, retaining every linear coefficient. The finite sum exactly equals the actual integral of |q-k*g|_2^2. This identity alone does not assert that g is the gradient of any trial state.",
+  "certificate_type": "RationalRT0Certificate is indexed by an actual separated mesh, complete facet pairing and independently prescribed rational loads. It contains rational source vertices, determinant and cell-correspondence witnesses, reference RT0 coefficients and the existing finite trace/source checks. The model target is still the existing fixed mesh/material/load Dirichlet problem, independent of this certificate's flux and the trial.",
+  "composition": "Actual source/interface/boundary checks construct the existing equilibrated flux. For an actual Dirichlet graph-space trial v, a proof that its L2 weak gradient equals the transported physical gradient field identifies the actual energy defect norm squared with k^(-1)*residualSquared. Positive k, nonnegative rational r and the finite exact inequality k^(-1)*residualSquared<=r^2 derive norm(G(u-v))<=r. No desired error theorem or integral bound is a supplied certificate field.",
+  "zero_trial": "The zero-trial constructor requires only the actual boundary/slab evidence, positive material and nonnegative radius with k^(-1)*normSquared<=r^2. The 2D example derives norm(G(u))<=3 from exact normalized squared norm 115/16; the 3D example derives norm(G(u))<=2 from 1421/432. The original nonzero loads define the unknown solutions; no exact solution is submitted.",
+  "proposal_calculator": "scicert.numerics.rt0_moments computes exact Fraction proposals for 2D/3D cells, with input, arithmetic and step limits. Its coefficients follow the Lean convention; tests compare with a separate physical-coordinate vertex-moment formula and reference transport under vertex reordering. It does not verify equilibrium, trial membership, original-byte correspondence or public root admission. Finite comparisons do not constitute universal host/Lean decoder equivalence.",
+  "source_profile": null,
+  "producer_lean_execution_authorized": false,
+  "not_established": [
+    "automatic piecewise P1 trial membership and weak-gradient correspondence in the actual homogeneous Dirichlet completion",
+    "independent original-byte mesh, material, load, candidate, flux, pairing and boundary-witness decoders and public FEM roots",
+    "scientific unit/frame and physical-domain interpretation of normalized coordinates",
+    "variable/tensor materials, higher-order reconstruction, non-equilibrated loads, general boundaries, complete dual-QoI or refinement/family certificates",
+    "universal host/Lean proposal correspondence, actual execution, independent scientific validation, production admission or full-project completion"
+  ]
+}

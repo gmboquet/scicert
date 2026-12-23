@@ -1,0 +1,43 @@
+{
+  "format": "scicert-fossil-observations/0.1",
+  "profile": "fossil-observations/v1",
+  "scope": "Bounded exact-rational verification of finite generative fossil/proxy observation operators, including biased preservation, censored counts, independent source-family holdouts, uncertain classification and an explicit unknown class. The checker verifies observable predictions and compatibility; it does not establish latent ecological history or empirical validation.",
+  "generative_operator": "Each latent state binds a taxon, positive finite individual count and source digest. Its observation process multiplies declared deposition, transport, preservation, diagenesis, exposure, collection and detection probabilities. The detected specimen count is binomial with the latent count and this product. A registered count below the declared detection limit is censored to zero. The full registered-count probability mass, occurrence probability, expected count and central equal-tail interval are recomputed exactly.",
+  "observations": "Recovered observations retain a nonnegative count interval rather than a point-only replacement. Their interval probability is summed from the exact registered-count mass. A positive likelihood is necessary for compatibility; lying outside a central prediction interval is reported as a diagnostic, not automatically called a contradiction. Observations beyond finite support or incompatible calibrated classifications remain OPEN/OBSERVATION_CONTRADICTION.",
+  "missingness": "Every process declares and sources either mnar-preservation-detection/v1 or missing-completely-at-random/v1. Non-recovery has no fabricated count or class distribution and is never converted to certain absence. Even a zero recovered count has only its model-conditional observation probability; it does not establish extinction, ecological absence or preservation-driven biological turnover.",
+  "taxonomy": "The classifier confusion model is row-stochastic over all registered classes and includes a strictly positive unknown-class probability for every latent taxon under explicit-retention/v1. Recovered nonzero observations carry a complete normalized class-probability distribution, retaining image/classifier uncertainty. Declared classification error expands each conditional class probability into a compatibility interval. Unknown-to-known reassignment and malformed likelihoods reject closed.",
+  "provenance_and_holdouts": "Every observation retains specimen, site, source-family, deposit, laboratory, instrument, preservation-regime, source and likelihood identities. A specimen, source family, or exact source/likelihood evidence pair cannot cross calibration/withheld partitions, preventing crop, source-family and relabelled-evidence leakage. Withheld observations must be independent-of-candidate/v1. Both partitions require recovered observations, and at least one withheld deposit/laboratory/instrument/preservation regime must differ from every calibration regime. Shift diagnostics remain visible and do not establish transportability.",
+  "claims": "Submitted occurrence probabilities, expected registered counts, central intervals, per-observation compatibility and overall compatibility are recomputed exactly. ecological_conclusion must remain not-established. Synthetic latent recovery has MODEL_CONDITIONAL_ONLY authority and real validation authority remains NOT_ESTABLISHED, including when study_sampling is labelled actual.",
+  "registered_originals": {
+    "request_format": "scicert-registered-fossil-observations-request/1",
+    "entry_point": "scicert.api.verify with original requested_claim bytes and digest-keyed attachments",
+    "source_reference": ["sha256", "bytes"],
+    "selected_records": {
+      "model": "scicert-fossil-registered-model/1",
+      "states": "One scicert-fossil-latent-count/1 by state ID",
+      "processes": "One scicert-fossil-observable-process/1 and scicert-fossil-missingness-warrant/1 by process ID",
+      "taxonomy": "scicert-fossil-taxonomic-calibration/1",
+      "observations": "One scicert-registered-fossil-measurement/1, scicert-fossil-observation-effort/1, original likelihood and the specimen, site and source-family scicert-fossil-acquisition-root/1 records by observation ID"
+    },
+    "effort": "Measurement selection binds the original process, planned and completed attempts, searched area and collection probability.",
+    "holdout": "A stable acquisition-root identity cannot appear in both calibration and withholding. The result reports the acquisition dimensions novel to the calibration roster and leaves transfer qualification open."
+  },
+  "resources": {
+    "maximum_states": 64,
+    "maximum_processes": 128,
+    "maximum_observations": 256,
+    "maximum_classes": 32,
+    "maximum_individuals_per_state": 128,
+    "rational_input_max_bits": 4096
+  },
+  "not_established": [
+    "independent scientific acceptance of fossil observations",
+    "independent real-observation validation or empirical transportability",
+    "ecological absence, extinction or biological turnover",
+    "actual-study sampling or acquisition",
+    "general non-binomial, continuous or spatial fossil processes",
+    "native original-byte profile replay",
+    "physical or production qualification"
+  ],
+  "qualification_status": "NOT_QUALIFIED"
+}

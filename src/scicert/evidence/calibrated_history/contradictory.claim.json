@@ -1,0 +1,17 @@
+{
+  "claim": {
+    "maximum_useful_width": "1/10",
+    "request_id": "synthetic-composed-historical-investigation/v1",
+    "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "study_sampling": "synthetic",
+    "target_horizon": {
+      "end": "1/2",
+      "horizon_id": "coupled-stage-horizon/v1",
+      "source_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "start": "0/1"
+    },
+    "target_id": "diversity-change"
+  },
+  "format": "scicert-w48-scientific-chain-semantic-request/0.1",
+  "source": "sha256:14c2837d39c3d06b1ba4b5fb9293a89652107c626aca3af50e2c613e1e2066f5"
+}

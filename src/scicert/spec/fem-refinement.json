@@ -1,0 +1,40 @@
+{
+  "format": "scicert-fem-refinement/0.1",
+  "profile": "fem-refinement/v1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "input_fields": [
+    "format",
+    "parent",
+    "child"
+  ],
+  "nested_mesh_contract": "Each parent and child is a complete scicert-fem-certificate/0.1 or 0.2 document, independently checked by verify_geometry_and_assembly with one shared resource budget. Vertex identifiers are local to each mesh.",
+  "dimensions": [
+    2,
+    3
+  ],
+  "containment": "For every child cell, every vertex must have nonnegative exact barycentric coordinates in exactly one parent cell. Convexity of the affine simplex extends vertex containment to the entire child cell.",
+  "coverage": "Child cells have positive measure and are pairwise non-overlapping under the nested FEM geometry check. The exact sum of child measures assigned to each parent must equal det(J)/2 in 2D or det(J)/6 in 3D. Containment, non-overlap and this equality establish coverage up to Lebesgue-null boundaries.",
+  "lean_theorems_reused": [
+    "SciCert.FEM.SimplexIntegration.Cell.covector_ge_of_vertices",
+    "SciCert.FEM.SimplexIntegration.SeparatedMesh.aedisjoint",
+    "SciCert.FEM.SimplexIntegration.SeparatedMesh.volume_sum"
+  ],
+  "resource_profile": {
+    "maximum_parent_elements": 128,
+    "maximum_child_elements": 4096,
+    "maximum_vertices_per_mesh": 8192,
+    "default_rational_input_max_bits": 4096,
+    "search": "Every parent/child pair is charged to the shared budget. Disjoint axis-aligned bounding boxes are the only skipped barycentric checks.",
+    "capacity_qualification": "NOT_ESTABLISHED"
+  },
+  "native_replay_scope": "The existing mesh library contains the supporting affine-cell, a.e.-disjointness and volume-sum theorems. No public original-byte per-input refinement replay adapter is claimed.",
+  "not_established": [
+    "PDE interpolation, prolongation, mesh transfer or approximation accuracy",
+    "material and physical boundary correspondence",
+    "convergence rate or asymptotic refinement family",
+    "physical domain adequacy and empirical validation",
+    "public original-byte native refinement replay",
+    "independent review, production admission and measured capacity"
+  ],
+  "qualification_status": "NOT_QUALIFIED"
+}

@@ -1,0 +1,96 @@
+{
+  "format": "scicert-affine-family-contract/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "carrier": "scicert-proof-program/0.5",
+  "atom_profiles": [
+    "affine-family/v1",
+    "affine-mean/v1"
+  ],
+  "claim_formats": [
+    "scicert-affine-family-claim/0.1",
+    "scicert-affine-family-claim/0.2",
+    "scicert-affine-mean-claim/0.1"
+  ],
+  "standalone_claim_is_certificate": false,
+  "pure_model_fields": [
+    "operator",
+    "rhs_coefficients",
+    "parameter_box",
+    "qoi",
+    "output_dimension"
+  ],
+  "approximation_fields": [
+    "candidate_coefficients",
+    "coordinate_radius"
+  ],
+  "model_equation": "A u(theta) = sum_k theta_k b_k for every real theta; fixed original A, ordered RHS coefficients",
+  "parameter_type": "Nonempty closed real box with dimensionless normalized coordinates; singleton [1,1] represents a constant affine coefficient",
+  "output_type": "Measures.Value model.outputType Real; v0.1 means dimension-indexed difference; v0.2 explicitly declares difference or point with nominal affine origin",
+  "target_definition": "Unique solution of the exact source model, then its affine QoI; independent of candidates, tolerances and uniqueness-proof choice",
+  "uniform_coordinate_bound": "sum_k max(abs(lower_k),abs(upper_k)) * radius_k <= requested coordinate_radius",
+  "uniform_qoi_bound": "sum_i abs(qoi_weight_i) * coordinate_radius",
+  "report_interval": "qoi_offset + sum_k interval_product(parameter_box_k, dot(qoi_weights,candidate_coefficients_k)); offset added once",
+  "family_rule": {
+    "method": "affine-family/v1",
+    "arguments": [
+      "coefficients"
+    ],
+    "premises": "Nonempty ordered list of solver certificates, matching the exact original operator, RHS and candidate coefficient vectors; per-instance QoI claims may be forgotten",
+    "effects": "Union of every coefficient proof's active mathematical assumptions"
+  },
+  "mean_rule": {
+    "method": "affine-mean/v1",
+    "arguments": [
+      "family",
+      "statistics"
+    ],
+    "premises": "Exact matching affine-family atom and bounded-iid atom",
+    "guards": [
+      "derived QoI error <= statistical numerical_error",
+      "statistical lower <= report lower - derived error",
+      "report upper + derived error <= statistical upper"
+    ],
+    "effects": "Union of both premises' active mathematical assumptions"
+  },
+  "family_soundness": "SciCert.General.AffineFamily.compatible_sound",
+  "mean_soundness": "SciCert.Statistics.AffineMean.compose",
+  "target_independence": "SciCert.General.AffineFamily.Model.output_independent",
+  "box_nonvacuity": "SciCert.General.AffineFamily.Model.input_nonempty",
+  "remaining_mean_hypotheses": [
+    "probability measure",
+    "inputs in the declared box",
+    "independent AE-measurable exact model outputs",
+    "common expectation under the input law"
+  ],
+  "excluded_inferences": [
+    "physical adequacy or scientific task adequacy",
+    "actual sampling acquisition validity",
+    "floating predictor implementation conformance",
+    "PDE continuum reliability",
+    "parameter-dependent operators",
+    "nonlinear parameter response",
+    "joint coverage from mere conjunction",
+    "fixed study-law or mean identity from the model-family identity alone",
+    "adaptive data-dependent candidate/statistical parameter selection without a certified procedure",
+    "implicit unit or origin conversion; explicit checked scalar unit transport is specified in measures.json"
+  ],
+  "caps": {
+    "coefficients": 16,
+    "rational_bits": 4096,
+    "statistical_rational_bits": 256
+  },
+  "qualification": "Universal method theorems and owned source reconstruction are distinct from profile, platform, producer and scientific qualification",
+  "displayed_bound_binding": {
+    "family": "SciCert.ProofInput.reported_binding",
+    "values": "SciCert.ProofInput.reported_bounds",
+    "policy": "Every displayed coordinate/QoI/predictor/output bound is kernel-equal to the formula for the exact requested family; public receipt and kernel result must agree"
+  },
+  "pure_model_fields_v0_2": [
+    "operator",
+    "rhs_coefficients",
+    "parameter_box",
+    "qoi",
+    "output_type"
+  ],
+  "legacy_semantics_equivalence": "SciCert.Statistics.AffineMean.legacy_quantity_coverage"
+}

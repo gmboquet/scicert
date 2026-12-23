@@ -1,0 +1,5133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scicert.invalid/schema/core-0.2.json",
+  "$defs": {
+    "ref": {
+      "type": "object",
+      "properties": {
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "kind": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+        },
+        "schema_version": {
+          "const": "0.2"
+        }
+      },
+      "required": [
+        "digest",
+        "kind",
+        "schema_version"
+      ],
+      "additionalProperties": false
+    },
+    "rational": {
+      "type": "string",
+      "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+      "maxLength": 2474
+    },
+    "unit": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": -127,
+        "maximum": 127
+      },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "type": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "bool"
+            }
+          },
+          "required": [
+            "tag"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "nat"
+            }
+          },
+          "required": [
+            "tag"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "quantity"
+            },
+            "unit": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -127,
+                "maximum": 127
+              },
+              "minItems": 7,
+              "maxItems": 7
+            }
+          },
+          "required": [
+            "tag",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "vector"
+            },
+            "length": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9223372036854775807
+            },
+            "unit": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -127,
+                "maximum": 127
+              },
+              "minItems": 7,
+              "maxItems": 7
+            },
+            "frame": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "domain": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "tag",
+            "length",
+            "unit",
+            "frame",
+            "domain"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "interval"
+            },
+            "unit": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -127,
+                "maximum": 127
+              },
+              "minItems": 7,
+              "maxItems": 7
+            }
+          },
+          "required": [
+            "tag",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "index"
+            },
+            "extent": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9223372036854775807
+            }
+          },
+          "required": [
+            "tag",
+            "extent"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "information": {
+      "type": "string",
+      "pattern": "^(Public|Observed:[a-zA-Z0-9_.-]+|Calibration:[a-zA-Z0-9_.-]+|Latent:[a-zA-Z0-9_.-]+)$"
+    },
+    "binder": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/type"
+        },
+        "information": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/information"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "type",
+        "information"
+      ],
+      "additionalProperties": false
+    },
+    "term": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "literal"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+              "maxLength": 2474
+            },
+            "unit": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -127,
+                "maximum": 127
+              },
+              "minItems": 7,
+              "maxItems": 7
+            }
+          },
+          "required": [
+            "tag",
+            "value",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "bool"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "tag",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "nat"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9223372036854775807
+            }
+          },
+          "required": [
+            "tag",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "var"
+            },
+            "index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9223372036854775807
+            }
+          },
+          "required": [
+            "tag",
+            "index"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "call"
+            },
+            "symbol": {
+              "type": "string",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/term"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tag",
+            "symbol",
+            "args"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "argument": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "term"
+            },
+            "value": {
+              "$ref": "#/$defs/term"
+            }
+          },
+          "required": [
+            "tag",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "object"
+            },
+            "value": {
+              "$ref": "#/$defs/ref"
+            }
+          },
+          "required": [
+            "tag",
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "proposition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "predicate"
+            },
+            "symbol": {
+              "type": "string",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/argument"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tag",
+            "symbol",
+            "args"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "and",
+                "or"
+              ]
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/proposition"
+              },
+              "minItems": 2
+            }
+          },
+          "required": [
+            "tag",
+            "items"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "implies"
+            },
+            "premise": {
+              "$ref": "#/$defs/proposition"
+            },
+            "conclusion": {
+              "$ref": "#/$defs/proposition"
+            }
+          },
+          "required": [
+            "tag",
+            "premise",
+            "conclusion"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "forall",
+                "exists"
+              ]
+            },
+            "binder": {
+              "$ref": "#/$defs/binder"
+            },
+            "body": {
+              "$ref": "#/$defs/proposition"
+            }
+          },
+          "required": [
+            "tag",
+            "binder",
+            "body"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          "required": [
+            "tag"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "interval": {
+      "type": "object",
+      "properties": {
+        "lower": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+          "maxLength": 2474
+        },
+        "upper": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+          "maxLength": 2474
+        }
+      },
+      "required": [
+        "lower",
+        "upper"
+      ],
+      "additionalProperties": false
+    },
+    "attachment": {
+      "type": "object",
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "media_type": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+        }
+      },
+      "required": [
+        "sha256",
+        "bytes",
+        "media_type"
+      ],
+      "additionalProperties": false
+    },
+    "attempt": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "status": {
+          "enum": [
+            "FAILED",
+            "VERIFIED"
+          ]
+        },
+        "candidate": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "kind": {
+                  "const": "vector"
+                },
+                "schema_version": {
+                  "const": "0.2"
+                }
+              },
+              "required": [
+                "digest",
+                "kind",
+                "schema_version"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "certificate": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "kind": {
+                  "const": "certificate"
+                },
+                "schema_version": {
+                  "const": "0.2"
+                }
+              },
+              "required": [
+                "digest",
+                "kind",
+                "schema_version"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "diagnostic": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "index",
+        "status",
+        "candidate",
+        "certificate",
+        "diagnostic"
+      ],
+      "additionalProperties": false
+    },
+    "draw": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "input": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+          "maxLength": 2474
+        },
+        "input_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "attempts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attempt"
+          },
+          "minItems": 0
+        },
+        "final": {
+          "enum": [
+            "VERIFIED",
+            "FALLBACK"
+          ]
+        },
+        "selected_attempt": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9223372036854775807
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enclosure": {
+          "$ref": "#/$defs/interval"
+        }
+      },
+      "required": [
+        "index",
+        "input",
+        "input_digest",
+        "attempts",
+        "final",
+        "selected_attempt",
+        "enclosure"
+      ],
+      "additionalProperties": false
+    },
+    "gate": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+        },
+        "kind": {
+          "enum": [
+            "mathematical",
+            "sampling",
+            "validation",
+            "replication",
+            "process",
+            "nonempty",
+            "scope",
+            "coverage",
+            "trust"
+          ]
+        },
+        "requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+          },
+          "minItems": 1
+        },
+        "required_statement": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "kind": {
+                  "const": "statement"
+                },
+                "schema_version": {
+                  "const": "0.2"
+                }
+              },
+              "required": [
+                "digest",
+                "kind",
+                "schema_version"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ref"
+          },
+          "minItems": 0
+        },
+        "method": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+        },
+        "max_age_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "requirement_ids",
+        "required_statement",
+        "candidates",
+        "method",
+        "max_age_seconds"
+      ],
+      "additionalProperties": false
+    },
+    "object": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "environment"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "lean_commit": {
+                  "type": "string",
+                  "pattern": "^[ -~]*$",
+                  "maxLength": 8192
+                },
+                "mathlib_commit": {
+                  "type": "string",
+                  "pattern": "^[ -~]*$",
+                  "maxLength": 8192
+                },
+                "dependency_lock": {
+                  "$ref": "#/$defs/attachment"
+                },
+                "registry_digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "checker_build": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "axiom_allowlist": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+                  },
+                  "minItems": 0
+                },
+                "profile": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+                }
+              },
+              "required": [
+                "lean_commit",
+                "mathlib_commit",
+                "dependency_lock",
+                "registry_digest",
+                "checker_build",
+                "axiom_allowlist",
+                "profile"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "space"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "dimension": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9223372036854775807
+                },
+                "unit": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": -127,
+                    "maximum": 127
+                  },
+                  "minItems": 7,
+                  "maxItems": 7
+                },
+                "frame_id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+                },
+                "domain_id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+                },
+                "norm": {
+                  "const": "euclidean/v1"
+                }
+              },
+              "required": [
+                "dimension",
+                "unit",
+                "frame_id",
+                "domain_id",
+                "norm"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "matrix"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "space": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "space"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9223372036854775807
+                  },
+                  "minItems": 2
+                },
+                "columns": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9223372036854775807
+                  },
+                  "minItems": 0
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+                    "maxLength": 2474
+                  },
+                  "minItems": 0
+                },
+                "encoding": {
+                  "const": "csr-rational/v1"
+                }
+              },
+              "required": [
+                "space",
+                "rows",
+                "columns",
+                "values",
+                "encoding"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "vector"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "space": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "space"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+                    "maxLength": 2474
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "space",
+                "values"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "model"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "operator": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "matrix"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "rhs_coefficient": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "vector"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "input_support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+                    "maxLength": 2474
+                  },
+                  "minItems": 1
+                },
+                "coordinate": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                "output_unit": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": -127,
+                    "maximum": 127
+                  },
+                  "minItems": 7,
+                  "maxItems": 7
+                },
+                "output_range": {
+                  "$ref": "#/$defs/interval"
+                }
+              },
+              "required": [
+                "operator",
+                "rhs_coefficient",
+                "input_support",
+                "coordinate",
+                "output_unit",
+                "output_range"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "physical-target"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "identifier": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+                },
+                "unit": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": -127,
+                    "maximum": 127
+                  },
+                  "minItems": 7,
+                  "maxItems": 7
+                },
+                "domain_id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+                },
+                "description": {
+                  "$ref": "#/$defs/attachment"
+                }
+              },
+              "required": [
+                "identifier",
+                "unit",
+                "domain_id",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "experiment"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "family": {
+                  "const": "bernoulli-product/v1"
+                },
+                "parameter_name": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+                },
+                "parameter_range": {
+                  "$ref": "#/$defs/interval"
+                },
+                "sample_count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9223372036854775807
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "conditioning": {
+                  "const": "unconditional"
+                },
+                "model": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "model"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "information_id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+                }
+              },
+              "required": [
+                "family",
+                "parameter_name",
+                "parameter_range",
+                "sample_count",
+                "support",
+                "conditioning",
+                "model",
+                "information_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "statement"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "context": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/binder"
+                  },
+                  "minItems": 0
+                },
+                "proposition": {
+                  "$ref": "#/$defs/proposition"
+                }
+              },
+              "required": [
+                "context",
+                "proposition"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "assumption"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "statement": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "statement"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "category": {
+                  "enum": [
+                    "mathematical",
+                    "sampling",
+                    "physical",
+                    "process"
+                  ]
+                },
+                "scope": {
+                  "$ref": "#/$defs/ref"
+                },
+                "evidence_required": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "statement",
+                "category",
+                "scope",
+                "evidence_required"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "procedure"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "experiment": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "experiment"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "candidate_coefficient": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "vector"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "rule": {
+                  "const": "enclosed-bernoulli-mean/v1"
+                },
+                "failure_upper": {
+                  "type": "string",
+                  "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+                  "maxLength": 2474
+                },
+                "radius": {
+                  "type": "string",
+                  "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+                  "maxLength": 2474
+                },
+                "fallback": {
+                  "const": "full-support-per-draw"
+                },
+                "stopping": {
+                  "const": "fixed-n"
+                },
+                "selection": {
+                  "const": "predeclared"
+                },
+                "numerical_bound": {
+                  "type": "string",
+                  "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+                  "maxLength": 2474
+                },
+                "allowed_information": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/information"
+                  },
+                  "minItems": 0
+                }
+              },
+              "required": [
+                "experiment",
+                "candidate_coefficient",
+                "rule",
+                "failure_upper",
+                "radius",
+                "fallback",
+                "stopping",
+                "selection",
+                "numerical_bound",
+                "allowed_information"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "event"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "experiment": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "experiment"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "parameter_scope": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "statement"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "conditioning": {
+                  "const": "unconditional"
+                },
+                "predicate": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "statement"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "experiment",
+                "parameter_scope",
+                "conditioning",
+                "predicate"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "risk-atom"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "event": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "event"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "failure_upper": {
+                  "type": "string",
+                  "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+                  "maxLength": 2474
+                },
+                "bound_certificate": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "certificate"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "event",
+                "failure_upper",
+                "bound_certificate"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "protocol"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "procedure": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "procedure"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "family_id": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "allocation_id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+                },
+                "sample_count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9223372036854775807
+                },
+                "retry_limit": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                "solver_build": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "model": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "model"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "threshold": {
+                  "type": "string",
+                  "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+                  "maxLength": 2474
+                },
+                "threshold_relation": {
+                  "const": "le"
+                },
+                "sampling_algorithm": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+                },
+                "source_manifest": {
+                  "$ref": "#/$defs/attachment"
+                }
+              },
+              "required": [
+                "procedure",
+                "family_id",
+                "allocation_id",
+                "sample_count",
+                "retry_limit",
+                "solver_build",
+                "model",
+                "threshold",
+                "threshold_relation",
+                "sampling_algorithm",
+                "source_manifest"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "run"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "protocol": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "protocol"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "origin": {
+                  "enum": [
+                    "synthetic-fixture",
+                    "recorded-study"
+                  ]
+                },
+                "commitment": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "attestation"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "allocation": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "attestation"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "draws": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/draw"
+                  },
+                  "minItems": 1
+                },
+                "sealed": {
+                  "type": "boolean"
+                },
+                "origin_attestation": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "attestation"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "protocol",
+                "origin",
+                "commitment",
+                "allocation",
+                "draws",
+                "sealed"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "observation"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "$ref": "#/$defs/attachment"
+                },
+                "measurement_model": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "statement"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "unit": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": -127,
+                    "maximum": 127
+                  },
+                  "minItems": 7,
+                  "maxItems": 7
+                },
+                "calibration": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "digest": {
+                        "type": "string",
+                        "pattern": "^sha256:[0-9a-f]{64}$"
+                      },
+                      "kind": {
+                        "const": "evidence"
+                      },
+                      "schema_version": {
+                        "const": "0.2"
+                      }
+                    },
+                    "required": [
+                      "digest",
+                      "kind",
+                      "schema_version"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0
+                },
+                "systematic_error_groups": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+                  },
+                  "minItems": 0
+                },
+                "partition": {
+                  "enum": [
+                    "training",
+                    "calibration",
+                    "validation",
+                    "replication"
+                  ]
+                },
+                "protocol": {
+                  "$ref": "#/$defs/ref"
+                },
+                "missingness_model": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "statement"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "censoring_model": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "statement"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "provenance": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "digest": {
+                        "type": "string",
+                        "pattern": "^sha256:[0-9a-f]{64}$"
+                      },
+                      "kind": {
+                        "const": "attestation"
+                      },
+                      "schema_version": {
+                        "const": "0.2"
+                      }
+                    },
+                    "required": [
+                      "digest",
+                      "kind",
+                      "schema_version"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0
+                }
+              },
+              "required": [
+                "data",
+                "measurement_model",
+                "unit",
+                "calibration",
+                "systematic_error_groups",
+                "partition",
+                "protocol",
+                "missingness_model",
+                "censoring_model",
+                "provenance"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "evidence"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "evidence_type": {
+                  "enum": [
+                    "code-verification",
+                    "solution-verification",
+                    "validation",
+                    "calibration",
+                    "replication",
+                    "falsification",
+                    "sensitivity",
+                    "review"
+                  ]
+                },
+                "claim": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "statement"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "observations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "digest": {
+                        "type": "string",
+                        "pattern": "^sha256:[0-9a-f]{64}$"
+                      },
+                      "kind": {
+                        "const": "observation"
+                      },
+                      "schema_version": {
+                        "const": "0.2"
+                      }
+                    },
+                    "required": [
+                      "digest",
+                      "kind",
+                      "schema_version"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0
+                },
+                "artifacts": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/attachment"
+                  },
+                  "minItems": 0
+                },
+                "protocol": {
+                  "$ref": "#/$defs/ref"
+                },
+                "scope": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "statement"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "limitations": {
+                  "$ref": "#/$defs/attachment"
+                }
+              },
+              "required": [
+                "evidence_type",
+                "claim",
+                "observations",
+                "artifacts",
+                "protocol",
+                "scope",
+                "limitations"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "warrant"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "assumption": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "assumption"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "digest": {
+                        "type": "string",
+                        "pattern": "^sha256:[0-9a-f]{64}$"
+                      },
+                      "kind": {
+                        "const": "evidence"
+                      },
+                      "schema_version": {
+                        "const": "0.2"
+                      }
+                    },
+                    "required": [
+                      "digest",
+                      "kind",
+                      "schema_version"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                },
+                "scope": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "statement"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "valid_from": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                "valid_until": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                "review": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "attestation"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "method": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+                }
+              },
+              "required": [
+                "assumption",
+                "evidence",
+                "scope",
+                "valid_from",
+                "valid_until",
+                "review",
+                "method"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "attestation"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "purpose": {
+                  "enum": [
+                    "protocol-commitment",
+                    "risk-allocation",
+                    "origin",
+                    "review",
+                    "withdrawal"
+                  ]
+                },
+                "signer_id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+                },
+                "issued_at": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                "payload": {
+                  "$ref": "#/$defs/attachment"
+                },
+                "signature": {
+                  "$ref": "#/$defs/attachment"
+                }
+              },
+              "required": [
+                "subject",
+                "purpose",
+                "signer_id",
+                "issued_at",
+                "payload",
+                "signature"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "trust-snapshot"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "as_of": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                "issuers": {
+                  "$ref": "#/$defs/attachment"
+                },
+                "advisories": {
+                  "$ref": "#/$defs/attachment"
+                },
+                "withdrawn": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^sha256:[0-9a-f]{64}$"
+                  },
+                  "minItems": 0
+                },
+                "expires_at": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                }
+              },
+              "required": [
+                "as_of",
+                "issuers",
+                "advisories",
+                "withdrawn",
+                "expires_at"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "policy"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+                },
+                "intended_use": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "statement"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "allowed_trust": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+                  },
+                  "minItems": 0
+                },
+                "accepted_warrant_methods": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9_.:/-]{0,127}$"
+                  },
+                  "minItems": 0
+                },
+                "maximum_risk": {
+                  "type": "string",
+                  "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+                  "maxLength": 2474
+                },
+                "gates": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/gate"
+                  },
+                  "minItems": 1
+                },
+                "requirement_inventory": {
+                  "$ref": "#/$defs/attachment"
+                }
+              },
+              "required": [
+                "name",
+                "intended_use",
+                "allowed_trust",
+                "accepted_warrant_methods",
+                "maximum_risk",
+                "gates",
+                "requirement_inventory"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "case"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "policy": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "policy"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "roots": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/ref"
+                  },
+                  "minItems": 1
+                },
+                "trust_snapshot": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "trust-snapshot"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "evaluation_time": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                "nonempty_witness": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "certificate"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "policy",
+                "roots",
+                "trust_snapshot",
+                "evaluation_time",
+                "nonempty_witness"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "certificate"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "rule": {
+                      "const": "assume/v1"
+                    },
+                    "environment": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "environment"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "premises": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}$"
+                          },
+                          "kind": {
+                            "const": "certificate"
+                          },
+                          "schema_version": {
+                            "const": "0.2"
+                          }
+                        },
+                        "required": [
+                          "digest",
+                          "kind",
+                          "schema_version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0
+                    },
+                    "conclusion": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "statement"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "witness": {
+                      "type": "object",
+                      "properties": {
+                        "assumption": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "assumption"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "assumption"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "rule",
+                    "environment",
+                    "premises",
+                    "conclusion",
+                    "witness"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "rule": {
+                      "const": "cut/v1"
+                    },
+                    "environment": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "environment"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "premises": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}$"
+                          },
+                          "kind": {
+                            "const": "certificate"
+                          },
+                          "schema_version": {
+                            "const": "0.2"
+                          }
+                        },
+                        "required": [
+                          "digest",
+                          "kind",
+                          "schema_version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0
+                    },
+                    "conclusion": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "statement"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "witness": {
+                      "type": "object",
+                      "properties": {
+                        "assumption": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "assumption"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "source": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "certificate"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "replacement": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "certificate"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "assumption",
+                        "source",
+                        "replacement"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "rule",
+                    "environment",
+                    "premises",
+                    "conclusion",
+                    "witness"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "rule": {
+                      "const": "spd-gershgorin/v1"
+                    },
+                    "environment": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "environment"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "premises": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}$"
+                          },
+                          "kind": {
+                            "const": "certificate"
+                          },
+                          "schema_version": {
+                            "const": "0.2"
+                          }
+                        },
+                        "required": [
+                          "digest",
+                          "kind",
+                          "schema_version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0
+                    },
+                    "conclusion": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "statement"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "witness": {
+                      "type": "object",
+                      "properties": {
+                        "matrix": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "matrix"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "stability_lower": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+                          "maxLength": 2474
+                        }
+                      },
+                      "required": [
+                        "matrix",
+                        "stability_lower"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "rule",
+                    "environment",
+                    "premises",
+                    "conclusion",
+                    "witness"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "rule": {
+                      "const": "linear-residual/v1"
+                    },
+                    "environment": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "environment"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "premises": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}$"
+                          },
+                          "kind": {
+                            "const": "certificate"
+                          },
+                          "schema_version": {
+                            "const": "0.2"
+                          }
+                        },
+                        "required": [
+                          "digest",
+                          "kind",
+                          "schema_version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0
+                    },
+                    "conclusion": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "statement"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "witness": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "model"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "candidate": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "vector"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "rhs": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "vector"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "residual_upper": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+                          "maxLength": 2474
+                        },
+                        "stability": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "certificate"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "model",
+                        "candidate",
+                        "rhs",
+                        "residual_upper",
+                        "stability"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "rule",
+                    "environment",
+                    "premises",
+                    "conclusion",
+                    "witness"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "rule": {
+                      "const": "coordinate-qoi/v1"
+                    },
+                    "environment": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "environment"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "premises": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}$"
+                          },
+                          "kind": {
+                            "const": "certificate"
+                          },
+                          "schema_version": {
+                            "const": "0.2"
+                          }
+                        },
+                        "required": [
+                          "digest",
+                          "kind",
+                          "schema_version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0
+                    },
+                    "conclusion": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "statement"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "witness": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "model"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "candidate": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "vector"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "solution_bound": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "certificate"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "coordinate": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9223372036854775807
+                        },
+                        "error_upper": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+                          "maxLength": 2474
+                        }
+                      },
+                      "required": [
+                        "model",
+                        "candidate",
+                        "solution_bound",
+                        "coordinate",
+                        "error_upper"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "rule",
+                    "environment",
+                    "premises",
+                    "conclusion",
+                    "witness"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "rule": {
+                      "const": "bernoulli-enclosure/v1"
+                    },
+                    "environment": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "environment"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "premises": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}$"
+                          },
+                          "kind": {
+                            "const": "certificate"
+                          },
+                          "schema_version": {
+                            "const": "0.2"
+                          }
+                        },
+                        "required": [
+                          "digest",
+                          "kind",
+                          "schema_version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0
+                    },
+                    "conclusion": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "statement"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "witness": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "model"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "candidate_coefficient": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "vector"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "qoi_bound": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "certificate"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "error_upper": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+                          "maxLength": 2474
+                        }
+                      },
+                      "required": [
+                        "model",
+                        "candidate_coefficient",
+                        "qoi_bound",
+                        "error_upper"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "rule",
+                    "environment",
+                    "premises",
+                    "conclusion",
+                    "witness"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "rule": {
+                      "const": "exp-lower/v1"
+                    },
+                    "environment": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "environment"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "premises": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}$"
+                          },
+                          "kind": {
+                            "const": "certificate"
+                          },
+                          "schema_version": {
+                            "const": "0.2"
+                          }
+                        },
+                        "required": [
+                          "digest",
+                          "kind",
+                          "schema_version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0
+                    },
+                    "conclusion": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "statement"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "witness": {
+                      "type": "object",
+                      "properties": {
+                        "argument": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+                          "maxLength": 2474
+                        },
+                        "degree": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9223372036854775807
+                        },
+                        "lower": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+                          "maxLength": 2474
+                        }
+                      },
+                      "required": [
+                        "argument",
+                        "degree",
+                        "lower"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "rule",
+                    "environment",
+                    "premises",
+                    "conclusion",
+                    "witness"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "rule": {
+                      "const": "bounded-mean/v1"
+                    },
+                    "environment": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "environment"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "premises": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}$"
+                          },
+                          "kind": {
+                            "const": "certificate"
+                          },
+                          "schema_version": {
+                            "const": "0.2"
+                          }
+                        },
+                        "required": [
+                          "digest",
+                          "kind",
+                          "schema_version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0
+                    },
+                    "conclusion": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "statement"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "witness": {
+                      "type": "object",
+                      "properties": {
+                        "experiment": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "experiment"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "procedure": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "procedure"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "pointwise_enclosure": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "certificate"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "tail": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "certificate"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "experiment",
+                        "procedure",
+                        "pointwise_enclosure",
+                        "tail"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "rule",
+                    "environment",
+                    "premises",
+                    "conclusion",
+                    "witness"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "rule": {
+                      "const": "coverage-event/v1"
+                    },
+                    "environment": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "environment"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "premises": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}$"
+                          },
+                          "kind": {
+                            "const": "certificate"
+                          },
+                          "schema_version": {
+                            "const": "0.2"
+                          }
+                        },
+                        "required": [
+                          "digest",
+                          "kind",
+                          "schema_version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0
+                    },
+                    "conclusion": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "statement"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "witness": {
+                      "type": "object",
+                      "properties": {
+                        "coverage": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "certificate"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "event": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "event"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "coverage",
+                        "event"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "rule",
+                    "environment",
+                    "premises",
+                    "conclusion",
+                    "witness"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "rule": {
+                      "const": "event-union/v1"
+                    },
+                    "environment": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "environment"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "premises": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}$"
+                          },
+                          "kind": {
+                            "const": "certificate"
+                          },
+                          "schema_version": {
+                            "const": "0.2"
+                          }
+                        },
+                        "required": [
+                          "digest",
+                          "kind",
+                          "schema_version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0
+                    },
+                    "conclusion": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "statement"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "witness": {
+                      "type": "object",
+                      "properties": {
+                        "atoms": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "digest": {
+                                "type": "string",
+                                "pattern": "^sha256:[0-9a-f]{64}$"
+                              },
+                              "kind": {
+                                "const": "risk-atom"
+                              },
+                              "schema_version": {
+                                "const": "0.2"
+                              }
+                            },
+                            "required": [
+                              "digest",
+                              "kind",
+                              "schema_version"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "minItems": 1
+                        }
+                      },
+                      "required": [
+                        "atoms"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "rule",
+                    "environment",
+                    "premises",
+                    "conclusion",
+                    "witness"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "rule": {
+                      "const": "event-implication/v1"
+                    },
+                    "environment": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "environment"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "premises": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}$"
+                          },
+                          "kind": {
+                            "const": "certificate"
+                          },
+                          "schema_version": {
+                            "const": "0.2"
+                          }
+                        },
+                        "required": [
+                          "digest",
+                          "kind",
+                          "schema_version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0
+                    },
+                    "conclusion": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "statement"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "witness": {
+                      "type": "object",
+                      "properties": {
+                        "source": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "risk-atom"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "destination": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "event"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "implication": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "certificate"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "source",
+                        "destination",
+                        "implication"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "rule",
+                    "environment",
+                    "premises",
+                    "conclusion",
+                    "witness"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "rule": {
+                      "const": "physical-transport/v1"
+                    },
+                    "environment": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "environment"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "premises": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}$"
+                          },
+                          "kind": {
+                            "const": "certificate"
+                          },
+                          "schema_version": {
+                            "const": "0.2"
+                          }
+                        },
+                        "required": [
+                          "digest",
+                          "kind",
+                          "schema_version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0
+                    },
+                    "conclusion": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "statement"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "witness": {
+                      "type": "object",
+                      "properties": {
+                        "procedure": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "procedure"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "coverage": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "certificate"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "discrepancy": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "assumption"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "discrepancy_upper": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+                          "maxLength": 2474
+                        }
+                      },
+                      "required": [
+                        "procedure",
+                        "coverage",
+                        "discrepancy",
+                        "discrepancy_upper"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "rule",
+                    "environment",
+                    "premises",
+                    "conclusion",
+                    "witness"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "rule": {
+                      "const": "false-accept/v1"
+                    },
+                    "environment": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "environment"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "premises": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}$"
+                          },
+                          "kind": {
+                            "const": "certificate"
+                          },
+                          "schema_version": {
+                            "const": "0.2"
+                          }
+                        },
+                        "required": [
+                          "digest",
+                          "kind",
+                          "schema_version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0
+                    },
+                    "conclusion": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "statement"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "witness": {
+                      "type": "object",
+                      "properties": {
+                        "coverage": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "certificate"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "threshold": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+                          "maxLength": 2474
+                        },
+                        "relation": {
+                          "const": "le"
+                        }
+                      },
+                      "required": [
+                        "coverage",
+                        "threshold",
+                        "relation"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "rule",
+                    "environment",
+                    "premises",
+                    "conclusion",
+                    "witness"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "rule": {
+                      "const": "nonempty-bernoulli/v1"
+                    },
+                    "environment": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "environment"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "premises": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}$"
+                          },
+                          "kind": {
+                            "const": "certificate"
+                          },
+                          "schema_version": {
+                            "const": "0.2"
+                          }
+                        },
+                        "required": [
+                          "digest",
+                          "kind",
+                          "schema_version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0
+                    },
+                    "conclusion": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "statement"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "witness": {
+                      "type": "object",
+                      "properties": {
+                        "experiment": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "experiment"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "parameter_witness": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+                          "maxLength": 2474
+                        }
+                      },
+                      "required": [
+                        "experiment",
+                        "parameter_witness"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "rule",
+                    "environment",
+                    "premises",
+                    "conclusion",
+                    "witness"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "rule": {
+                      "const": "nonempty-compartment-box/v1"
+                    },
+                    "environment": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "environment"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "premises": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}$"
+                          },
+                          "kind": {
+                            "const": "certificate"
+                          },
+                          "schema_version": {
+                            "const": "0.2"
+                          }
+                        },
+                        "required": [
+                          "digest",
+                          "kind",
+                          "schema_version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0,
+                      "maxItems": 0
+                    },
+                    "conclusion": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "statement"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "witness": {
+                      "type": "object",
+                      "properties": {
+                        "domain": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "compartment-domain"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "domain"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "rule",
+                    "environment",
+                    "premises",
+                    "conclusion",
+                    "witness"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "rule": {
+                      "const": "compartment-memory-error/v1"
+                    },
+                    "environment": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "environment"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "premises": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}$"
+                          },
+                          "kind": {
+                            "const": "certificate"
+                          },
+                          "schema_version": {
+                            "const": "0.2"
+                          }
+                        },
+                        "required": [
+                          "digest",
+                          "kind",
+                          "schema_version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0,
+                      "maxItems": 0
+                    },
+                    "conclusion": {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "statement"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "witness": {
+                      "type": "object",
+                      "properties": {
+                        "domain": {
+                          "type": "object",
+                          "properties": {
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}$"
+                            },
+                            "kind": {
+                              "const": "compartment-domain"
+                            },
+                            "schema_version": {
+                              "const": "0.2"
+                            }
+                          },
+                          "required": [
+                            "digest",
+                            "kind",
+                            "schema_version"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "domain"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "rule",
+                    "environment",
+                    "premises",
+                    "conclusion",
+                    "witness"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "coverage-report"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "procedure": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "procedure"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "coverage": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "certificate"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "run": {
+                  "type": "object",
+                  "properties": {
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "const": "run"
+                    },
+                    "schema_version": {
+                      "const": "0.2"
+                    }
+                  },
+                  "required": [
+                    "digest",
+                    "kind",
+                    "schema_version"
+                  ],
+                  "additionalProperties": false
+                },
+                "interval": {
+                  "$ref": "#/$defs/interval"
+                },
+                "target": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "experiment"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "digest": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "kind": {
+                          "const": "physical-target"
+                        },
+                        "schema_version": {
+                          "const": "0.2"
+                        }
+                      },
+                      "required": [
+                        "digest",
+                        "kind",
+                        "schema_version"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "procedure",
+                "coverage",
+                "run",
+                "interval",
+                "target"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "compartment-domain"
+            },
+            "schema_version": {
+              "const": "0.2"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "$ref": "#/$defs/attachment"
+                },
+                "request": {
+                  "$ref": "#/$defs/attachment"
+                },
+                "model": {
+                  "$ref": "#/$defs/attachment"
+                },
+                "forcing": {
+                  "$ref": "#/$defs/attachment"
+                },
+                "binding": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                },
+                "dependencies": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/attachment"
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "source",
+                "request",
+                "model",
+                "forcing",
+                "binding",
+                "dependencies"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "schema_version",
+            "payload"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "object_entry": {
+      "type": "object",
+      "properties": {
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "object": {
+          "$ref": "#/$defs/object"
+        }
+      },
+      "required": [
+        "digest",
+        "object"
+      ],
+      "additionalProperties": false
+    },
+    "bundle": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "scicert-bundle/0.2"
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/object_entry"
+          },
+          "minItems": 1,
+          "maxItems": 100000
+        },
+        "roots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ref"
+          },
+          "minItems": 1,
+          "maxItems": 1024
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attachment"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "format",
+        "objects",
+        "roots",
+        "attachments"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$ref": "#/$defs/bundle"
+}

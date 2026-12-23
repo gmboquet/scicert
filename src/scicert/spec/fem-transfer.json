@@ -1,0 +1,26 @@
+{
+  "format": "scicert-fem-transfer/0.1",
+  "profile": "fem-transfer/v1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "input_fields": [
+    "format",
+    "refinement",
+    "parent_nodal_values",
+    "child_nodal_values"
+  ],
+  "nested_contract": "The refinement is a complete scicert-fem-refinement/0.1 document. Its exact geometry, containment, non-overlap, measure coverage, assembled operators and resource accounting are reused rather than duplicated.",
+  "nodal_transfer": "Each child vertex value must equal the sum of exact parent barycentric weights times the parent element's nodal values. Every local cell representation is checked; parent and child vertex identifiers remain independent.",
+  "material_correspondence": "Every child cell's checked diffusion tensor must equal its containing parent cell's tensor exactly.",
+  "energy": "The parent and child assembled stiffness quadratic forms are independently recomputed for the submitted vectors and must be exactly equal. This is a transferred-vector energy result, not a full matrix identity established from one vector.",
+  "native_replay_scope": "Existing affine-cell and mesh-partition Lean results support the geometric argument. No public original-byte per-input transfer or energy replay adapter is claimed.",
+  "not_established": [
+    "physical boundary and Dirichlet trace correspondence",
+    "full prolongation matrix or global operator identity beyond the checked vector",
+    "solved Galerkin problems and best-approximation inequalities",
+    "approximation accuracy, convergence rates and asymptotic refinement families",
+    "physical domain adequacy and empirical validation",
+    "public original-byte native transfer replay",
+    "independent review, production admission and measured capacity"
+  ],
+  "qualification_status": "NOT_QUALIFIED"
+}

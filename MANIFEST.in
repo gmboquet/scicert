@@ -1,0 +1,19 @@
+include README.md
+include CHANGELOG.md
+include CONTRIBUTING.md
+include LICENSE
+include MANIFEST.in
+include constraints.lock
+recursive-include tests test_*.py
+recursive-include LICENSES *.txt
+recursive-include docs *.md
+include docs/assets/logos/scicert-logo.png
+recursive-include examples *.md *.sci *.csv *.py
+recursive-include lean *.toml *.json
+include lean/lean-toolchain
+recursive-include src/scicert *.py *.json *.ebnf *.lean *.sci *.md
+global-exclude *.py[cod] *.olean *.ilean *.trace *.so *.dylib *.dll
+global-exclude __pycache__
+prune .git
+prune build
+prune dist

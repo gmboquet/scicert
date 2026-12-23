@@ -1,0 +1,31 @@
+{
+  "format": "scicert-chronology-inference/0.1",
+  "profile": "chronology-inference/v1",
+  "scope": "Bounded exact-rational verification of a submitted joint age/state finite-mixture posterior with shared within-mode chronology, material-mode retention, numerical enclosures, one withheld affine proxy prediction and declared prior alternatives. This is a host accounting profile, not a posterior sampler or continuous-posterior qualification.",
+  "model": "The model, prior, likelihood, calibration representation, integration-error and withheld-observation premises retain their source digests. The study_sampling label may be actual, hypothetical or synthetic and never establishes actual acquisition.",
+  "dependence": "Every mode carries a complete age vector for all dates in one shared chronology group. Only joint-within-mode/v1 is accepted. Independent date resampling, mean-age collapse and inconsistent shared groups reject closed.",
+  "posterior": "Each mode has positive prior and likelihood weights. Unnormalized mass is their product, the normalizer is the exact sum and posterior weights are mass/normalizer. At least two modes must meet the declared material posterior-mass threshold; the submitted normalizer, age means and state mean are recomputed exactly.",
+  "continuous_age_history_reference": "verify_continuous_age_history independently verifies the optionally composed independently-integrable-affine-age-history/v1 reference. Each component binds a history, a distinct age mode and a strict age interval to affine prior/likelihood densities and an affine state map. Endpoint nonnegativity makes the densities nonnegative throughout each interval. Exact rational antiderivatives recompute the quadratic density integral and cubic age/state moments; no finite table, sampling or mean-age substitution is used. At least two histories must each retain at least two disjoint, strictly separated age intervals and every component must be retained. Submitted normalizer, component weights, age/state means, age enclosures and retained component identities reject on mismatch.",
+  "continuous_integration_error": "The continuous reference separately requires nonnegative age, inverse and prediction integration-error bounds plus an error-witness digest. Age errors expand the independently recomputed age means outward. Inverse and prediction errors remain available to the historical composition and are not hidden in prior sensitivity or structural discrepancy.",
+  "ordering": "The model probability that first_date_id has smaller age than second_date_id is summed over the joint modes. Mixed ordering must remain unestablished; even model-conditional ordering does not establish empirical or causal temporal order.",
+  "numerical_error": "Declared nonnegative age, state and prediction integration errors are applied outward to independently recomputed posterior quantities. They remain separate from prior sensitivity. Splitting a mode into equivalent smaller mass cells must preserve these exact quantities.",
+  "withheld_prediction": "An affine age/state prediction is evaluated in every mode. The submitted mean is the exact posterior mean and the enclosure is the full mode range expanded by prediction integration error. An observation outside that enclosure is reported, not hidden and not converted into an empirical validation decision.",
+  "prior_sensitivity": "At least one declared legal prior alternative is required. Each alternative has a premise digest and a complete nonnegative mode-weight map. Alternative normalizers, posterior quantities and ordering probabilities are recomputed; sensitivity ranges cover the baseline and every alternative. Convergence or invariance never establishes empirical prior or calibration validity.",
+  "claims": "All claimed exact values and enclosures reject on mismatch. The result remains OPEN/SOURCE_PREMISES_REQUIRED because arithmetic does not prove the declared source, acquisition, prior, likelihood, calibration, integration or observation premises.",
+  "resources": {
+    "maximum_dates": 32,
+    "maximum_modes": 128,
+    "maximum_prior_alternatives": 64,
+    "maximum_continuous_components": 128,
+    "rational_input_max_bits": 4096
+  },
+  "not_established": [
+    "qualification of continuous posteriors or general non-finite laws",
+    "empirical prior, likelihood, calibration or source validity",
+    "actual-study sampling or acquisition",
+    "empirical or causal temporal order",
+    "physical or production qualification",
+    "native original-byte profile replay"
+  ],
+  "qualification_status": "NOT_QUALIFIED"
+}

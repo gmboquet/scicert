@@ -1,0 +1,29 @@
+{
+  "format": "scicert-solver-certificate/0.1",
+  "arithmetic_models": [
+    "exact-rational/v1"
+  ],
+  "error_channels": [
+    "data",
+    "algebraic",
+    "roundoff",
+    "quadrature",
+    "geometry",
+    "boundary",
+    "reconstruction"
+  ],
+  "stability_models": [
+    "symmetric-diagonal-dominance/v1",
+    "verified-approximate-inverse/v1"
+  ],
+  "residual_norms": [
+    "euclidean/v1"
+  ],
+  "identity": "The verifier consumes the complete CSR operator, RHS, candidate, preconditioner identity and original-operator stability witness; convergence flags are not fields.",
+  "arithmetic": "Numerical inputs use canonical signed rational strings; quantities required nonnegative by their checking rule are checked separately. Computation uses exact rational arithmetic. No binary floating-point input is silently accepted. Optional finite binary32 or binary64 directed-rounding witnesses cover the residual upper bound and, in the residual magnitudes profile, the ordered original residual magnitudes. The exact squared upper-endpoint sum must fit the squared residual bound.",
+  "bound": "Symmetric row dominance s and Euclidean residual r imply coordinate radius r/s. Alternatively, a complete CSR approximate inverse R must satisfy ||I-R*A||_infinity <= q < 1; recomputed eta=||R*(b-A*candidate)||_infinity gives coordinate radius eta/(1-q), without symmetry or positive diagonal assumptions. This is an exact discrete-system bound. Physical error channel declarations do not prove their bounds or transport the result to another target.",
+  "approximate_inverse_wire": "stability={model:verified-approximate-inverse/v1,operator:original,inverse:complete-csr/v1,contraction:canonical-rational}. resource_bounds.max_nonzeros covers the sum of A and R nonzeros. The original Euclidean residual witness remains checked.",
+  "resource_width": "max_arithmetic_bits must cover the peak normalized rational numerator/denominator width checked through the shared budget and remain within host policy; this is not a native integer allocation or hard OS memory bound.",
+  "qualification": "Local certificate verification is development evidence only. Kernel-checkable export, independent arithmetic review, large-instance resource qualification and scientific profile admission remain separate gates.",
+  "source_kernel": "The public API/CLI support actual original-byte/request kernel proofs through the shared owned replay engine for both stability methods. solver-source.json defines the exact numerical claim and exclusions; physical error-channel declarations are not kernel-certified."
+}

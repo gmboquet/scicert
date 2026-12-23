@@ -1,0 +1,349 @@
+{
+  "format": "scicert-model-graph-native-cohort/0.1",
+  "module_count": 187,
+  "model_profile_audits": 39,
+  "bridge_root": "proofs/semantic-bridge",
+  "proof_root": "proofs",
+  "profile": "model-mean",
+  "fixtures": {
+    "model-graph-example-program.json": "graph-example-program.json",
+    "model-graph-example-request.json": "graph-example-request.json",
+    "model-graph-example-approval.json": "graph-example-approval.json"
+  },
+  "source_alias": "model-graph-source-alias.json",
+  "alias_module": "EnergyCompletion",
+  "alias_profile": "energy-spaces",
+  "groups": [
+    {
+      "root": "bridge",
+      "path": "strict-json",
+      "modules": [
+        "StrictJson",
+        "FormalGrammar",
+        "GrammarLemmas",
+        "ParserSoundness",
+        "RecursiveSoundness",
+        "ResourceSoundness",
+        "LexicalCompleteness",
+        "CompletenessSupport",
+        "ContainerCompleteness",
+        "GrammarCompleteness"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "canonical-json",
+      "modules": [
+        "CanonicalSort",
+        "ValueEquality",
+        "CanonicalValue",
+        "DecimalGeneration",
+        "CanonicalEncoding",
+        "CanonicalRuntime",
+        "RenderingGrammar",
+        "GrammarAscii",
+        "NormalizationResources",
+        "RenderingSize",
+        "CanonicalCompleteness",
+        "CanonicalCompletenessTests",
+        "CanonicalEncodingTests"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "reference-graph",
+      "modules": [
+        "EnvelopeTypes",
+        "EnvelopeCodec",
+        "ReferenceNodes",
+        "ReferenceBinding",
+        "RootGraph",
+        "AttachmentBinding",
+        "Inventory",
+        "GraphView",
+        "GraphTests",
+        "CanonicalPresentation",
+        "PresentationEncoding",
+        "PresentationTests",
+        "FinitePaths",
+        "BoundedPaths",
+        "TypedPaths",
+        "BoundedRank",
+        "GeneratedRoot",
+        "UniqueAdjacency",
+        "CachedRoot",
+        "GeneratedView",
+        "GenerationTests"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "scientific-ir",
+      "modules": [
+        "ScientificTypes",
+        "ScientificTerms",
+        "ScientificSubstitution",
+        "ScientificElaboration",
+        "ScientificLogic",
+        "ScientificScalars",
+        "ScientificTypeWire",
+        "ScientificTermWire",
+        "ScientificInterpretation",
+        "ScientificRequests"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "scientific-objects",
+      "modules": [
+        "ObjectBinding",
+        "ObjectScalars",
+        "ObjectSpaces",
+        "ObjectMatrices",
+        "ObjectModels",
+        "ObjectExperiments",
+        "ObjectPackets",
+        "ObjectTests"
+      ]
+    },
+    {
+      "root": "proofs",
+      "path": "",
+      "modules": [
+        "SciCert/Analysis",
+        "SciCert/MatrixBounds",
+        "SciCert/BoundedMean",
+        "SciCert/BernoulliLaw",
+        "SciCert/ModelMean",
+        "SciCert/TotalProcedure"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "scientific-numeric-grammar",
+      "modules": [
+        "NumericTextMeaning"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "scientific-predicates",
+      "modules": [
+        "ScientificMatrixMeaning",
+        "ScientificModelMeaning",
+        "ScientificNumericalMeaning",
+        "ScientificSamplingMeaning",
+        "ScientificProcedureMeaning",
+        "ScientificConcentration",
+        "ScientificCertificate",
+        "PredicateTests"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "scientific-statements",
+      "modules": [
+        "GuardDischarge"
+      ]
+    },
+    {
+      "root": "proofs",
+      "path": "",
+      "modules": [
+        "SciCert/EventBounds",
+        "SciCert/Semantics"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "scientific-claims",
+      "modules": [
+        "ClaimSyntax",
+        "ClaimObjects",
+        "ClaimTerms",
+        "CoreAtoms",
+        "CoreMeaning",
+        "ClaimContexts",
+        "ScientificPropositions",
+        "PropositionElaboration",
+        "PropositionMeaning",
+        "ClaimCompleteness",
+        "TermUniqueness",
+        "CoreCoherence",
+        "ContextCoherence",
+        "PropositionForms",
+        "PropositionCoherence",
+        "QuantityReflection",
+        "ClaimTests"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "scientific-roots",
+      "modules": [
+        "RuleWitnesses",
+        "RootObjects",
+        "CertificateViews",
+        "CertificateCalculus",
+        "SelectedRoot",
+        "RootComposition",
+        "PrimitiveRules",
+        "ProofConstruction",
+        "RootTests"
+      ]
+    },
+    {
+      "root": "proofs",
+      "path": "",
+      "modules": [
+        "SciCert/PhysicalDecision",
+        "SciCert/Composition"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "scientific-methods",
+      "modules": [
+        "ClosedClaims",
+        "NumericalDescriptions",
+        "ResidualCoordinateRules",
+        "ExactLinearSolution",
+        "EnclosureMeanRules",
+        "CoverageDescriptions",
+        "PhysicalDecisionRules",
+        "ScopedEvents",
+        "EventImplicationRule",
+        "CanonicalCoverageEvent",
+        "ScopedJointEvents",
+        "EventUnionRule",
+        "MethodConstruction",
+        "MethodRuntimeHarness"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "scientific-ir",
+      "modules": [
+        "GeneralNumerical",
+        "GeneralStatistical"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "general-certificates",
+      "modules": [
+        "ScientificDimensions",
+        "VariationalCertificates",
+        "StatisticalCertificates",
+        "IntervalElements",
+        "GeneralTests"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "fem-interval",
+      "modules": [
+        "IntervalAssembly",
+        "PoissonWitness",
+        "PoissonWeak",
+        "PoissonEnergy",
+        "IntervalProfile",
+        "IntervalTests"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "flux-certificates",
+      "modules": [
+        "FluxMajorant",
+        "IntervalFlux",
+        "FluxStatistics",
+        "FluxProfile",
+        "FluxTests"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "energy-spaces",
+      "modules": [
+        "EnergyCompletion",
+        "IntervalEnergySpace",
+        "EnergyVariational",
+        "NodalOutputs",
+        "OutputProfile",
+        "OutputStatistics",
+        "EnergyTests",
+        "OutputRuntimeHarness"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "shared-framework",
+      "modules": [
+        "OutputGoals",
+        "CommonLogic",
+        "CommonRegistry",
+        "CommonSyntax",
+        "LegacyArchive",
+        "CommonProgram",
+        "CommonTests",
+        "CommonRuntimeHarness"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "statistical-program",
+      "modules": [
+        "FiniteLaw",
+        "OutputFamilies",
+        "StatisticalTransport",
+        "FiniteSyntax",
+        "ExtendedBase",
+        "ExtendedRegistry",
+        "ExtendedSyntax",
+        "ExtendedProgram",
+        "StatisticalTests",
+        "StatisticalRuntimeHarness"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "symbolic-statistics",
+      "modules": [
+        "BernoulliStatistics",
+        "BernoulliOutputMean",
+        "BernoulliMeanClaims",
+        "BernoulliMeanSyntax",
+        "BernoulliMeanRegistry",
+        "BernoulliMeanProgram",
+        "BernoulliMeanTests",
+        "BernoulliMeanRuntimeHarness"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "model-targets",
+      "modules": [
+        "ScientificModel",
+        "ModelOutputValue",
+        "ModelMean",
+        "ModelTargetSyntax",
+        "ModelTargetRegistry",
+        "ModelMeanTests"
+      ]
+    },
+    {
+      "root": "bridge",
+      "path": "model-mean",
+      "modules": [
+        "ModelMeanProgram",
+        "ModelMeanSourceTests",
+        "ModelGraphSyntax",
+        "ModelGraphProgram",
+        "ModelGraphTests",
+        "ModelMeanRuntimeHarness",
+        "ModelGraphRuntimeHarness"
+      ]
+    }
+  ]
+}

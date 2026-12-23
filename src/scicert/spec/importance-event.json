@@ -1,0 +1,23 @@
+{
+  "format": "scicert-importance-event-contract/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "carrier": "scicert-proof-program/0.5",
+  "atom_profile": "importance-event/v1",
+  "claim_format": "scicert-importance-event-claim/0.1",
+  "claim_fields": ["format", "family", "statistics", "coordinate", "split", "proposal_mass", "threshold", "inputs", "lower", "upper"],
+  "rule_fields": ["method", "family", "degree"],
+  "premise": "Exactly matching affine-family/v1 certificate; preserve every active mathematical assumption",
+  "target": "Probability that the exact discrete-model QoI is at least threshold, under the model's normalized continuous uniform-box noise law. Independent of proposal, candidates, tolerances and records when the exact model/law/threshold is unchanged.",
+  "types": "Threshold has the model's exact output type, including point origin. Numerical radius is a difference of the same dimension. Result endpoints and weights are dimensionless probabilities/scalars; no affine point is multiplied by an importance weight.",
+  "proposal": "Partition the selected normalized noise coordinate at split s in (0,1). Target stratum masses are s and 1-s. Proposal is the mixture of target conditional laws with masses q and 1-q, q in [0,1]; normalization is proved.",
+  "weights": "Target stratum mass / proposal stratum mass, with zero extension only where a proved event-support condition permits omitted mass. Division-by-zero defaults are not evidence of support.",
+  "support": "A stratum may have zero proposal mass only when a uniform numerical QoI upper bound is strictly below the event threshold. Each potentially active stratum must have positive proposal mass and its weight must fit the statistical upper bound.",
+  "numerical_brackets": "Lower indicator is one only when predictor minus certified QoI error is at least threshold. Upper indicator is one when predictor plus error is at least threshold. Ambiguous observations remain in the full fixed-count report with different lower/upper contributions.",
+  "statistics": "Reuse bounded-iid exact Taylor/exponential witnesses with support lower zero and numerical_error zero. Concentration applies to the exact weighted indicator under the proved proposal product law; numerical classification uncertainty is handled by brackets.",
+  "report": "Lower = max(0, mean weighted lower indicator - total_radius); upper = min(proved target active-stratum mass, mean weighted upper indicator + total_radius). Empty realized intervals are explicit valid failure outcomes, never silently discarded or converted to membership evidence.",
+  "records": "Exactly count rational noise vectors of the model dimension, coordinates in [0,1], within positive-mass proposal strata. Exact record binding proves report arithmetic, not that a physical sampler generated those records.",
+  "general_theory": "Arbitrary finite measurable partitions of arbitrary probability spaces, integrand-local support, normalized mixtures, exact integral transport and non-enumerative enclosed importance-sampling coverage. Public v1 witnesses specialize to two uniform-box strata and affine numerical model families.",
+  "source_binding": "Independent original-byte claim/rule decoding and requested-root/effect equality; kernel checks scalar guards, record endpoints, weights, masks, threshold type and displayed law labels. SHA256 target identities remain in the named host cryptographic boundary.",
+  "bounds": {"coordinate": "0 through model_dimension-1, at most 15", "rational_input_bits": 256, "witness_degree": "0 through 32", "program_and_generated_source_limits": "Unchanged shared carrier limits"},
+  "not_established": ["actual proposal sampling or record acquisition", "floating execution conformance", "conditional-on-record coverage", "fixed target membership", "arbitrary adaptive proposal fitting or stopping", "general unbounded-ratio moment/tail profiles", "continuum discretization or physical adequacy", "production or full-project qualification"]
+}

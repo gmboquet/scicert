@@ -1,0 +1,70 @@
+{
+  "format": "scicert-multirate-coupling/0.1",
+  "profile": "coupling/v3",
+  "model": "Two scalar affine ODE components coupled to one another: slow'=slow_self*slow+slow_other*fast+slow_offset and fast'=fast_self*fast+fast_other*slow+fast_offset.",
+  "scheme": "frozen-slow-fast-micro-slow-macro/v1. Each fast explicit-Euler microstep uses the macro-start slow state. The slow explicit-Euler macro-step then uses the final fast microstate. Every actual stage equation is recomputed with zero residual.",
+  "identities": "model_digest is the core canonical digest of scicert-multirate-model/0.1 containing the exact scheme and affine source coefficients. state_digest is the core canonical digest of scicert-multirate-state/0.1 containing the actual start, end, micro-step ratio and realized states. stage_digest is the core canonical digest of scicert-multirate-stage/0.1 containing model_digest and every stage field except the two digest fields. Changed sources, times, ratios, states or declared defect/roundoff bounds therefore cannot reuse stale host identities; recomputed identities still require all equation and defect checks.",
+  "defect": "For every micro interval, both component states are linearly interpolated. The derivative-minus-original-coupled-field residuals are quadratic in normalized time. Exact samples at 0, 1/2 and 1 determine both endpoints and the critical residual, yielding the exact continuous supremum. Splitting, frozen-slow lag and interpolation errors therefore remain in the bound.",
+  "accumulation": "The maximum absolute matrix row sum is the max-norm Lipschitz constant. The exact continuous defect and explicit roundoff channel enter a checked rational Grönwall recurrence. Sound bounds above accuracy_bound return OPEN.",
+  "moving_box_exchange_schedule": {
+    "library": "scicert.numerics.multirate_coupling.moving_box_exchange_schedule",
+    "request": "The independent request selects the two original moving Cartesian grids and the complete nested macro and exchange partitions. Each grid declares the left and right cells, common axes, frame and time datum.",
+    "result": "Integrate both opposite-box overlaps using the actual affine motion on every exchange window. Normalize each by the same donor's swept area. A result carries exact geometry coefficients for the scheduled exchange and its original digests. The downstream stock updates, event closure and propagated error require their own check."
+  },
+  "moving_box_history": {
+    "library": "scicert.numerics.moving_box_history.verify_moving_box_history",
+    "producer": "scicert.numerics.moving_box_history.produce_moving_box_history",
+    "language": "dynamics.moving_box_history",
+    "native_entry": "scicert.language.v1.moving_box_history_native.certify_moving_box_history",
+    "native_scope": "An original two-box strip with a fixed outer rectangle and independently moving dividers. The selected exchange partition contains each grid knot and crossing. The owned proof decodes the original declaration, request, geometry, model and observation bytes, and proves conservation and finite closing error with separately checked transport and impulse bounds.",
+    "request": "Select the original geometry schedule and stock model by raw SHA-256. The stock model gives original nonnegative stocks, opening radii, one finite absolute discrepancy allowance per exchange and exact internal timed transfers with separate radii. The target selects one closing stock and a tolerance on the complete geometry horizon.",
+    "exchange": "At each selected exchange interval the moving-grid weights multiply the corresponding current donor stocks. Both directed transfers are checked under one bound on the sum of their absolute discrepancies. Debit each transfer once and credit it once to the other box. Apply only the selected internal event after the exchange ending at its instant. Check each closing stock and retain the full order.",
+    "error": "Carry each opening, exchange and event channel by the same nonnegative column-stochastic transfer matrix. Add each independent exchange or event bound to its matching channel and both coordinates. Require the stock enclosure to stay nonnegative at selected boundaries and before events. A radius above the selected tolerance leaves the result open.",
+    "authority": "The result bounds the finite selected stock recurrence for inputs within the declared opening envelope. The driving model uses the chosen overlap fractions as exchange coefficients. Native proof, continuum correspondence and field qualification require separate evidence."
+  },
+  "moving_box_ensemble": {
+    "library": "scicert.numerics.moving_box_ensemble.verify_moving_box_ensemble",
+    "producer": "scicert.numerics.moving_box_ensemble.produce_moving_box_ensemble",
+    "language": "dynamics.moving_box_ensemble",
+    "publication": "scicert-language publish-moving-box-ensemble regenerates each selected history and the ensemble packet from the original models under one logical production budget. It publishes the raw original and generated objects with the completed typed workflow, including its receipt and replay. A resource stop within the selected sampler keeps its partial trace and terminal reason.",
+    "publication_review": "scicert-language review-moving-box-ensemble independently selects the manifest, source, request and binding. Under the selected checker and registry it regenerates every history, the sampler and the typed workflow from model originals and compares the complete original manifest, work and contents. Successful reconstruction retains the scoped complete or partial sampler result with native, empirical and measured-resource authority open.",
+    "request": "Bind the original finite sampling request, the ordered case roster and one closing-stock threshold on the common exact receiver grid, box and elapsed endpoint. Each case selects its original moving-box request and observed report.",
+    "result": "Check every conditional history. Sum the declared masses of definite threshold successes for the lower probability and include the cases still possible for the upper probability. Record the original state-enclosure and verdict for each accepted draw. Recompute and retain the declared stream, rejected rank attempts, accepted draws and terminal event with its resource reason, including partial executions.",
+    "authority": "The probability enclosure uses the complete specified finite law and the pointwise conditional bounds. The realized stream is deterministic and supplies a trace of the selected experiment. Physical input probabilities, independence of random samples, population coverage and field validation require additional evidence."
+  },
+  "periodic_reactive_split": {
+    "library": "scicert.numerics.reactive_split.verify_reactive_split",
+    "language": "dynamics.reactive_split",
+    "originals": "scicert-periodic-reactive-split-request/1 selects raw grid, clock, upwind method, mobile field and cell schedule SHA-256 identities. The schedule binds the same originals. The distinct scicert-periodic-reactive-split-report/1 packet binds that request, every declared substep and the complete terminal field.",
+    "transport": "A single positive-duration macrostep uses the exact equal-width cyclic predecessor stencil, nonnegative original cell averages and nonnegative velocity. The Courant number must be at most 1. Recompute outgoing flux, transported averages and wet flags from the selected originals.",
+    "reaction": "Each cell starts from exactly width times its transported mobile mean, with independently retained product stock. Every selected implicit quadratic step preserves both masses in total, uses the active volume for concentration and stays within its exact residual allowance.",
+    "reset": "A positive active volume may change only at the independently selected exact boundary event. The prepared state retains both masses and recomputes concentration using the new volume.",
+    "error": "Accumulate exact selected residual allowances through the monotone implicit recurrence, maintaining separate radii for mobile, product and concentration. The reported concentration radius must meet the selected tolerance independently for every cell.",
+    "authority": "Conditional enclosure for the same finite split reference. Spatial and time discretization error against the original continuum model, splitting and lag error, physical applicability and native qualification remain separate."
+  },
+  "periodic_reactive_unsplit": {
+    "library": "scicert.numerics.reactive_split.verify_reactive_unsplit",
+    "language": "dynamics.reactive_unsplit",
+    "request": "Select the exact finite split request, a terminal concentration cell, a nonnegative absolute tolerance and a positive limit on the size of the union clock. Check the original split candidate packet and its five original source roles under the same byte and arithmetic budgets.",
+    "comparison": "For each cell and at each of its original substep ends, add the fraction of the macrostep remaining times the displacement from transported mass back to opening mass. Clip the adjusted mass at zero. Join the adjusted masses by affine pieces starting at the original opening mass and ending at the original candidate mass.",
+    "defect": "Partition by all original substep endpoints. On each interval recompute the maximum absolute derivative-minus-field residual across the cells. The simultaneous field is cyclic upwind transport of mobile mass and quadratic loss using the active rate divided by volume squared. Use the endpoints and any interior critical point of each quadratic residual.",
+    "result": "The cyclic transport generator and the nonnegative quadratic loss are nonexpansive in the maximum norm over nonnegative trajectories. Sum interval duration times maximum defect. Intersect the terminal enclosure with the nonnegative invariant box bounded above by the largest opening mobile mass. Divide by the selected terminal volume and compare the resulting radius to the original tolerance.",
+    "continuum": "Request version 2 explicitly selects piecewise-constant reconstruction of the original periodic cell averages and a spatially uniform effective quadratic coefficient. Verify that rate divided by active volume squared agrees in every cell on each part of the union clock. Under the uniform coefficient the original cell-mass representation decays along each characteristic by m divided by (1 plus m times the integrated coefficient). The Courant bound makes the final cell average an exact two-cell mixture of the reacted opening masses, divided by the accepted target volume.",
+    "combined_error": "The reacted global opening extrema give spatially constant solutions of the same-grid ODE, bounding each cell by comparison. Intersect that interval with the integrated-defect enclosure, then bound the spatial error by the largest distance from its endpoints to the exact characteristic concentration. Add the radius from the candidate to the same-grid interval to this spatial radius and apply the original tolerance. Report both components, the exact reference, and the combined result.",
+    "authority": "Version 1 is a conditional host enclosure for the simultaneous ODE on the same spatial grid and clock. Version 2 also bounds the explicitly selected periodic continuum profile. For other reconstructions, heterogeneous coefficients, field suitability and native proof, additional evidence is required."
+  },
+  "resources": {
+    "maximum_macro_stages": 512,
+    "maximum_micro_steps_per_macro": 64,
+    "maximum_gronwall_series_degree": 256,
+    "rational_input_max_bits": 4096
+  },
+  "not_established": [
+    "higher-order or stiff multirate convergence",
+    "general nonlinear coupling",
+    "event completeness",
+    "empirical or physical validation",
+    "production admission"
+  ],
+  "qualification_status": "NOT_QUALIFIED"
+}

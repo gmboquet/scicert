@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SciCert project acceptance evidence",
+  "description": "A host-derived result for a scoped predicate. Supporting files are inventory. The verdict applies to the named check and replay scope.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "check_id", "candidate", "validator", "trust_snapshot", "replay_sha256",
+               "evidence_roots", "supporting_files", "verdict", "scope", "premises", "blockers"],
+  "properties": {
+    "format": { "const": "scicert-project-acceptance-evidence/1" },
+    "check_id": { "type": "string", "minLength": 1 },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_digest", "build_digest", "registry_digest"],
+      "properties": {
+        "source_digest": { "$ref": "#/$defs/digest" },
+        "build_digest": { "$ref": "#/$defs/digest" },
+        "registry_digest": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "validator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source_sha256"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "source_sha256": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "trust_snapshot": { "$ref": "#/$defs/digest" },
+    "replay_sha256": { "$ref": "#/$defs/digest" },
+    "evidence_roots": { "$ref": "#/$defs/files" },
+    "supporting_files": { "$ref": "#/$defs/files" },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "replay_status"],
+      "properties": {
+        "status": { "enum": ["ESTABLISHED", "NOT_ESTABLISHED"] },
+        "replay_status": { "type": "string", "minLength": 1 }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["admitted_family", "host_profile", "coverage", "claim_layers"],
+      "properties": {
+        "admitted_family": { "type": "string", "minLength": 1 },
+        "host_profile": { "type": "string", "minLength": 1 },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "requirements": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/count" }
+            }
+          },
+          "additionalProperties": { "$ref": "#/$defs/count" }
+        },
+        "claim_layers": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "premises": { "type": "object", "additionalProperties": { "type": "boolean" } },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "layer"],
+        "properties": {
+          "code": { "type": "string", "minLength": 1 },
+          "layer": { "type": "string", "minLength": 1 },
+          "root": { "type": "string", "minLength": 1 },
+          "diagnostic": { "type": "string", "minLength": 1 },
+          "case_id": { "type": ["string", "null"] },
+          "regime_cell": { "type": ["string", "null"] },
+          "case": { "type": "string", "minLength": 1 },
+          "decision": { "type": "string", "minLength": 1 },
+          "gate": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 },
+          "observation": { "enum": ["EXPECTED_ADVERSE", "EXPECTED_REJECTION"] },
+          "assumption_sha256": { "type": "array", "items": { "$ref": "#/$defs/digest" } },
+          "premises": { "$ref": "#/$defs/detail_list" },
+          "unmet_obligations": { "$ref": "#/$defs/detail_list" },
+          "missing_guards": { "$ref": "#/$defs/detail_list" },
+          "established_cases": { "$ref": "#/$defs/count" },
+          "required_cases": { "$ref": "#/$defs/count" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "count": { "type": "integer", "minimum": 0 },
+    "detail_list": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "files": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "bytes", "sha256"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "bytes": { "type": "integer", "minimum": 0 },
+          "sha256": { "$ref": "#/$defs/digest" }
+        }
+      }
+    }
+  }
+}

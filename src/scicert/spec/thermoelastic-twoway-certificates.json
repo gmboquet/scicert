@@ -1,0 +1,24 @@
+{
+  "format": "scicert-thermoelastic-certificate/0.2",
+  "model": "two-way-discrete-thermoelastic/v1",
+  "equations": [
+    "A_T T = f_T + G U",
+    "tau = I T",
+    "A_U U = f_U + C tau"
+  ],
+  "candidate": "The producer supplies temperature theta, interface temperature t and displacement u. The verifier independently evaluates r_T=f_T+G*u-A_T*theta, r_I=I*theta-t and r_U=f_U+C*t-A_U*u in exact rational arithmetic.",
+  "stability": "Both square operators use the original symmetric diagonal-dominance certificate. Transfer, thermal-load and displacement-feedback norms are checked using Frobenius upper bounds.",
+  "small_gain": {
+    "thermal_feedback_gain": "a=norm(G)/s_T",
+    "thermal_load_gain": "b=norm(C)*norm(I)/s_U",
+    "requirement": "a*b<1"
+  },
+  "error_bounds": {
+    "thermal_base": "t_0=r_T/s_T",
+    "mechanical_base": "u_0=(r_U+norm(C)*r_I)/s_U",
+    "temperature": "eta_T=(t_0+a*u_0)/(1-a*b)",
+    "interface": "eta_I=r_I+norm(I)*eta_T",
+    "displacement": "eta_U=(u_0+b*t_0)/(1-a*b)"
+  },
+  "scope": "This certifies enclosures for a solution of one finite-dimensional, steady, two-way coupled thermoelastic weak system when the checked small-gain condition holds. It does not by itself certify continuum discretization, nonlinear contact, transient dynamics, material-model adequacy or physical validation."
+}

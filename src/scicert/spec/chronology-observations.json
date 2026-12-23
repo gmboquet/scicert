@@ -1,0 +1,41 @@
+{
+  "format": "scicert-chronology-observations/0.1",
+  "profile": "chronology-observations/v1",
+  "scope": "Bounded exact-rational verification of source-bound dated controls, piecewise-linear age-depth support, registered hiatuses and independent withheld-date compatibility. The checker verifies submitted intervals and support; it does not infer a posterior, select a chronology or establish empirical chronology acceptance.",
+  "source_premises": "The model, time-axis convention, shared calibration, deposition model, every dated control and every source likelihood retain explicit identities or source digests. The study_sampling label may be actual, hypothetical or synthetic and never establishes actual acquisition. Source and likelihood validity remain external premises.",
+  "canonical_time": "All calculations use canonical CE years. For each raw coordinate, canonical = raw * unit_scale * direction + epoch_offset, where unit_scale is 1 for year or 1000 for kiloyear and direction is 1 for forward or -1 for reverse. Observation endpoints are reordered after conversion, so BP1950 reverse-axis intervals retain their support. Mixed per-field epoch declarations are forbidden.",
+  "age_depth": "Each segment has strictly increasing depth and strictly decreasing canonical time with depth. Piecewise-linear interpolation is evaluated exactly at each dated-control depth. Segments may not overlap. A discontinuity at a shared depth must have a unique registered hiatus whose before and after times match the adjacent segments; an unregistered discontinuity or a dated control exactly at a hiatus rejects closed.",
+  "dated_controls": "Calibration and withheld partitions are both required. Withheld controls must declare independent-of-candidate/v1; tuned-to-candidate/v1 cannot receive independent confirmation credit. Every control retains a nonempty closed age interval, source likelihood digest, source digest and shared calibration group. Interval support is never replaced by a mean age.",
+  "uncertainty": "At each control, the prediction interval is the interpolated age expanded once by the sum of segment interpolation error and the group's shared calibration error. Errors use the declared time unit and are converted to canonical years. Shared calibration error is not independently added per date. Withheld observations are compatible exactly when their closed canonical interval overlaps the recomputed prediction interval.",
+  "claims": "Submitted segment support, hiatus support, canonical withheld prediction intervals and overall compatibility are recomputed exactly and reject on mismatch. Compatible evidence returns OPEN/SOURCE_PREMISES_REQUIRED; contradictory evidence remains OPEN/OBSERVATION_CONTRADICTION. Neither outcome is an empirical validation or qualification decision.",
+  "registered_originals": {
+    "request_format": "scicert-registered-dated-controls-request/1",
+    "entry_point": "scicert.api.verify with original requested_claim bytes and digest-keyed attachments",
+    "source_reference": ["sha256", "bytes"],
+    "selected_records": {
+      "model": "scicert-dated-section-model/1",
+      "deposition": "scicert-dated-deposition-model/1",
+      "axis": "scicert-dated-coordinate-axis/1",
+      "calibration": "scicert-dated-shared-calibration/1",
+      "hiatuses": "One scicert-dated-hiatus/1 by hiatus ID",
+      "controls": "One scicert-canonical-dated-measurement/1 and original likelihood attachment by control ID"
+    },
+    "calibration": "The registered common-additive allowance is checked in canonical years. Withheld predictions use calibration-only offset support.",
+    "authority": "The bounded registered profile applies to piecewise in-situ deposition. An independent source provides the adopted chronology, dated originals and scientific premises. Reworking and mixing require explicit separate mechanism evidence."
+  },
+  "resources": {
+    "maximum_controls": 256,
+    "maximum_segments": 128,
+    "maximum_hiatuses": 64,
+    "rational_input_max_bits": 4096
+  },
+  "not_established": [
+    "independent scientific acceptance of chronology observations",
+    "empirical source, likelihood, calibration, deposition or observation validity",
+    "actual-study sampling or acquisition",
+    "posterior inference or continuous age-depth model adequacy",
+    "native original-byte profile replay",
+    "physical or production qualification"
+  ],
+  "qualification_status": "NOT_QUALIFIED"
+}

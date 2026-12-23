@@ -1,0 +1,28 @@
+{
+  "format": "scicert-fem-operator-transfer/0.1",
+  "profile": "fem-operator-transfer/v1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "input_fields": [
+    "format",
+    "refinement"
+  ],
+  "prolongation": "Each child vertex receives sparse global parent-basis coefficients from exact barycentric coordinates. All local parent-cell representations at a shared child vertex must induce identical global coefficients.",
+  "material_correspondence": "Every child cell's checked diffusion tensor equals its containing parent cell's tensor exactly.",
+  "operator_identity": "Assemble P^T K_child P with exact rational arithmetic and compare every entry against K_parent. The identity implies energy preservation for every parent nodal vector, not merely one submitted vector.",
+  "boundary_correspondence": "Every child external facet must lie in exactly one parent external facet, proved by zero opposite barycentric coordinates, with identical kind and unit. Every parent external facet must be covered by child mappings.",
+  "lean_theorems_reused": [
+    "SciCert.FEM.SimplexIntegration.p1Reference_barycentric",
+    "SciCert.FEM.SimplexIntegration.FacetMatch.p1_trace",
+    "SciCert.FEM.SimplexIntegration.SeparatedMesh.volume_sum"
+  ],
+  "native_replay_scope": "Existing nodal-P1, facet-trace and mesh-partition Lean results support the mathematics. No public original-byte per-input operator-transfer replay adapter is claimed.",
+  "not_established": [
+    "load and source-functional correspondence",
+    "solved Galerkin problems and best-approximation inequalities",
+    "approximation accuracy, convergence rates and asymptotic refinement families",
+    "physical domain adequacy and empirical validation",
+    "public original-byte native operator-transfer replay",
+    "independent review, production admission and measured capacity"
+  ],
+  "qualification_status": "NOT_QUALIFIED"
+}

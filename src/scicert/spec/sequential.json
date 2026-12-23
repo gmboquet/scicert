@@ -1,0 +1,144 @@
+{
+  "format": "scicert-sequential-contract/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "carrier": "scicert-proof-program/0.5",
+  "atom_profiles": [
+    "sequential/v1",
+    "sequential-predictable/v1",
+    "sequential-family/v1"
+  ],
+  "claim_format": "scicert-sequential-claim/0.1",
+  "claim_fields": [
+    "format",
+    "output_type",
+    "variance",
+    "intercept",
+    "slope",
+    "numerical_error",
+    "risk"
+  ],
+  "witness_fields": [
+    "prefactor",
+    "decay",
+    "prefactor_degree",
+    "decay_degree"
+  ],
+  "claim_guards": [
+    "output_type.Valid",
+    "variance > 0",
+    "intercept >= 0",
+    "slope > 0",
+    "numerical_error >= 0",
+    "0 < risk <= 1"
+  ],
+  "witness_guards": [
+    "0 < prefactor <= 1",
+    "0 < decay < 1",
+    "degrees <= 32",
+    "1/prefactor <= Taylor(prefactor_degree,intercept*slope/variance)",
+    "1/decay <= Taylor(decay_degree,slope^2/(2*variance))",
+    "2*prefactor*decay/(1-decay) <= risk"
+  ],
+  "time_domain": "All positive integer observation counts; no finite horizon",
+  "radius": "numerical_error + slope + intercept/count",
+  "radius_units": "Output differences in the reference chart; variance has squared difference units",
+  "probability_assumptions": [
+    "standard Borel probability space",
+    "adapted centered exact process",
+    "initial sub-Gaussian MGF with declared proxy",
+    "conditional sub-Gaussian MGF at every subsequent index",
+    "uniform per-observation numerical enclosure across every execution"
+  ],
+  "soundness": "SciCert.Statistics.Sequential.coverage",
+  "stopping_soundness": "SciCert.Statistics.Sequential.stopped_coverage",
+  "nonvacuity": "SciCert.Statistics.Sequential.constant_process_admissible",
+  "stopping_scope": "Any finite-valued data-dependent count; unconditional risk, no assertion of termination or selected-time conditional coverage",
+  "predictable_claim_format": "scicert-sequential-predictable-claim/0.1",
+  "predictable_claim_fields": [
+    "format",
+    "output_type",
+    "initial_variance",
+    "variance_decay",
+    "multiplier",
+    "numerical_error",
+    "risk"
+  ],
+  "predictable_guards": [
+    "output_type.Valid",
+    "initial_variance > 0",
+    "0 < variance_decay < 1",
+    "multiplier > 0",
+    "numerical_error >= 0",
+    "0 < risk <= 1"
+  ],
+  "predictable_schedule": "proxy(i)=initial_variance*variance_decay^i; this deterministic declared schedule and the constant multiplier are known before every observation and cannot depend on current or future outcomes",
+  "predictable_cumulative": "V(n)=initial_variance*(1-variance_decay^(n+1))/(1-variance_decay) at zero-based index n",
+  "predictable_time_risk": "risk/((n+1)*(n+2)); telescoping sum over all n is exactly risk",
+  "predictable_log_bound": "L(n)=1+floor(log2(numerator(2*(n+1)*(n+2)/risk))); integer arithmetic certifies exp(-L) <= 1/x without real logarithm evaluation",
+  "predictable_radius": "numerical_error + (multiplier*V(n)/2 + L(n)/multiplier)/(n+1); the statistical term is O(log(n)/n)",
+  "predictable_soundness": "SciCert.Statistics.SequentialPredictable.coverage",
+  "predictable_stopping_soundness": "SciCert.Statistics.SequentialPredictable.stopped_coverage",
+  "predictable_nonvacuity": "SciCert.Statistics.SequentialPredictable.constant_process_admissible",
+  "predictable_host_recomputation": "scicert.evidence.sequential.predictable_recomputation and check_predictable_bound use canonical exact rationals",
+  "predictable_study": {
+    "operator": "scientific_methods.predictable_sequential_mean",
+    "protocol_format": "scicert-predictable-sequential-study/1",
+    "request_format": "scicert-predictable-sequential-study-request/1",
+    "record_format": "scicert-predictable-sequential-record/1",
+    "result_format": "scicert-predictable-sequential-study-result/1",
+    "protocol": "Bind one quantity, stream, predictable claim and stop rule. The stop rule declares a positive maximum_count, nonnegative maximum_radius and a threshold in the reference chart or null.",
+    "request": "Match the source-bound protocol_digest, stream_digest, quantity, output_type and risk. Independently bind the original consumed record by record_digest.",
+    "record": "Bind the protocol and stream. List observations in one-based contiguous order with distinct sample digests and measured values in compatible affine charts.",
+    "report": "Compute each prefix mean and predictable radius in the reference chart. Stop at the earliest qualifying count, using precision, then threshold separation, then maximum_count as the reason. A threshold comparison reports at-or-above when the lower endpoint is at least the threshold and strictly-below when the upper endpoint is below it. An unfinished prefix has no stopped report. Observations after the first stop invalidate the record.",
+    "coverage": "Conditional on the predictable theorem premises, the total risk bounds failure anywhere in the confidence sequence and consequently at the bounded stopping count. This statement concerns repeated sampling across executions. Actual acquisition, preregistration timing, law premises and native record replay remain open."
+  },
+  "family_claim_format": "scicert-sequential-family-claim/0.1",
+  "family_claim_fields": [
+    "format",
+    "family",
+    "procedure"
+  ],
+  "family_rule_premises": [
+    "exact affine-family/v1",
+    "exact sequential/v1"
+  ],
+  "family_guards": [
+    "equal full output type",
+    "family.qoi_radius <= procedure.numerical_error"
+  ],
+  "family_effects": "Union of both premises active mathematical assumptions",
+  "family_soundness": "SciCert.Statistics.SequentialFamily.compose",
+  "source_semantics": "Independent owned original-byte and separate-request decoding through the existing common Wire framework",
+  "primitive_rule": "sequential/v1 with exactly method and witness fields",
+  "predictable_primitive_rule": "sequential-predictable/v1 with exactly the method field",
+  "family_rule": "sequential-family/v1 with exactly method, family and procedure references",
+  "caps": {
+    "rational_bits": 256,
+    "taylor_degree": 32
+  },
+  "finite_observable_stopping": {
+    "profile": "finite-observable-stopping/v1",
+    "law_format": "scicert-finite-stopping-law/1",
+    "request_format": "scicert-finite-stopping-request/1",
+    "law": "A nonempty finite family. Each named law lists positive exact rational masses summing to one, full categorical observations and scalar targets in a shared reference coordinate.",
+    "request": "Separate original bytes bind the raw law SHA-256, the full output type, strictly increasing allowed counts ending at the horizon, the report at each reachable allowed prefix and the maximum risk.",
+    "coverage": "Exact worst-case report failure over the declared laws and every stopping rule measurable with respect to the observation prefix. A null report counts as a failure, together with intervals that miss the target.",
+    "simultaneous_coverage": "For each declared law add the mass of every full world with at least one failed report at a registered look. Count each world once and take the largest failure probability across laws. Report its complement and cap decision separately. The observable stopping status continues to depend on the prefix-measurable stopping risk.",
+    "method": "Sum missed-target mass among worlds sharing each observable prefix. At the final count stop. At earlier counts take the larger of this mass and the sum of optimized risks at the next allowed count. Sum over the first allowed prefixes and take the maximum over laws.",
+    "maximum_horizon": 64,
+    "assurance": "Host-only replay under declared finite laws. Actual study sampling, empirical risk, native proof and qualification remain unestablished."
+  },
+  "remaining": [
+    "alternative stitched or mixture boundaries",
+    "general history-dependent predictable random proxies or self-normalized variance beyond the declared deterministic geometric schedule",
+    "actual study and conditional MGF admission",
+    "empirical coverage or realized-law validation",
+    "arbitrary non-subGaussian laws",
+    "selection safety or data-reuse rules",
+    "infinite/nonterminating reporting semantics",
+    "dependent/conformal/rare-event profiles beyond this martingale class",
+    "physical and floating qualification",
+    "production admission and native capacity",
+    "qualification of the full sequential inference procedure"
+  ]
+}

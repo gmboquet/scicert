@@ -1,0 +1,50 @@
+{
+  "format": "scicert-scientific-language-types/0.1",
+  "language_version": "1.0",
+  "scope": "Nominal source claim typing and its boundary with the bounded scientific IR.",
+  "limits": {
+    "claim_text_utf8_bytes": 4096,
+    "assumption_entries": 256
+  },
+  "nominal_types": {
+    "Proposition": {
+      "parameters": ["subject", "target"],
+      "constructor": "proposition",
+      "rule": "Both parameters are exact nonempty Unicode text. The subject and target identify a proposition without assigning a truth value."
+    },
+    "AssumptionSet": {
+      "parameters": ["propositions"],
+      "constructor": "assumption_set",
+      "rule": "The exact ordered representation is an immutable tuple of deduplicated proposition types in canonical export order."
+    },
+    "ClaimTarget": {
+      "parameters": ["proposition", "assumptions"],
+      "constructor": "claim_target",
+      "rule": "Bind the proposition to all and only the exact declared assumptions."
+    },
+    "Evidence": {
+      "parameters": ["target", "authority"],
+      "constructor": "evidence",
+      "rule": "Bind the exact ClaimTarget and a registered authority. The authority index identifies the required evidence class."
+    }
+  },
+  "evidence_authorities": {
+    "formal": "Requires an independently verified proof on the exact proposition and assumptions.",
+    "execution": "Carries scoped execution evidence.",
+    "empirical": "Carries empirical support on the original observation scope."
+  },
+  "formal_match": {
+    "constructor": "formal_evidence_matches",
+    "accepts_authority": "formal",
+    "requires": ["exact-proposition", "exact-independent-target", "canonical-assumption-set"],
+    "outcome": "typing-only"
+  },
+  "source_boundary": {
+    "typed_matching": "scicert.core.language_types.check_formal_evidence",
+    "independent_request_binding": "scicert.language.v1.certificates",
+    "bounded_expression_ir": "scicert-typed-ir-denotation/0.1",
+    "typed_expression_module": "scicert.language.typed_ir",
+    "semantic_core": "scicert/proofs/SciCert/Language/Types.lean",
+    "proof_profile": "An eligible exact claim still requires a separate original-source proof. Execution, empirical support, applicability and qualification retain their own dispositions."
+  }
+}

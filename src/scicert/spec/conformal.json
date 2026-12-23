@@ -1,0 +1,109 @@
+{
+  "format": "scicert-conformal-contract/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "carrier": "scicert-proof-program/0.5",
+  "atom_profiles": [
+    "conformal/v1",
+    "conformal-family/v1",
+    "conformal-cutoff/v1",
+    "conformal-report/v1"
+  ],
+  "claim_format": "scicert-conformal-claim/0.1",
+  "claim_fields": [
+    "format",
+    "output_type",
+    "calibration_count",
+    "rank",
+    "calibration_error",
+    "test_error",
+    "risk"
+  ],
+  "guards": [
+    "output_type.Valid",
+    "calibration_count > 0",
+    "1 <= rank <= calibration_count+1",
+    "calibration_error >= 0",
+    "test_error >= 0",
+    "0 < risk <= 1",
+    "(calibration_count+1-rank)/(calibration_count+1) <= risk"
+  ],
+  "risk_scope": "Marginal coverage of one future response, averaged over calibration and test; not mean, selected-group, time-uniform or calibration-conditional coverage",
+  "exchangeability": "Equality of the exact residual-score vector law with its pushforward under every permutation",
+  "score_law_conditions": [
+    "probability space",
+    "AE-measurable exact residual-score vector",
+    "exchangeable exact residual-score law"
+  ],
+  "numerical_conditions": [
+    "uniform calibration predictor-error enclosure",
+    "uniform test predictor-error enclosure"
+  ],
+  "rejection_rule": "At least rank calibration scores satisfy numerical_score_j + calibration_error + test_error < numerical_test_score",
+  "ties": "Strictly smaller scores; multiplicities retained; conservative coverage",
+  "whole_space": "rank=calibration_count+1; cutoff=null and radius=null",
+  "family_format": "scicert-conformal-family-claim/0.1",
+  "family_fields": [
+    "format",
+    "family",
+    "procedure"
+  ],
+  "family_guards": [
+    "exact affine-family and conformal premise claims",
+    "same full output type",
+    "family.qoi_radius <= calibration_error",
+    "family.qoi_radius <= test_error"
+  ],
+  "cutoff_format": "scicert-conformal-cutoff-claim/0.1",
+  "cutoff_fields": [
+    "format",
+    "procedure",
+    "values",
+    "cutoff"
+  ],
+  "cutoff_guards": [
+    "valid procedure",
+    "values.length=calibration_count",
+    "nonnegative values",
+    "null iff whole-space rank",
+    "finite cutoff >= 0",
+    "count(values < cutoff) < rank <= count(values <= cutoff)"
+  ],
+  "cutoff_application": "Stored values must equal realized calibration scores; ConformalCutoff.ObservedRule exposes that binding as a premise",
+  "report_format": "scicert-conformal-report-claim/0.1",
+  "report_fields": [
+    "format",
+    "prediction",
+    "cutoff"
+  ],
+  "report_guard": "Exact same procedure in the prediction and cutoff proofs",
+  "effects": "Primitive proofs closed; derived rules union every premise active mathematical assumption",
+  "display_binding": [
+    "SciCert.ProofInput.reported_binding",
+    "SciCert.ProofInput.reported_bounds",
+    "SciCert.ProofInput.cutoff_binding",
+    "SciCert.ProofInput.cutoff_display"
+  ],
+  "soundness": [
+    "SciCert.Statistics.Conformal.coverage",
+    "SciCert.Statistics.ConformalFamily.compose",
+    "SciCert.Statistics.ConformalCutoff.sound",
+    "SciCert.Statistics.ConformalReport.compose"
+  ],
+  "nonvacuity": "SciCert.Statistics.Conformal.constant_exchangeable",
+  "source_semantics": "Owned independent original-program and separate-request decoding; no producer Lean or digest-as-proof",
+  "caps": {
+    "calibration_count": 2147483646,
+    "realized_record_values": 1024,
+    "rational_bits": 256
+  },
+  "not_established": [
+    "actual exchangeability or acquisition",
+    "stored-record provenance and realized application binding",
+    "training-data separation",
+    "realized target membership",
+    "coverage conditional on calibration, selected groups, or chosen data-dependent models",
+    "physical/floating adequacy",
+    "production admission and native capacity"
+  ],
+  "method_reference": "https://arxiv.org/html/2107.07511v6"
+}

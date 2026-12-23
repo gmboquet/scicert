@@ -1,0 +1,130 @@
+{
+  "format": "scicert-scientific-types/0.1",
+  "version": "0.15.0",
+  "source_identity": "SHA-256 of the exact submitted UTF-8 declaration bytes",
+  "context_ingress": {
+    "format": "scicert-resolved-context-ingress/0.1",
+    "consumer_format": "scicert-context-consumer/0.1",
+    "input": "A nonempty list of exact source/request byte records plus a verifier-selected replay callback implementing the existing scientific-kernel result contract",
+    "closure": "All declarations must resolve without external anchors; graph, duplicate and foreign-request failures occur before backend invocation; every declaration receives a scientific-declaration per-input native replay in identifier order",
+    "binding": "Replay correspondence is independently reconstructed from the exact declaration and request; accepted, kernel_checked and per_input_kernel_proof evidence flags are mandatory",
+    "identity": "SHA-256 of the canonical resolved-context identity and sorted source/request correspondences; execution evidence is retained separately",
+    "outcome": "OPEN with all unresolved obligations retained; replay and denotation resolution do not establish profile admission, physical qualification or discharge of semantic obligations"
+  },
+  "semantic_identity": "Canonical source-indexed denotation; numerical witnesses never define a model target",
+  "model_target_binding": {
+    "format": "scicert-resolved-model-target/0.1",
+    "identity": "SHA-256 of the target source identity, its interpreted denotation and obligations, and the resolved model's transitive dependency commitment",
+    "model_closure": "Each dependency commitment covers its resolved denotation, obligations and direct dependency commitments with reference names and roles. Explicit external anchors are marked in host contexts.",
+    "expected_targets": "Optional host-selected map from target declaration identifiers to exact resolved target identities. A mismatch fails before native replay.",
+    "proof_scope": "Each original declaration has its own native replay. The resolved dependency commitment is checked by the host and does not discharge existence, uniqueness or physical obligations."
+  },
+  "resolved_context": {
+    "format": "scicert-resolved-context/0.1",
+    "denotation_format": "scicert-resolved-denotation/0.1",
+    "resolution": "Declarations are source-checked and resolved once in deterministic topological order; declaration order does not affect canonical identity",
+    "references": "Dangling, duplicate, wrong-kind and cyclic references fail closed; evidence identifiers are obligations rather than implicit graph nodes",
+    "anchors": "Explicit Denotation values supply identity Euclidean frame roots or externally defined mathematical models; an anchor cannot collide with a declaration and is not empirical calibration",
+    "identity": "SHA-256 of the canonical sorted source-indexed denotations and their ordered unresolved obligations",
+    "consumer_view": "Consumers receive defensive copies of the canonical denotation and obligations"
+  },
+  "obligation_semantics": "Syntactic labels, coefficient identities and witness names do not discharge semantic obligations. Function-space membership, probability measures, material values, weak-process semantics, chart change-of-variables, calibration, target existence/uniqueness and general solution-set transport remain explicit unless separately proved",
+  "reference_substitution": "Total deterministic first-match replacement of every declared reference, including dynamic context, witness and assumption references; unknown mapping keys fail closed and all other payload data is preserved",
+  "constructors": {
+    "dimension": {
+      "fields": ["exponents"],
+      "denotation": "exactly seven bounded integer SI base-dimension exponents, injectively lifted in fixed axis order to the canonical seven-axis rational representation; malformed, nonintegral and out-of-range wire values are rejected"
+    },
+    "affine-unit": {
+      "fields": ["dimension", "scale", "offset"],
+      "denotation": "nonzero rational scale and rational offset from the reference unit"
+    },
+    "frame": {
+      "fields": ["dimension", "parent", "transform"],
+      "denotation": "An explicit null parent denotes a source-bound mathematical root with an identity matrix and zero translation. named coordinate frame with an explicit nonsingular parent transform"
+    },
+    "vector": {
+      "fields": ["length", "unit", "frame", "domain"],
+      "denotation": "finite vector-difference type indexed by extent, SI unit, coordinate frame and domain"
+    },
+    "tensor": {
+      "fields": ["rows", "columns", "unit", "row_frame", "column_frame", "row_domain", "column_domain"],
+      "denotation": "finite linear-map type; contraction adds tensor and input units and requires matching input frame, domain and extent"
+    },
+    "domain": {
+      "fields": ["frame", "extent", "time"],
+      "denotation": "spatial x/y/z intervals attached to a frame; time is false or an explicit rational interval, never an ambiguous boolean"
+    },
+    "chart": {
+      "fields": ["domain", "meters_per_coordinate"],
+      "denotation": "explicit positive rational calibration from dimensionless domain chart coordinates to meters; physical interval endpoints are scale times chart endpoints, rectangular chart volume scales by scale^spatialDimension with exact length-power units, and no default unit geometry or curved-manifold measure is inferred"
+    },
+    "physical-chart": {
+      "fields": ["domain", "physical_frame", "measure_source", "gradient_source", "operator_source", "source_volume", "map", "source_gradient", "source_diffusion"],
+      "denotation": "bounded two- or three-dimensional affine map x=A*xi+t, with dimension fixed by the 2x2 or 3x3 matrix arity and matching vector/domain/frame dimensions; nonzero exact-rational determinant, source-indexed rectangular Lebesgue total volume, gradient covector and symmetric chart-diffusion matrix; physical volume uses abs(det(A)), signed volume retains det(A), source=transpose(A)*physical_gradient, physical_diffusion=A*source_diffusion*transpose(A)/abs(det(A)), and the exact Jacobian-weighted weak-form density identity is replayed; this is neither arbitrary-dimensional, unit-scale conversion, a nonlinear chart nor empirical calibration"
+    },
+    "boundary": {
+      "fields": ["domain", "regions", "conditions"],
+      "denotation": "named Dirichlet/Neumann regions on one domain; Dirichlet units equal the function-space codomain and Neumann flux units remain explicit"
+    },
+    "space": {
+      "fields": ["dimension", "unit", "frame", "domain", "boundary", "extent"],
+      "denotation": "finite scientific coordinate space with explicit physical indices"
+    },
+    "function-space": {
+      "fields": ["domain", "value_type", "regularity"],
+      "denotation": "source-indexed measurable, continuous or Sobolev-H1 functions from one domain to a checked vector type"
+    },
+    "norm": {
+      "fields": ["space", "kind", "weight"],
+      "denotation": "norm on one function space; Euclidean weight is absent and weighted/energy/L2-squared weights are strictly positive rationals; uniform chart transport multiplies squared weights by the Jacobian, with L2 units from state^2 and constitutive energy units from material*driving^2, plus spatial length exponents; no numerical material positivity, unsquared norm or square root is claimed"
+    },
+    "random-variable": {
+      "fields": ["space", "law", "output_unit"],
+      "denotation": "measurable source-indexed random output"
+    },
+    "law": {
+      "fields": ["family", "parameter_space", "sample_space"],
+      "denotation": "probability-law family with explicit parameter and sample spaces"
+    },
+    "constitutive": {
+      "fields": ["process", "state", "driving", "material", "flux"],
+      "denotation": "scalar Fourier-conduction or Darcy-flow type correspondence flux=-material*driving; exact state/gradient/material/flux units, tensor contraction, frames and domains are checked without claiming numerical positivity, empirical adequacy or a PDE solution"
+    },
+    "process": {
+      "fields": ["process", "state_space", "flux_space", "constitutive", "source", "residual"],
+      "denotation": "steady scalar conservation residual=divergence(flux)+source with an H1 state space, H(div) flux space and checked Fourier/Darcy constitution; source and residual have the exact divergence-flux type without claiming a zero residual or solution error bound"
+    },
+    "model": {
+      "fields": ["space", "law", "boundary", "processes", "context"],
+      "denotation": "source-indexed scientific model identity independent of approximation and reporting fields; physical-model composition requires a listed checked process, matching state-space context and a typed boundary on the process domain, while nonphysical models may declare an empty process list"
+    },
+    "target": {
+      "fields": ["model", "output_unit", "mode", "witness"],
+      "denotation": "unique model output or explicit set-valued output with required existence evidence"
+    },
+    "qoi": {
+      "fields": ["model", "target", "functional"],
+      "denotation": "source-bound state-integral or state-L2-squared functional of a checked physical model and its target; target output units equal state unit plus spatial length exponents, or twice state unit plus spatial length exponents, without claiming a numerical integral or empirical validation"
+    },
+    "transport": {
+      "fields": ["source", "destination", "witness"],
+      "denotation": "checked equality or explicit maps for dimensions, frames, domains and laws; application requires the destination payload to equal total first-match substitution of all source references"
+    },
+    "world": {
+      "fields": ["assumptions", "nonempty_witness", "authority"],
+      "denotation": "explicit nonempty semantic world; no default or empty world is admitted"
+    }
+  },
+  "target_modes": ["unique", "set-valued"],
+  "regularity_kinds": ["measurable/v1", "continuous/v1", "sobolev-h1/v1", "h-div/v1"],
+  "boundary_condition_kinds": ["dirichlet/v1", "neumann/v1"],
+  "norm_kinds": ["euclidean/v1", "weighted-euclidean/v1", "energy/v1", "l2-squared/v1"],
+  "constitutive_processes": ["fourier-conduction/v1", "darcy-flow/v1"],
+  "process_kinds": ["steady-conservation/v1"],
+  "qoi_functionals": ["state-integral/v1", "state-l2-squared/v1"],
+  "transport_witnesses": ["dimension", "frame", "domain", "law", "boundary"],
+  "authority_levels": ["mathematical", "empirical", "review", "operational"],
+  "forbidden_target_fields": ["candidate", "mesh_approximation", "reported_output", "tolerance", "solver_witness"],
+  "qualification": "Experimental owned frontend. Constructor admission and production scientific qualification are separate later gates."
+}

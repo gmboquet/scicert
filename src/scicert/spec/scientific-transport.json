@@ -1,0 +1,77 @@
+{
+  "format": "scicert-scientific-transport/0.1",
+  "authorities": ["operational", "review", "empirical", "mathematical"],
+  "predicate_classes": ["logical", "numerical", "statistical", "report", "physical"],
+  "identification": ["point", "set-valued", "unresolved"],
+  "authority_rule": "Cut, cache, extension, migration and transport may preserve or weaken authority but never promote empirical premises into mathematical declarations or unconditional physics.",
+  "authority_operation_path": {
+    "availability": "External contract only. This distribution includes no implementation.",
+    "request": "scicert-authority-operation-path-request/1 selects the first original authority receipt and the ordered original step records with their expected operations.",
+    "step": "scicert-authority-operation-step/1 relates before and after receipt references for cut, cache, extension or sourceMigration.",
+    "receipt": "scicert-authority-operation-receipt/1 references the original conclusion and ordered empirical premises. Cut and extension retain the prior premises. Cache and migration preserve the entire receipt.",
+    "scope": "The checked original authority projection keeps the conclusion conditional and preserves each original empirical premise. Admission of the original calculation and its published authority requires separate evidence."
+  },
+  "identification_rule": "Observational nonidentified worlds yield an identified set or unresolved obligation. Point identification requires a theorem warrant; causal point identification also requires an intervention/design profile.",
+  "transport_rule": "Units, law/world identity, conditioning and budgets are preserved explicitly. Model/target/domain changes require checked maps and discrepancy/error composition.",
+  "authority_effect_transport_profile": {
+    "availability": "External contract only. This distribution includes no implementation.",
+    "request": "scicert-authority-effect-transport-request/1 selects both original roots, their active effect declarations, a scoped scientific transport and its independent caps.",
+    "roots": "A legacy bundle uses its exact selected certificate and applicable original admission record. A source proof program reconstructs its exact selected active assumption closure. Every attached effect declaration names that original source profile, root, assumption and scoped statement.",
+    "authority": "The original scoped conclusion binds the exact source and destination roots and their requests. Their original empirical premises stay in the same authority receipt through mathematical transport. World invariance and installed proof authority require a compatible native result."
+  },
+  "scoped_transport_profile": {
+    "entry_point": "scicert.core.scientific_transport.verify_scoped_scientific_transport",
+    "request": "scicert-scoped-scientific-transport-request/1 selects original source and destination receipts and the original cap by exact SHA-256 and byte length. The host independently supplies the adopted request digest and approved cap digest.",
+    "receipt": "scicert-scoped-scientific-transport-receipt/1 binds original unit, model, law, world, conditioning and authority receipts. The scicert-scoped-scientific-transport-unit/1 original identifies the exact output coordinate and its seven dimensions. Both endpoints and scicert-scoped-scientific-transport-caps/1 use the same scope and original identities.",
+    "bounds": "The source failure and absolute-error bounds are nonnegative. Each destination bound is at least the source bound and at most its approved cap. The approved failure cap is at most one. All bounds are exact reduced rationals.",
+    "formal_contract": "geolean-scientific-transport/1 expects GeoLean.General.ScientificTransportReceipt.check_preserves_claim and authentic upper bounds for the source failure probability and absolute error.",
+    "qualification": "The local result records the original scope and conditional bounds. Source guarantees, same-candidate formal replay and production admission require their own evidence."
+  },
+  "target_set_profile": "scicert-affine-target-set-transport/0.1 reads nonempty finite source and destination target sets from retained digest-bound model-target roots. Every mapped source member must belong to the actual destination set and the estimate radius must cover every source member; supplied ideal scalars are absent. It composes scicert-scientific-transport/0.1 for authority, context, identification, failure budgets and explicit correspondence loss.",
+  "public_target_set_profile": "scicert-public-affine-target-set-transport/0.1 binds scicert-public-model-target-set/0.1 records to exact model-proof-program source/request attachments and invokes the common model-graph checker for each selected model root. Host-only checks return OPEN/NATIVE_REPLAY_REQUIRED even after the affine relation is checked. Native graph confirmation does not prove finite-set membership, empirical correspondence or physical validity; the explicit membership warrants remain external premises.",
+  "finite_target_map_profile": {
+    "entry_point": "scicert.evidence.identified_target_transport.verify_finite_target_map",
+    "request": "scicert-finite-target-map-request/1 binds original source and destination targets, an original finite map and the selected rational source value. The host supplies the independently adopted raw request digest.",
+    "target": "scicert-finite-target/1 reopens the common original output coordinate, preselected compatible-state predicates and output projection. Its scicert-finite-target-state/1 roster contains exact rational values. Each scicert-finite-target-predicate/1 tests membership in an included set or in a closed interval. scicert-finite-target-projection/1 evaluates an exact rational affine output on each admitted state.",
+    "map": "scicert-finite-target-map/1 references both exact originals and maps each admitted source state to an admitted destination state. The affine output map agrees on every row and the destination target values equal the full mapped source image. A selected value needs an actual source-state witness. Pointwise invariance must hold on each mapped state.",
+    "formal_contract": "geolean-finite-target-map/1 expects GeoLean.General.FiniteTargetMap.check_member_and_image, the adopted roster and evaluated predicates, the original state and affine output maps, and the selected source member.",
+    "qualification": "Local finite model admission is conditional on the independently selected rosters, assumptions and output coordinate. Causal and physical claims require a separate profile."
+  },
+  "bounded_finite_target_transport_profile": {
+    "entry_point": "scicert.evidence.identified_target_transport.verify_finite_target_map",
+    "request": "scicert-finite-target-map-request/2 selects both original targets, their common coordinate through their definitions, the original map, an actual source member, and a source estimate and absolute error bound.",
+    "map": "scicert-finite-target-map/2 binds the original endpoint targets, affine map, finite state relation and original discrepancy. Every admitted source and destination state must occur in the relation. Each related pair uses actual target outputs, and its discrepancy from the affine image must satisfy the declared bound.",
+    "discrepancy": "scicert-finite-target-map-discrepancy/1 keeps the exact endpoints, affine map, common coordinate, original premise and nonnegative bound.",
+    "output": "The result reports every checked pair, all related witnesses for the selected source member, and the exact endpoint value sets. The common destination error bound is absolute affine scale times the source error plus the declared discrepancy.",
+    "authority": "The bound carries model-conditional authority. Physical correspondence, causal identification and candidate-specific native proof admission remain open."
+  },
+  "finite_research_reward_profile": {
+    "entry_point": "scicert.policy.identification_reward.verify_finite_research_reward",
+    "request": "scicert-finite-research-reward-request/1 independently adopts an exact task, policy, answer and optional measurement evidence for each protected case. A positive informative minimum applies to the unique selected tasks.",
+    "decisions": "scicert-finite-research-task/1 reconstructs original compatible states, their target values and an original hypothesis. A point requires unique output. An identified interval must have realized endpoints and meet the adopted useful width. A counterexample must be admitted and refute the hypothesis, rejection must cover the nonempty class, and abstention requires a wider compatible target span.",
+    "policy": "scicert-finite-research-reward-policy/1 binds the exact task. Its useful width is strictly narrower than the registered range and its abstention reward is strictly below every substantive decision reward.",
+    "measurement": "scicert-finite-research-measurement-evidence/1 binds the exact task and proposal to an original binary utility model or distinct baseline and independent observed utility records. Only positive net benefit earns local credit. Planned information and abstention never count toward the informative quota.",
+    "formal_contract": "geolean-finite-task-research-reward/1 expects the named ResearchRewardPolicy, ResearchCredit and ResearchMeasurementEvidence results on the exact adopted task, policy, roster, predicates, hypothesis and utility operands.",
+    "historical_task": "scicert-finite-research-task/2 selects an original joint historical identification request, its exact target coordinate, an original hypothesis and the estimate or falsification objective. The scorer reopens the historical originals. Estimate answers require exact realized members or qualifying abstention with two surviving witnesses, while falsification answers require actual incompatible hypothesis values in the surviving class.",
+    "historical_eligibility": "The row carries scoped scientific chain reward eligibility, the original chronology, physics, observation, sampling, discrepancy and held-out-reading channels, and the conditional authority. Justified abstention never contributes to the informative quota.",
+    "qualification": "The local score retains model-conditional authority. Real-world completeness, empirical independence, installed formal replay, training credit and checkpoint promotion require their own evidence."
+  },
+  "finite_historical_world_profile": {
+    "entry_point": "scicert.evidence.historical_identification.verify_finite_historical_worlds",
+    "request": "scicert-finite-historical-world-request/1 selects original finite worlds, their rational variables and coordinates, the exact target, four fitted scientific premise roles, an optional held-out reading and intervention, and one claim.",
+    "world_class": "Reopen and apply chronology, physics, observation and sampling tests to each same original world. An adopted held-out reading uses the original operator and a separate acquisition. An identified set is the exact image of the nonempty compatible class.",
+    "authority": "Temporal precedence and predictive fit remain distinct claims. A mechanism preference requires a surviving mechanism and a previously compatible rival refuted by the held-out reading. A conditional intervention additionally requires the exact separately adopted design and warrant, a common output coordinate, and the same applicable treated-minus-control contrast in every retained world.",
+    "formal_contract": "geolean-finite-historical-worlds/1 expects GeoLean.General.HistoricalWorldClass.check_identified_set, check_preferred_excludes_rival and check_intervention_effect on the same selected study, reading, design and warrant.",
+    "qualification": "A supported result carries the scope of the original finite model and premises. Scientific adequacy, acquisition independence and installed proof admission require separate evidence."
+  },
+  "pilot_purpose_scope_profile": {
+    "availability": "External contract only. This distribution includes no implementation.",
+    "request": "scicert-pilot-purpose-scope-request/1 adopts the original portfolio, use scope, matching evidence and exact point or set claim. A case and regime must be in the adopted portfolio, and each comparison process must keep its own scope.",
+    "scope": "scicert-pilot-purpose-scope/1 selects the process, purpose, method family, original regime, domain, closures and assumptions, original scientific receipt and bounds, horizon, finite model target and independent endpoint. The original finite target and endpoint use the selected scientific scope.",
+    "purpose": "Reconstruction opens its archive. Counterfactual opens the independent intervention and design. Resource estimate opens inventory and constraints. Operational decision opens the rule and separate review. Forecast recovers the same ordered input availability milestones on one original clock, at or before issue and strictly before the independent target.",
+    "identification": "Finite model support is evaluated from its original state roster, predicates and output function. A point must be the unique actual supported value. A set contains all and only actual supported values. Field validity and installation require their separate evidence.",
+    "formal_contract": "geolean-pilot-purpose-scope/1 expects the exact scope, original clocked forecast roster and target projections in GeoLean.General.PilotUseScope."
+  },
+  "historical_target_transport_profile": "scicert-identified-target-transport-request/1 binds two original joint-identification requests on a shared version 3 or 4 historical model. Both projections are reconstructed from original laws and observations. On each compatible world, exact affine extrema certify that the requested difference is zero over the fitted nuisance domain. The resulting signed affine image preserves the exact union and scales the source estimate's error. Empty classes and outer-enclosure endpoints leave the transport unresolved. The reconstructed relation carries model-conditional authority.",
+  "qualification": "Local authority and transport checks are development evidence only; causal, empirical and domain warrants retain their original authority and require external review."
+}

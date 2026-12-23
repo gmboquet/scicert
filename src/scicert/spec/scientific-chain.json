@@ -1,0 +1,66 @@
+{
+  "format": "scicert-scientific-chain/0.1",
+  "profile": "scientific-chain/v1",
+  "scope": "Bounded exact-rational composition of an original-source/request-bound coupled-physics certificate, dated chronology observations, finite fossil observations, robust historical inverse inference and identified historical conclusions. The checker recomputes each supporting certificate and the maps between them. It does not solve the forward or inverse problem and does not establish empirical scientific validity.",
+  "request_and_target": "One request binds its identity and source digest, study-sampling label, target identity, target time horizon and task-specific maximum useful target width. All supporting study-sampling labels must agree, the historical target identity must match, and the coupled initial/final times must equal the declared horizon. An identified target width is useful only when it is no greater than the adopted task threshold; an empty world class is never useful.",
+  "supporting_dependencies": "Every direct supporting document has a canonical SHA-256 content digest in a declared dependency edge. The coupled multirate, dated-chronology, fossil-observation and historical-identification certificates are all reverified, including nested chronology inference, historical UQ and worlds excluded from the selected conclusion. A stale digest or changed unselected dependency rejects closed rather than hiding behind selected-root agreement.",
+  "coupled_physics_and_forcing": "The coupled two-component affine multirate certificate supplies actual fast microstates. One positive-scale affine forcing map selects declared stage/microstate references for the historical inverse and held-out forcing values. Both recomputed mapped forcings must equal the nested historical inputs exactly. The map source must equal the canonical scicert-forcing-remap-source/0.1 digest of the coupled-physics document digest and exact scale, offset and state references. Each nested observation source must also equal the canonical scicert-forcing-observation-source/0.1 digest of its role, exact raw physics stage, state reference and complete forcing map, preventing unrelated forcing-evidence lineage. Numerical trajectory error and splitting/closure defects remain separate from observation and structural uncertainty.",
+  "forcing_propagation": "Set forcing_propagation in the adopted request to verified-stage-error-through-affine-history/v1. Provide an inverse_target map with target_id, dimension, signed nonzero scale and offset. For each selected knot the original stage error is propagated through the forcing map and each history's affine sensitivity. The held-out proxy prediction also varies over the enclosed inverse parameter. The map must reproduce every original nominal target from the corresponding history parameter, and the complete historical world roster is required. The outer target union includes all histories compatible with the resulting proxy enclosures. Nominal discriminator exclusions need bounds over the propagated forcing domain before they can narrow the result or support scoped feedback. The adopted width applies to the propagated target.",
+  "chronology_remap": "A declared independent withheld dated control is mapped by a positive-scale affine transform into the units of a named nested chronology-inference date. The mapped closed observed interval must contain the recomputed uncertain age enclosure. The map source digest must equal the canonical scicert-chronology-remap-source/0.1 digest of the exact raw dated control and its control/date identities, scale and offset, preventing an unrelated remap lineage. Canonical CE-year conversion inside the dated certificate makes equivalent epoch, direction and time-unit encodings preserve this result after the derived source is recomputed.",
+  "fossil_remap": "A declared independent, compatible, withheld fossil observation must have an exact recovered count and a bound observation-likelihood digest. A positive-scale affine map converts that count into a historical discriminating-observation center; a separately declared structural error forms its interval. The recomputed interval may be expressed in canonical target units or in the historical target display chart. The canonical interval must exactly equal the nested historical observation interval. The map source must equal the canonical scicert-fossil-remap-source/0.1 digest of the exact raw fossil observation and the map without its source field. The nested source digest must also equal the canonical scicert-fossil-identification-source/0.1 digest of the exact raw fossil observation and complete remap, preventing an unrelated evidence lineage from receiving model-conditional feedback.",
+  "uncertainty_and_dependence": "Numerical, closure, chronology, measurement, sampling and structural uncertainties are six separately sourced channels. Numerical and closure channels must use the exact coupled-physics document digest, the chronology channel must use the derived dated-control remap source, and the measurement channel must use the selected raw fossil-observation source. Sampling must use the canonical scicert-study-sampling-source/0.1 digest of the exact request and supporting-document digests; structural uncertainty must use the canonical scicert-structural-uncertainty-source/0.1 digest of the exact historical worlds, selected claim and fossil remap. Unrelated channel sources reject. Each names a shared-error group, and groups are counted by identity rather than by occurrences. Dependency edges are canonicalized and deduplicated; duplicate edges cannot create independent evidence or duplicate shared-error weight. Shared errors are retained, not silently erased.",
+  "canonical_invariance": "Canonical document identities and all numerical checks use exact rationals. Equivalent nested historical display units and dated time-axis frames preserve mapped intervals, retained worlds, identified target width, uncertainty accounting and reward decisions.",
+  "reward_authority": "Only model-conditional-scientific-feedback/v1 can be eligible, and only when all supporting numerical/observation obligations pass, the identified world class is nonempty and the useful-width threshold is met. Empirical discovery, production decisions and training rewards remain ineligible. contract_accepted and kernel_checked are recorded flags only and cannot establish scientific reward or qualification.",
+  "outcomes": "A fully composed compatible packet remains OPEN/SOURCE_PREMISES_REQUIRED. Empty worlds, excessive target width or supporting numerical/observation failures return OPEN/UNMET_SCIENTIFIC_OBLIGATIONS with an explicit unmet_obligations list. Changed identities, maps, likelihoods, sources or stale dependencies reject closed. No outcome establishes empirical validation, actual acquisition, native replay or qualification.",
+  "resources": {
+    "maximum_dependency_edges": 256,
+    "rational_input_max_bits": 4096
+  },
+  "not_established": [
+    "independent scientific acceptance of the complete chain of scientific claims",
+    "empirical source, likelihood, model or remap validity",
+    "empirical scientific discovery or causal authority",
+    "actual-study sampling or acquisition",
+    "production or training reward eligibility",
+    "native original-byte profile replay",
+    "physical or scientific qualification"
+  ],
+  "qualification_status": "NOT_QUALIFIED",
+  "acquisition_attachments": "If a dated control or fossil observation names acquisition bytes, the host checks their exact digest and declared byte count. For canonical JSON it also computes the canonical content digest. Calibration and withheld records across the two disciplines must have disjoint checked content identities. Same-partition reuse is allowed. Retained replay resolves attachments by content digest. These checks bind the files and detect reuse. Scientific adequacy and physical independence require separate evidence.",
+  "measurement_records": {
+    "representation": "measurement-record-json/v1",
+    "comparison": "The host decodes bounded strict JSON. It compares the complete canonical record with the fields used by the observation checker. Missing or extra fields and different JSON types fail. The source retains the original byte digest.",
+    "dated_record": {
+      "format": "scicert-dated-control-measurement/1",
+      "fields": [
+        "control_id",
+        "depth",
+        "age_interval",
+        "calibration_group",
+        "time_axis"
+      ],
+      "time_axis": "Copy the complete axis object, including its unit, direction, epoch offset and source digest."
+    },
+    "fossil_record": {
+      "format": "scicert-fossil-observation-measurement/1",
+      "fields": [
+        "observation_id",
+        "process_id",
+        "specimen_group",
+        "site_group",
+        "source_family",
+        "deposit",
+        "laboratory",
+        "instrument",
+        "preservation_regime",
+        "recovered",
+        "observed_count_interval",
+        "observed_class_distribution"
+      ],
+      "missing": "An unrecovered observation retains its false recovery flag and null count interval and class distribution."
+    },
+    "request": "The independent scientific chain request can set measurement_binding to all-dated-and-fossil-records/v1. Every dated control and fossil observation must then have a value-checked original, including missing fossil observations. The host records measurement_values_replayed for each checked record. The original request digest binds this choice.",
+    "authority": "Value agreement establishes faithful use of the supplied record. Acquisition authenticity, model validity, independence and training approval require separate evidence.",
+    "training": "The scientific request embedded in the chain can also carry measurement_binding. Its digest then binds the requirement in the independently adopted task, reward contract and evaluator generation. Host admission reopens acquisitions on import and fresh dataset reads, and registers checked byte and canonical content identities as fit inputs."
+  }
+}

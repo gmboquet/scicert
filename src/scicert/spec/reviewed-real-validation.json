@@ -1,0 +1,24 @@
+{
+  "format": "scicert-reviewed-real-validation/1",
+  "profile": "reviewed-real-validation/v1",
+  "packet": {
+    "candidate": "SHA-256 and byte length of the original Navier–Stokes–Stefan real-verification candidate",
+    "review": "Null while pending, or a decision and the SHA-256 and byte length of its detached Ed25519 attestation envelope"
+  },
+  "selected_request": {
+    "format": "scicert-reviewed-real-validation-request/1",
+    "candidate": "The same exact candidate reference, selected independently by the caller",
+    "protocol_sha256": "Identity of the selected protocol version, intended use, and observation tolerances",
+    "authority": ["candidate_producer", "measurement_custodian", "reviewer"]
+  },
+  "signed_statement": {
+    "format": "scicert-reviewed-real-validation-statement/1",
+    "subject": "SHA-256 of the exact caller-selected request bytes",
+    "purpose": "review",
+    "body_fields": ["format", "request_sha256", "candidate_sha256", "protocol_sha256", "intended_use", "decision"],
+    "decisions": ["accept", "reject"]
+  },
+  "measurement_scope": "The original measurement cells and holdout comparison are checked by the existing real-verification consumer.",
+  "authority_scope": "A current host trust snapshot resolves the three selected identities. The review signature must use a different key from the candidate producer and the measurement custodian.",
+  "outcome_scope": "Empirical disagreement or a rejection yields REJECTED. Other cases remain OPEN for physical qualification. Reviewed agreement requires both a signed acceptance and agreement at the declared real measurements. Prospective custody and independent scientific adoption require their own evidence."
+}

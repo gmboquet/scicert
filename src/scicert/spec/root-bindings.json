@@ -1,0 +1,47 @@
+{
+  "format": "scicert-root-bindings/0.2",
+  "roots": [
+    {
+      "kind": "certificate",
+      "strict_reconstruction": "REGISTERED_CERTIFICATE_DAGS",
+      "bindings": "theorem-bindings.json",
+      "asserts": "Exact registered mathematical statement under exposed assumptions and declared TCB",
+      "optional_admission_profiles": {
+        "spd-bernoulli-mean-admission/v1": {
+          "contract": "canonical-admission.json",
+          "additional_theorem": "SciCertReplay.admission",
+          "scope": "Restricted uniform-Bernoulli linear-discrepancy nonvacuity and source-declared native-effect world invariance only",
+          "production_qualified": false
+        }
+      }
+    },
+    {
+      "kind": "coverage-report",
+      "strict_reconstruction": "IMPLEMENTED_KERNEL_REPLAY",
+      "available_theorems": [
+        "SciCert.RecordedRun.report_interval",
+        "SciCert.RecordedRun.sum_reindex",
+        "SciCert.Procedure.mean_coverage"
+      ],
+      "asserts": [
+        "A total conforming trace retains every block multiplicity",
+        "The realized endpoints equal the procedure endpoints on that trace",
+        "The linked procedure has uniform repeated-sampling coverage under the declared law"
+      ],
+      "does_not_assert": [
+        "The fixed target belongs to this realized interval",
+        "Actual sampling followed the declared law",
+        "Physical adequacy or empirical qualification",
+        "Independent kernel replay of unselected attempt history or process chronology; those labels remain host admission checks"
+      ],
+      "host_bridge": [
+        "Canonical object and unit/model/procedure binding",
+        "Exact translation of retained draw data to lossless run-length blocks",
+        "Process selection, chronology, origin and eligibility checks"
+      ],
+      "scope": "Registered coverage and selected coordinate-QoI proof DAGs, including assume/cut inside scientific inference",
+      "production_qualified": false,
+      "conditional_context": "All endpoint and procedure claims retain the checked assumptions of coverage and selected numerical proofs"
+    }
+  ]
+}

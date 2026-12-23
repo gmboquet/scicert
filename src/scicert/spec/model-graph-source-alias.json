@@ -1,0 +1,12 @@
+{
+  "format": "scicert-pinned-source-alias/0.1",
+  "project": "mathlib",
+  "commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "upstream_path": "Mathlib/Analysis/InnerProductSpace/Completion.lean",
+  "owned_module_alias": "EnergyCompletion",
+  "source_sha256": "sha256:6149923737140f4563fb232ee1e15d2f4e8eb58912ee19da63753adcf0b867d0",
+  "modifications": "NONE; byte-identical source compiled under an owned module alias into fresh cache because this imported module has no approved precompiled artifact.",
+  "license": "Apache-2.0 (LICENSES/mathlib-Apache-2.0.txt)",
+  "approved_environment_path": "project/.lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Completion.lean",
+  "import_coexistence": "Do not import this alias and the upstream Completion module together. Replace the alias import after that exact upstream module is included in a newly qualified dependency environment; requalify the profile. No implementation fork is intended."
+}

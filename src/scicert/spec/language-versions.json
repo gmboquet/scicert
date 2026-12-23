@@ -1,0 +1,194 @@
+{
+  "format": "scicert-language-versions/0.1",
+  "current": "scicert-scientific-types/0.1",
+  "request_format": "scicert-source-request/0.1",
+  "correspondence_format": "scicert-source-correspondence/0.1",
+  "versions": {
+    "scicert-scientific-types/0.1": {
+      "status": "experimental",
+      "decoder": "scicert.core.scientific_types.decode_declaration",
+      "migration": "none"
+    },
+    "scicert-bundle/0.2": {
+      "status": "legacy",
+      "decoder": "scicert.core.codec.decode",
+      "migration": "explicit-only"
+    },
+    "scicert-common/0.3": {
+      "status": "legacy-experimental",
+      "decoder": "retained-owned-component",
+      "migration": "explicit-only"
+    },
+    "scicert-common/0.4": {
+      "status": "legacy-experimental",
+      "decoder": "retained-owned-component",
+      "migration": "explicit-only"
+    },
+    "scicert-model-mean/0.1": {
+      "status": "legacy-experimental",
+      "decoder": "retained-owned-component",
+      "migration": "explicit-only"
+    },
+    "scicert-model-proof-program/0.1": {
+      "status": "experimental",
+      "decoder": "scicert.frontend.model_graph.inventory",
+      "request_decoder": "scicert.frontend.model_graph.elaborate",
+      "native_certifier": "SciCert.Scientific.ModelGraph.certifyOriginalProgram",
+      "host_only_authority": "structure-only-open",
+      "migration": "none"
+    },
+    "scicert-canonical-admission-source/0.1": {
+      "status": "experimental-scoped-admission",
+      "decoder": "scicert.core.canonical_admission.prepare",
+      "migration": "none"
+    },
+    "scicert-canonical-admission-request/0.1": {
+      "status": "experimental-scoped-admission",
+      "decoder": "scicert.core.canonical_admission.prepare",
+      "migration": "none"
+    }
+  },
+  "source_ir_correspondence": {
+    "format": "scicert-source-ir-correspondence/1",
+    "scope": "Retained language registry formats and the current declaration, proof-program and language compiler ingress. Domain-specific certificate profiles use their own public verifier dispatch contracts.",
+    "routes": {
+      "scicert-scientific-types/0.1": {
+        "ingress": "scicert.api.verify_context_ingress",
+        "companion_input": "Original scicert-source-request/0.1 bytes per declaration with the separately chosen root, declaration or model-target identity and exact assumptions.",
+        "resolved_ir": "Closed typed declaration context with original source identities, resolved dependencies, constructor denotations and target obligations. Open target existence and uniqueness obligations remain in the context receipt.",
+        "root_authority": "Mathematical scientific-declaration correspondence after per-input native replay. Report and process roots require their own evidence routes.",
+        "migration": "current"
+      },
+      "scicert-source-request/0.1": {
+        "ingress": "scicert.core.source_correspondence.decode_request",
+        "companion_input": "The original scientific declaration and verifier-selected raw source digest.",
+        "resolved_ir": "SourceRequest with the exact root kind, target, authority, assumptions and detached source and request identities.",
+        "root_authority": "A selector for the requested denotation. Mathematical declaration correspondence requires the matching original source and its per-input proof.",
+        "migration": "none"
+      },
+      "scicert-bundle/0.2": {
+        "ingress": "scicert.core.verifier.Verifier",
+        "companion_input": "Root references and exact graph objects, including the selected environment and all required detached attachment bytes.",
+        "resolved_ir": "Schema-checked, digest-resolved graph of registered objects and root statements or reports. See root-bindings.json and theorem-bindings.json.",
+        "root_authority": "Registered mathematical certificate statements preserve assumptions and declared backend trust. Coverage reports establish procedure coverage and actual endpoint calculation under the declared law and retained assumptions. Actual acquisition and realized target membership remain separate.",
+        "migration": "explicit-receipt-only"
+      },
+      "scicert-common/0.3": {
+        "ingress": "Retained legacy receipt projection through scicert.core.source_correspondence.migrate_legacy. The current generic bundle schema rejects this envelope.",
+        "resolved_ir": "Opaque historical conclusion and original source/request identities carried by the exact retained receipt. The migration does not reconstruct an old object graph.",
+        "root_authority": "Exactly the retained receipt authority and ordered assumptions. Current admission remains NOT_ADMITTED.",
+        "migration": "explicit-receipt-only"
+      },
+      "scicert-common/0.4": {
+        "ingress": "Retained legacy receipt projection through scicert.core.source_correspondence.migrate_legacy. The current generic bundle schema rejects this envelope.",
+        "resolved_ir": "Opaque historical conclusion and original source/request identities carried by the exact retained receipt. The migration does not reconstruct an old object graph.",
+        "root_authority": "Exactly the retained receipt authority and ordered assumptions. Current admission remains NOT_ADMITTED.",
+        "migration": "explicit-receipt-only"
+      },
+      "scicert-model-mean/0.1": {
+        "ingress": "Historical replay uses ModelMeanSource.certifyOriginalProgram with a separate research decoder outside this distribution. The current generic bundle schema rejects this envelope.",
+        "companion_input": "Exact historical model-mean request and proof environment for retained replay, or the retained receipt for migration.",
+        "resolved_ir": "A requested closed ModelMeanGoal, two interval-output certificates matched to its model targets, and the symbolic mean witness.",
+        "root_authority": "Experimental mathematical model-defined mean for the selected closed source and request when replayed in its approved environment. Migration retains only the original receipt authority.",
+        "migration": "explicit-receipt-only"
+      },
+      "scicert-model-proof-program/0.1": {
+        "ingress": "scicert.frontend.model_graph.verify",
+        "companion_input": "Independent original request bytes containing claim, expected and index. Native verification additionally requires the approved owned proof environment.",
+        "resolved_ir": "Typed graph with ordered premises, selected original claim and source-derived nodes. The native path checks every node and verifies every returned object digest against its preimage.",
+        "root_authority": "Host-only structural OPEN. Native replay may yield an experimental conditional mathematical graph result for the exact selected claim.",
+        "migration": "none"
+      },
+      "scicert-canonical-admission-source/0.1": {
+        "ingress": "scicert.core.canonical_admission.prepare",
+        "companion_input": "scicert-canonical-admission-request/0.1 and the actual selected spd-bernoulli-mean-admission/v1 root.",
+        "resolved_ir": "Canonical ordered native effect declarations resolved against the root's exact mathematical statements and residual physical assumptions.",
+        "root_authority": "Preparation binds source and exact closure. The separate native admission theorem covers only the registered restricted world and typed native effects.",
+        "migration": "none"
+      },
+      "scicert-canonical-admission-request/0.1": {
+        "ingress": "scicert.core.canonical_admission.prepare",
+        "companion_input": "scicert-canonical-admission-source/0.1 and the actual selected spd-bernoulli-mean-admission/v1 root.",
+        "resolved_ir": "Exact original source digest, selected root digest, profile and full actual assumption closure.",
+        "root_authority": "Request selector only. It derives any authority through the accepted root-specific source and proof.",
+        "migration": "none"
+      },
+      "scicert-proof-program/0.5": {
+        "ingress": "scicert.core.general_verifier.verify_general",
+        "companion_input": "Independent scicert-proof-request/0.5 bytes and digest-addressed original attachments.",
+        "resolved_ir": "Selected root's typed proposition, dependency DAG, active assumption effects, and separate validation provenance. Leaf meanings come from the registered profile and owned source certifier.",
+        "root_authority": "Experimental conditional mathematical claim under exact active assumptions. Host computation and original-byte kernel replay have separate evidence. Statistical or numerical leaves retain their scoped procedures and premises.",
+        "migration": "none"
+      },
+      "scicert-proof-request/0.5": {
+        "ingress": "scicert.core.proof_program.elaborate",
+        "companion_input": "Exact scicert-proof-program/0.5 bytes and attachments for the selected root.",
+        "resolved_ir": "Original program digest, root index and identity, requested typed claim and exact assumptions.",
+        "root_authority": "A selector for one conditional claim. The proposed claim and effects must match the recomputed root.",
+        "migration": "none"
+      },
+      "scicert-native-evidence-graph/0.1": {
+        "ingress": "scicert.core.native_evidence_graph.verify_native_graph",
+        "companion_input": "Host-reviewed original byte attachments and the approved native backend selected for each node.",
+        "resolved_ir": "Typed dependency graph with original source, request, receipt and proof authority bound per node. Relations validate the exact selected upstream evidence.",
+        "root_authority": "Each selected result retains its own node-specific authority and proof scope. Graph composition records the admitted dependency relation.",
+        "migration": "none"
+      },
+      "SciCert source 1.0": {
+        "ingress": "scicert.language.v1.compiler.compile_source",
+        "companion_input": "Original module bytes and resolved imports and bindings, with the separately adopted inputs and effective limits for execution or native replay.",
+        "resolved_ir": "scicert-typed-source/1 with typed IR, original spans and module lock, containing a scicert-reference-execution-plan/1. Execution emits scicert-source-execution/1.",
+        "root_authority": "Compilation records static checks and the reference execution receipt records an operational result or diagnostic. scicert-v1-native-translation-certificate/1 separately binds checked original inputs and kernel evidence for supported profiles.",
+        "migration": "none"
+      }
+    },
+    "root_selection": {
+      "scientific-declaration": "Use scicert-source-request/0.1 with a matching declaration or model-target digest, mathematical authority and exact assumptions.",
+      "coverage-report": "Use the registered bundle coverage root or a report-specific proof-program atom with its original trace and procedure. Its denotation covers the endpoint calculation and coverage law under stated premises.",
+      "process-receipt": "Reconstruct the original execution or process witness through the owning procedure profile. The declaration consumer rejects this root. The version registry assigns it no generic mathematical proof authority."
+    },
+    "migration": {
+      "result_format": "scicert-explicit-migration/0.1",
+      "target_version": "scicert-scientific-types/0.1",
+      "retained_fields": [
+        "source",
+        "request",
+        "conclusion",
+        "authority",
+        "assumptions"
+      ],
+      "admission": "NOT_ADMITTED",
+      "consumer": "scicert.core.source_correspondence.migrate_legacy"
+    }
+  },
+  "root_kinds": ["scientific-declaration", "coverage-report", "process-receipt"],
+  "declaration_request": {
+    "root_kind": "scientific-declaration",
+    "authority": "mathematical",
+    "identity_syntax": "Lowercase sha256: digests with sixty-four hexadecimal digits",
+    "native_binding": "Lean checks the original request bytes against the verifier-selected source and declaration target digests. The verifier computes SHA-256 and the target selector on the host.",
+    "scope": "Declaration meaning and retained assumptions. Realized reports and process claims require their own proof routes."
+  },
+  "report_semantics": "A realized report denotes procedure coverage and observed endpoints, never deterministic membership of the fixed target.",
+  "migration_policy": {
+    "explicit_target_version_required": true,
+    "preserve_source_identity": true,
+    "preserve_assumptions_exactly": true,
+    "preserve_authority_exactly": true,
+    "automatic_admission": false
+  },
+  "shared_ingress": {
+    "decoder": "scicert.core.codec.ingress",
+    "duplicate_keys": "reject",
+    "floats": "reject",
+    "non_ascii_semantic_strings": "reject",
+    "resource_limits": "same caller-supplied Limits for source and request"
+  },
+  "trusted_computing_base": [
+    "Lean kernel and approved imported binaries for per-input proof receipts",
+    "bounded host byte I/O and approved runtime identity",
+    "host comparison of detached source and request descriptors"
+  ],
+  "producer_proof_text_is_evidence": false,
+  "python_source_echo_is_proof": false
+}

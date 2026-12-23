@@ -1,0 +1,23 @@
+program      = "version", string_0_2, ";", { declaration | root | attachments } ;
+declaration  = "object", identifier, ":", kind_identifier, "=", object, ";" ;
+root         = "root", identifier, ";" ;
+value        = object | array | json_string | signed_int64 | rational | boolean | null | reference ;
+reference    = "@", identifier ;
+object       = "{", [ json_string, ":", value, { ",", json_string, ":", value } ], "}" ;
+array        = "[", [ value, { ",", value } ], "]" ;
+rational     = reduced_numerator, "/", positive_denominator ;
+identifier   = letter_or_underscore, { letter | digit | "_" | "." | "-" } ;
+comment      = "#", { non_newline_character } ;
+(* JSON semantic strings are printable ASCII. Comments may contain Unicode.
+   Forward references are allowed; cycles, duplicate names and unused declarations
+   are rejected. Source is UTF-8. Locations use one-based lines and Unicode
+   character columns. Resulting object identities map to declaration names and
+   full declaration ranges with exclusive end positions.
+   Elaboration checks common bundle and reference structure. Refinements and
+   proof or empirical obligations are checked by the common verifier. *)
+attachments  = "attachments", "=", array_of_attachment_metadata, ";" ;
+(* At most one attachments declaration is allowed; every metadata element is
+   checked against core.schema.json. At least one root is required.
+   kind_identifier uses identifier lexical syntax; string_0_2 is exactly "0.2".
+   JSON strings/integers/booleans/null use JSON lexical syntax subject to the
+   canonical value checks in scicert.core.codec. *)

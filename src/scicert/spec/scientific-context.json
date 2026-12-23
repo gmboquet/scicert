@@ -1,0 +1,93 @@
+{
+  "format": "scicert-scientific-reference-context-contract/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "profiles": [
+    "fem-typed-integral/v1",
+    "fem-typed-mean/v1"
+  ],
+  "claim_formats": [
+    "scicert-fem-typed-integral-claim/0.1",
+    "scicert-fem-typed-mean-claim/0.1"
+  ],
+  "context_format": "scicert-fem-reference-context/0.1",
+  "dimension_order": [
+    "length",
+    "mass",
+    "time",
+    "current",
+    "temperature",
+    "amount",
+    "luminous_intensity"
+  ],
+  "dimension_encoding": "Exactly seven bounded canonical rational strings. Each numerator/denominator is at most min(input_integer_bits,256) bits. Integer legacy dimensions embed injectively; this format does not silently change the legacy integer wire type.",
+  "context_fields": [
+    "format",
+    "coordinate_system",
+    "frame",
+    "signature"
+  ],
+  "signature_fields": [
+    "spatial_dimension",
+    "length",
+    "state",
+    "diffusion",
+    "density"
+  ],
+  "frame": "SHA256 nominal mathematical reference-frame identity. The context and actual source model are type indices. No implicit frame/scale change or physical coordinate correspondence is inferred.",
+  "coordinate_system": "normalized-cartesian/v1",
+  "spatial_dimensions": [
+    2,
+    3
+  ],
+  "parameter_units": "All box parameters are dimensionless coefficients; every load basis has the derived source dimension.",
+  "derived_dimensions": {
+    "volume": "n*length",
+    "gradient": "state-length",
+    "source": "diffusion+state-2*length",
+    "energy_squared": "diffusion+2*gradient+volume",
+    "energy": "energy_squared/2",
+    "output": "density+state+volume",
+    "density_l2": "density+volume/2",
+    "slope": "density_l2+length-diffusion/2"
+  },
+  "quantity_kinds": {
+    "energy_type": "nonnegative magnitude",
+    "output_type": "difference, never affine point"
+  },
+  "composition_rules": {
+    "fem-typed-integral/v1": {
+      "premises": [
+        "exact fem-family/v1",
+        "exact fem-integral/v1"
+      ],
+      "checks": [
+        "Exact model, candidate, requested energy/output radii, family and integral identities match proved premises.",
+        "Context spatial dimension equals the actual source dimension.",
+        "Requested energy and output dimensions equal the derived signature dimensions."
+      ],
+      "meaning": "Actual Dirichlet field membership, source candidate correspondence, nonnegative typed energy radius and uniform energy error, together with nonnegative typed output radius and actual weak-PDE integral error in the same interpreted reference context."
+    },
+    "fem-typed-mean/v1": {
+      "premises": [
+        "exact fem-typed-integral/v1",
+        "exact fem-box-mean/v1"
+      ],
+      "checks": [
+        "The complete typed integral claim, including model, declaration, frame, units and bounds, is exactly the one derived from the requested procedure.",
+        "The complete canonical procedure equals the proved premise; model, density, box law and statistical count/support/radii/risk cannot change.",
+        "Every mathematical and validation effect is preserved by the common calculus."
+      ],
+      "meaning": "Retains both typed numerical bounds and the exact conditional/canonical mean theorems. Actual mean and interval endpoints inhabit the same context-indexed output type. Coverage is marginal under the shared nonempty mathematical product-uniform input law."
+    }
+  },
+  "display_binding": "Kernel proofs bind the original requested typed atom, declaration/frame/signature, requested energy/output types, every derived dimension, numerical radii and all displayed mean support/budget/count/risk values. Host target hashes are explicitly in the trust base.",
+  "semantic_transport": "VariationalTransport requires an actual continuous linear equivalence and all-state form/load identities with nonzero scale. Norm/output transport additionally requires actual all-state norm/output identities. Nominal ID maps cannot establish these obligations. No generic source transport codec is admitted by this profile.",
+  "not_established": [
+    "Physical unit scales, coordinate charts, geometry/calibration or model adequacy.",
+    "Affine-temperature origins or inhomogeneous-boundary lifting; the current state/output are differences.",
+    "Vector/tensor material generalization, time domains, refinement and arbitrary scientific type constructors.",
+    "Actual acquisition, floating execution, realized target membership, selection/data reuse, platform capacity or production admission."
+  ],
+  "production_admitted": false,
+  "project_completion_established": false
+}

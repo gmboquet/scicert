@@ -1,0 +1,34 @@
+{
+  "format": "scicert-variational-semantics/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "kind": "OWNED_FORMAL_SEMANTIC_COMPONENT_NOT_A_PUBLIC_PACKET_PROFILE",
+  "problem": "A real normed inner-product trial space V, bounded bilinear form B : V ->L (V ->L R), and bounded source load F : V ->L R. B/F and V define the target; candidates, fluxes and coercivity witnesses do not.",
+  "defined": "There exists exactly one u with B(u,v)=F(v) for every v in V. A complete space and positive certified coercivity alpha*norm(v)^2 <= B(v,v) derive Defined by Lax-Milgram. No exact solution is supplied.",
+  "target": "Problem.value depends on the pure problem and its propositional Defined proof; all Defined/stability witnesses give the same value.",
+  "residual": "R=F-B(candidate,\u00b7) is the actual continuous dual residual. norm(u-candidate) <= norm(R)/alpha, including nonsymmetric forms. Load/form perturbations and output evaluation errors have derived bounds.",
+  "gradient": "A bounded map G : V ->L H into an actual real inner-product space H must prove B(u,v)=inner(G(u),G(v)) for all u,v. For diffusion this is sqrt(a)*grad and q/sqrt(a), not raw physical gradient/flux.",
+  "flux_defect": "D=F-inner(flux,G(\u00b7)). A flux is exactly equilibrated only if D=0 for the same B/F/V/G. Agreement on a declared dense test embedding lifts to this equality by continuity.",
+  "reliability": "Energy error <= norm(flux-G(candidate))+norm(D)/sqrt(alpha). State error <= that energy majorant/sqrt(alpha). Exact equilibrium yields the constant-one hypercircle bound. Zero majorant establishes equality only with all equilibrium/coercivity/constitutive hypotheses.",
+  "channels": "A finite residual budget must equal the actual defect as a sum of continuous dual functionals, with verified bounds on every piece. Labels or omitted pieces do not establish this identity. Probabilities are not residual magnitudes.",
+  "qoi": "A continuous output may use its state operator norm or an explicit dual representative in H. Output-evaluation error is added separately in the same declared quantity coordinates.",
+  "boundary": "An affine lift supplies the actual ambient form/load, embedding and offset, and proves pulled-back form/load identities. Nonzero offsets shift the source load. Boundary trace and raw-candidate reconstruction are explicit additional equations/bounds.",
+  "integration": "Adapters construct the existing WeakSolution, ReliabilityCertificate and QoIBound records from these derived theorems. They do not take the reliable field as new witness input. Abstract boundary constraints are represented in V or an explicit affine lift.",
+  "upstream": {
+    "project": "mathlib4",
+    "commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "path": "Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean",
+    "license": "Apache-2.0",
+    "provenance": "External import record: lax-milgram-import.json. See docs/distribution-scope.md for the source credits in this distribution.",
+    "changes": "Namespace/reference-only relocation and named axiom reports; compiled in the owned closure."
+  },
+  "source_profile": null,
+  "producer_lean_execution_authorized": false,
+  "not_established": [
+    "independent arbitrary FEM packet decoding and full geometry/assembly correctness",
+    "mesh-to-Lebesgue/Sobolev/H(div) identification or actual cellwise integration-by-parts gluing",
+    "computable instance coercivity/load/majorant witnesses for every required mesh and boundary profile",
+    "source-bound general FEM roots, uniform families, refinement and convergence",
+    "actual floating/producer execution, physical validation or default native capacity",
+    "production admission or full-project completion"
+  ]
+}

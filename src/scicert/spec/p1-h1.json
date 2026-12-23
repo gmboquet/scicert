@@ -1,0 +1,23 @@
+{
+  "format": "scicert-p1-h1-semantics/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "kind": "OWNED_FORMAL_NUMERICAL_COMPONENT_NOT_A_PUBLIC_PACKET_PROFILE",
+  "source": "RationalP1Data is indexed by the actual separated mesh and complete facet pairing. A finite rational node-coordinate pool, cell-node indices and nodal values define each source cell and its local interpolation. Nonzero source determinants and actual cell correspondence bind the local geometry. Physical gradients and face conormals are finite rational witnesses whose forward-matrix equations are checked against these original vertices.",
+  "interpolation": "Reference interpolation is value_0+sum_j(value_(j+1)-value_0)*x_j. The actual inverse cell map defines its physical affine function. Vertex values, full Frechet derivative, barycentric facet interpolation and smoothness are proved. Finite A-transpose-gradient equations identify the entire physical derivative; the gradient array is not accepted as an assertion about a state.",
+  "conormals": "For every cell/facet, finite equations c*A=J*N_reference prove that c is the actual transported conormal J*N_reference*A_inverse. J is the absolute determinant derived from source vertices. Finite coordinate sums check opposite internal conormal densities. No inverse, unit-normal label or unscaled barycentric normal is trusted.",
+  "traces": "Finite rational nodal comparisons use the actual facet vertex index and the checked matching permutation. They derive equality of whole internal P1 face traces. Zero values at every retained-face vertex derive zero on that entire face. Every cell/facet occurs in the complete pairing; a submitted partial face list cannot replace it.",
+  "weak_derivative": "Actual cell Green identities are applied to the product of the local affine P1 function and an arbitrary global C1 scalar test, using the physical coordinate direction. Source-derived physical derivatives supply the volume term. Actual facet integral permutation invariance, checked value traces and opposite conormals cancel internal terms; retained terms are zero. Null overlaps and zero exterior fields derive the global Lebesgue identity integral(U*partial_j(test)+G_j*test)=0. No distributional identity, finite sampled-test assertion or desired H1 membership is a certificate field.",
+  "h1": "Actual global L2 membership follows from continuous local fields on compact cells and indicator assembly. The measure-preserving Cartesian bridge transports the distributional identity to the existing product-coordinate Hilbert graph, yielding an actual H1 state with the computed physical weak gradient. Existing smooth-test separation proves gradient uniqueness.",
+  "energy_composition": "BoundaryCompletion now constructs the actual source-valued homogeneous Dirichlet state by source-derived bounds, weak-gradient regularization, a unique Lipschitz representative, smooth value cutoffs, the derived weak chain rule and strong graph convergence. Weak-gradient uniqueness identifies its physical gradient. automatic_energy_radius composes this state with the fixed-load RT0 residual theorem using only finite geometry/trace/source checks and the finite rational radius inequality. Public original-byte FEM roots remain open.",
+  "norm": "The source-nodal affine polynomial is bound to the existing exact squared-moment recipe. The actual whole-space value norm squared equals the finite rational sum of source Jacobian-weighted complete polynomial moments. Nonzero interior-node hat examples on three triangles and four tetrahedra have squared L2 value norms 3/4 and 16/15, respectively, and actual nonzero H1 states.",
+  "representation": "Assembly uses sums of closed-cell indicators and derived almost-everywhere cell identities. Local vertex interpolation is exact. Values of the literal sum on shared measure-zero faces or nodes are not claimed to equal a canonical continuous point representative. H1 values and gradients are actual L2 equivalence classes; point evaluation needs a separate interpretation rule.",
+  "source_profile": null,
+  "producer_lean_execution_authorized": false,
+  "not_established": [
+    "independent original-byte geometry, node/value, material/load, pairing, conormal and flux decoders or public FEM roots",
+    "executable source-bound continuous point/trace evaluation profiles",
+    "scientific units/frames and independent physical-domain correspondence",
+    "variable/tensor materials, general boundary traces, higher-order fields, dual outputs and refinement/family composition",
+    "default/large-input native capacities, physical validation, independent production admission or full-project completion"
+  ]
+}

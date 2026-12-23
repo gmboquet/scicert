@@ -1,0 +1,61 @@
+{
+  "format": "scicert-fem-refinement-family/0.1",
+  "profile": "fem-refinement-family/v1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "input_fields": [
+    "format",
+    "steps",
+    "maximum_error_ratio",
+    "maximum_diameter_ratio",
+    "continuum_target (optional)"
+  ],
+  "steps": "Two through sixteen complete fem-refinement-error/0.1 documents, all verified independently under one shared resource budget.",
+  "chain_identity": "Each step's child mesh, local loads, free vertices, solution, target and competitor must exactly equal the next step's corresponding parent state.",
+  "uniform_error_bound": "Every step must have a defined exact child/parent squared-energy error ratio no greater than maximum_error_ratio.",
+  "uniform_diameter_bound": "Every step's exact child/parent maximum-element diameter-squared ratio must be no greater than maximum_diameter_ratio, which must lie strictly between zero and one.",
+  "continuum_target": {
+    "global-affine/v1": {
+      "required_fields": ["kind", "offset", "gradient", "maximum_shape_ratio"],
+      "target_identity": "At every vertex x on every submitted level, the nodal target must equal offset + gradient dot x using exact rational arithmetic.",
+      "energy_identity": "The global target, P1 solution and their difference are affine on every simplex. Their gradients are constant, so the already verified assembled stiffness energy is exactly the cellwise-constant-diffusion-weighted continuum H1 seminorm squared, without quadrature error."
+    },
+    "global-quadratic/v1": {
+      "required_fields": ["kind", "offset", "gradient", "hessian", "maximum_shape_ratio"],
+      "optional_fields": ["maximum_continuum_error_ratio"],
+      "target_identity": "The target is offset + gradient dot x + (1/2) x^T hessian x at every vertex, with a symmetric exact rational Hessian. Nonaffine levels use explicit independent-level-targets/v1 refinement steps because their nodal interpolants are generally not nested; a zero-Hessian record may reuse the nested affine steps.",
+      "energy_identity": "On each simplex the quadratic target gradient is affine and the P1 solution gradient is constant. Transform their difference to reference coordinates and integrate every constant, linear and degree-two cross term exactly against the checked cellwise diffusion tensor. This continuum error is independent of the discrete interpolation-error envelope.",
+      "independent_error_bound": "When maximum_continuum_error_ratio is supplied, it must be an exact rational between zero and one inclusive. Every adjacent exact continuum-error child/parent ratio must be at most this independent bound. A zero parent requires a zero child and has a null reported ratio. Starting at the exact level-zero continuum error C0, every level n is checked against C0 * maximum_continuum_error_ratio^n. This check neither uses nor implies the discrete interpolation-error ratio."
+    },
+    "global-cubic/v1": {
+      "required_fields": ["kind", "offset", "gradient", "hessian", "cubic_tensor", "maximum_shape_ratio"],
+      "optional_fields": ["maximum_continuum_error_ratio"],
+      "target_identity": "The target is offset + gradient dot x + (1/2) x^T hessian x + (1/6) sum cubic_tensor[i][j][k] x_i x_j x_k at every vertex. The Hessian and rank-three cubic tensor must be fully symmetric exact rational arrays. Nonaffine levels use independent-level-targets/v1 because their nodal interpolants are generally not nested.",
+      "energy_identity": "On each simplex the cubic target gradient is quadratic and the P1 solution gradient is constant. Transform their difference to reference coordinates and integrate every term through degree four exactly using the multinomial reference-simplex moments product factorial(alpha_i) / factorial(d + sum alpha_i), against the checked cellwise diffusion tensor. This continuum error is independent of the discrete interpolation-error envelope.",
+      "independent_error_bound": "The optional maximum_continuum_error_ratio has exactly the same independent exact-ratio and geometric-envelope semantics as for global-quadratic/v1. It is not inferred from the discrete bound."
+    },
+    "global-polynomial/v1": {
+      "required_fields": ["kind", "coefficients", "maximum_shape_ratio"],
+      "optional_fields": ["maximum_continuum_error_ratio"],
+      "maximum_degree": 8,
+      "coefficient_terms": "Each coefficients entry has exactly exponents and coefficient. Exponents is a length-d list of nonnegative integers with total degree at most eight; coefficient is a nonzero exact rational. Multi-index exponents must be unique. The target is the sum coefficient * product x_i^exponents_i, and the receipt canonicalizes term order.",
+      "target_identity": "Every nodal target on every level is evaluated from the sparse polynomial using exact rational arithmetic. Nonaffine levels use independent-level-targets/v1 because their nodal interpolants are generally not nested.",
+      "energy_identity": "Differentiate the sparse polynomial analytically, compose each gradient component exactly with every affine reference-to-physical simplex map, subtract the constant P1 solution gradient, and integrate the diffusion-weighted energy using exact multinomial reference-simplex moments. The maximum energy-integrand degree is 2*(p-1) for target degree p, hence at most fourteen at the declared degree bound.",
+      "independent_error_bound": "The optional maximum_continuum_error_ratio has exactly the same independent exact-ratio and geometric-envelope semantics as for global-quadratic/v1. It is not inferred from the discrete bound."
+    },
+    "shape_regularity": "For every d-simplex K, compute (h_K^d / |det J_K|)^2 = diameter_squared^d / determinant^2 exactly. Because |det J_K| = d! |K|, this is standard simplex shape regularity up to the fixed factorial constant. Every squared ratio must be at most maximum_shape_ratio^2."
+  },
+  "geometric_envelopes": "Starting from the exact level-zero discrete error E0 and squared diameter H0, every submitted level n is checked against E0 * maximum_error_ratio^n and H0 * maximum_diameter_ratio^n by exact rational induction. With an affine continuum target, these same values are exact continuum energy-error envelopes on the checked levels. Quadratic, cubic and sparse-polynomial continuum errors are reported separately and never inherit the discrete envelope. If their independent maximum_continuum_error_ratio is supplied, exact ratios and a separate geometric continuum-error envelope are checked on every submitted step and level.",
+  "conditional_asymptotic": "If maximum_error_ratio is strictly below one, the generic geometric-envelope theorem gives discrete-error-envelope limit zero for any infinite extension satisfying the same bound at every future step. The squared-diameter envelope likewise has limit zero. For an affine continuum target, the continuum error-envelope limit is also zero under that same hypothesis. For a quadratic, cubic or sparse-polynomial target, a zero continuum-envelope limit requires maximum_continuum_error_ratio to be present and strictly below one, with every future step assumed to satisfy it. Without that independent bound, or with a bound of one, no nonaffine continuum limit is inferred. Future steps are not observed or verified, so this is not convergence of an established infinite mesh family.",
+  "scope": "Finite-chain uniform observations and exact geometric envelopes, optional exact global-affine, global-quadratic, global-cubic or bounded sparse-polynomial continuum errors, independently checked nonaffine polynomial continuum envelopes when explicitly bounded, simplex shape checks, and a conditional asymptotic theorem. No convergence of an actually established infinite family, approximation of arbitrary functions, continuum envelope inferred from discrete ratios or physical qualification is inferred.",
+  "not_established": [
+    "infinite asymptotic-family convergence rates or constants beyond the submitted finite chain",
+    "continuum energy errors for targets beyond the submitted global affine, global quadratic, global cubic or bounded sparse global polynomial representation",
+    "nonaffine continuum-error geometric envelopes or asymptotic rates inferred from discrete interpolation-error ratios",
+    "physical interpretation of the submitted target as a continuum PDE solution",
+    "physical source-field, quadrature or acquisition derivation of submitted functionals",
+    "physical domain adequacy and empirical validation",
+    "public original-byte native refinement-family replay",
+    "independent review, production admission and measured capacity"
+  ],
+  "qualification_status": "NOT_QUALIFIED"
+}

@@ -1,0 +1,25 @@
+{
+  "format": "scicert-flux-assembly-semantics/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "kind": "OWNED_FORMAL_NUMERICAL_COMPONENT_NOT_A_PUBLIC_PACKET_PROFILE",
+  "simplex_symmetry": "All barycentric vertex permutations define actual affine bijections of the reference simplex. The edge determinant is proved nonzero by injectivity; actual volume transport and reference volume derive absolute Jacobian one. Actual Lebesgue integrals are invariant under the permutation, including the changes between top-face coordinate charts.",
+  "facet_index": "For a cell in dimension D=n+1, the finite facet type is Fin(n+2). Index zero is the canonical top-face chart topFace(0); index i+1 is coordinate-bottom face i. facetVertexIndex proves which original cell vertex each canonical facet vertex denotes.",
+  "geometry_match": "FacetMatch contains a permutation of the n+1 facet vertices and actual vertex equalities rightVertex(k)=leftVertex(permutation(k)). Barycentric reconstruction derives rightMap(permuteSimplex(permutation,x))=leftMap(x) for every x. The matching map equation is not a certificate premise.",
+  "conormal": "The reference facet density is normal_face(q(referenceFacet(face,x))). Its equality to the actual transported physical conormal applied to the actual Piola flux is proved. No raw reference-vector or inverse-height normal label replaces this identity.",
+  "cell_green": "The actual physical-cell Green identity is a sum over exactly one canonical parameter integral per actual facet. The coordinate FTC top-face charts are combined using proved permutation integral invariance. All orientation signs and Piola/Jacobian factors are retained.",
+  "mesh_green": "The actual indicator-sum physical flux and transported divergence agree locally almost everywhere. Compact-cell continuity supplies local integrability. The cell Green identities assemble into the actual union-domain integral and the finite sum over every cell/facet slot exactly once.",
+  "pairing": "FacetPairing contains a permutation of all cell/facet slots, an involution proof and a finite FacetMatch for every nonfixed slot. Fixed slots retain their complete integral. Checked actual opposing traces cancel every nonfixed pair after the proved change of face coordinates; the boundary sum is derived from complete slot accounting, not a producer-selected list.",
+  "rt0": "A reference RT0 field is q(x)=a+b*x. Its actual divergence is D*b. Its facet flux density is the constant sum(a)+b on the top face and -a_i on coordinate-bottom face i. Rational coefficient casts preserve these exact finite trace values. One rational sum-to-zero check per paired slot discharges the full pointwise normal-trace identity.",
+  "source_equilibrium": "The cell load s_i is independently supplied. Each actual geometry-weighted check J_i*s_i+D*b_i=0 proves the transported divergence equals -s_i on that cell. Indicator assembly gives the complete field equation. With actual zero scalar trace on all retained boundary slots, the actual union integral of df(Q)-s*f is zero for every C1 scalar meeting that trace condition. The load is not defined from a submitted flux.",
+  "boundary_scope": "Fixed slots are retained boundary slots in the integral accounting, not an automatic topological boundary classification. No boundary integral vanishes merely because the facet has zero ambient volume. In the native triangle example the boundary integral for scalar one equals nine.",
+  "source_profile": null,
+  "producer_lean_execution_authorized": false,
+  "not_established": [
+    "independent original-byte mesh, face-permutation, pairing, flux and load decoding or public FEM roots",
+    "boundary-slot correspondence with the topological boundary of the physical domain and compactly supported smooth test traces",
+    "actual L2 H(div) membership and dense Hilbert-space equilibrium transport",
+    "piecewise P1 candidate/gradient membership and general boundary/zero-extension theory",
+    "higher-order flux trace coefficient checking, complete global PDE reliability/QoI and refinement/convergence",
+    "physical validation, production admission and default native capacity"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "format": "scicert-mesh-partition-semantics/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "kind": "OWNED_FORMAL_NUMERICAL_COMPONENT_NOT_A_PUBLIC_PACKET_PROFILE",
+  "cell": "Actual nondegenerate affine simplices from the affine-cell component, in arbitrary finite dimension. Volume and integrals use actual product Lebesgue measure.",
+  "separation": "For each distinct pair of cells, a nonzero continuous linear normal N and level c satisfy N(v)<=c at every left vertex and c<=N(w) at every right vertex. Barycentric expansion proves these inequalities throughout the actual cells. Their intersection lies in N(y)=c, proved Lebesgue null using the proper-kernel Haar theorem and translation invariance.",
+  "rational_certificate": "RationalSeparation contains rational normal coefficients, a rational level, a nonzero coefficient witness and all finite rational vertex dot-product inequalities. Exact casts and vertex preservation derive CellSeparation for the actual real cells; a separately supplied real normal, Jacobian or disjointness claim is not trusted.",
+  "mesh": "SeparatedMesh n count contains actual cells and all distinct ordered-pair separation witnesses. Its domain is defined as their finite union. The empty mesh is permitted. The union is compact and measurable. Pairwise a.e. disjointness, integral additivity and volume=sum(abs(det(A_i))/n!) are derived.",
+  "field": "The assembled field is the sum of cell indicators times local fields, with zero outside the union. At a shared face its value can differ from either trace; this has no effect on volume integrals. The partition proves agreement with every local field almost everywhere on its own cell. Integrability and integrals follow from actual integrable local fields, including vector-valued fields.",
+  "composition": "For any real-valued function g of the local field, if each g(field_i) is integrable on its cell, integral_union(g(assembled_field))=sum_i integral_cell_i(g(field_i)). Taking g(v)=v^2 gives assembled residual squared integrals. A nonnegative radius whose square bounds that sum derives the actual global L2 bound. Each local integral can be supplied by the geometry-bound exact polynomial component. The polynomial_field_square theorem derives sum(J_i*squaredMoment_i) for arbitrary finite rational polynomial families on the actual inverse cell charts; polynomial_field_l2_bound composes this exact expression with the final radius inequality.",
+  "complexity": "The current proof interface checks every ordered pair and every vertex. Spatial acceleration and canonical unique-pair encodings are future work; unverified broad-phase omission cannot replace a required pair.",
+  "domain_scope": "The certified domain is exactly the cell union. The certificate does not prove coverage of an independently specified physical domain, connectedness, absence of holes, face conformity, shape regularity, boundary labels or empirical adequacy. Nonconforming but a.e. nonoverlapping unions are valid integration partitions.",
+  "coordinates": "Coordinates are in the declared normalized chart. Scientific units, frames and physical interpretation need separate evidence.",
+  "source_profile": null,
+  "producer_lean_execution_authorized": false,
+  "not_established": [
+    "independent original-byte mesh/polynomial decoding or public FEM source roots",
+    "paired-face parameterization, normal correspondence and interface cancellation",
+    "H(div) gluing, source equilibrium and actual P1/trace membership",
+    "coverage or conformity to an independently specified physical domain",
+    "complete global PDE energy/QoI certification and refinement/convergence",
+    "physical validation, independent production admission or default native capacity"
+  ],
+  "facet_nullity": "For every nondegenerate affine cell, conormal transport preserves nonzeroness. Images of all actual standard bottom/top simplex facets have zero ambient Lebesgue volume. This does not assert that surface or flux integrals vanish."
+}

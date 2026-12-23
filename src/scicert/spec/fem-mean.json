@@ -1,0 +1,66 @@
+{
+  "format": "scicert-fem-mean-contract/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "profiles": [
+    "fem-mean/v1",
+    "fem-box-mean/v1"
+  ],
+  "claim_formats": [
+    "scicert-fem-mean-claim/0.1",
+    "scicert-fem-box-mean-claim/0.1"
+  ],
+  "conditional_claim_fields": [
+    "format",
+    "output",
+    "statistics"
+  ],
+  "box_claim_fields": [
+    "format",
+    "base",
+    "law"
+  ],
+  "rules": {
+    "fem-mean/v1": [
+      "method",
+      "output",
+      "statistics"
+    ],
+    "fem-box-mean/v1": [
+      "method",
+      "source"
+    ]
+  },
+  "coordinate_system": "normalized-cartesian/v1",
+  "canonical_law": {
+    "kind": "continuous-uniform-box/v1",
+    "shared_contract": "parameter-box.json"
+  },
+  "conditional_meaning": "There exist actual source-model goodness and a slab. For every probability law and input-valued observation family whose actual weak-PDE outputs are independent, AE measurable and have a common expectation, the sample average of the exact source P1 integral predictor covers that expectation with the requested total radius and risk. Actual uniform numerical accuracy and support bounds are derived from the proved FEM integral output.",
+  "canonical_meaning": "The root retains the exact conditional mean theorem and also specializes it: Under the actual shared box input law and its independent finite sample product law, the predictor-average interval covers the expectation of the actual weak-PDE weighted integral with the requested radius/risk. Measurability, integrability, nonempty probability, independence and common expectation are proved; this does not assert that external observations were acquired according to this law.",
+  "composition_checks": [
+    "The exact fem-integral atom, dimension and exact bounded-IID atom match the two proved premises. No scalar-instance certificate or CSR family can substitute for the PDE output.",
+    "The actual output radius does not exceed the statistical numerical-error budget.",
+    "The statistical support contains the entire affine predictor interval inflated by the actual output radius.",
+    "Canonical specialization requires the exact fem-mean atom and fixed law tag. Every proof/validation/assumption effect is preserved by the generic calculus."
+  ],
+  "kernel_route": [
+    "Source.Integral.Claim.compose",
+    "Statistics.FEMMean.Claim.predictor_interval",
+    "Statistics.FEMMean.Claim.conditional",
+    "Statistics.FEMMean.Claim.target_integrable",
+    "Statistics.FEMMean.Claim.canonical",
+    "Statistics.FEMMean.BoxClaim.compose",
+    "Proof.Source.OriginalCertificate.sound"
+  ],
+  "display_binding": "Native proofs bind the original requested atom, dimension, parameter count, exact predictor/support enclosures, output and statistical numerical budgets, sample count, sampling/total radii and risk. Law meaning is fixed by the source-decoded profile/tag and shared measure definition. Identity hashes remain an explicit host trust dependency.",
+  "receipt_authority": "Host-only replay does not establish the conditional theorem, canonical coverage or discharged sampling conditions. Native establishment requires a checked source root and no active mathematical assumptions. Acquisition conformance, realized fixed-target membership, physical validation and production admission remain false.",
+  "primitive_byte_capture": "Owned templates use safely escaped ASCII string literals for exact UTF-8 bytes, with the existing numeric-list fallback for other bytes. JSON meaning is still independently decoded in Lean. Input-byte capture remains in the stated host TCB. Generated-source and input byte/resource caps are unchanged.",
+  "not_established": [
+    "Actual study acquisition, floating producer execution, finite-precision input coupling and selection/data reuse.",
+    "Realized report/procedure application and per-record target membership.",
+    "Physical units/frames/domain correspondence, nonlinear or variable-operator PDE families, general dependent/adaptive/posterior/robust UQ.",
+    "Default or large-input capacity, native-platform/source-rebuild qualification, independent production admission and project completion."
+  ],
+  "producer_lean_execution_authorized": false,
+  "production_admitted": false
+}

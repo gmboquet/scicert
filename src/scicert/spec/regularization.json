@@ -1,0 +1,20 @@
+{
+  "format": "scicert-regularization-semantics/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "kind": "OWNED_FORMAL_NUMERICAL_COMPONENT_NOT_A_PUBLIC_PACKET_PROFILE",
+  "kernel": "The concrete normalized compact smooth bump has inner radius 1/(2(n+1)), outer radius 1/(n+1), nonnegative values and actual Lebesgue integral one. Its closed support is the outer closed ball. The radii are positive, at most one and tend to zero.",
+  "derivative": "For actual L2 values u and certified global weak gradient g, differentiating convolution with a translated compact smooth kernel and applying the distributional identity prove that every coordinate of the actual derivative of the smooth value is convolution of the corresponding g coordinate. No independent derivative, convergence or integration-by-parts assertion is a producer field.",
+  "envelope": "Positivity and unit mass derive preservation of an essential scalar bound. A.e. source support in compact K derives convolution support in K plus kernel support, independently of the selected Lp representative. Kernel radii at most one give a common compact support.",
+  "strong_convergence": "Dominated convergence of actual squared differences with an integrable envelope proves L2 norm convergence. For essentially bounded compactly supported source fields, the envelope is derived from the common support and bound. The actual weak-gradient identity identifies the smooth derivative components with these scalar smoothings. The Euclidean L2 norm squared is proved equal to the sum of component L2 norms squared, deriving full gradient and H1 graph-norm convergence.",
+  "dirichlet": "For a compact source support K contained in an open domain, compactness supplies a strictly positive thickening margin. Shrinking kernel supports eventually remain inside the domain. Actual compact smooth value/derivative pairs then belong to the raw Dirichlet graph; closedness and graph-norm convergence derive completion membership of the source pair. Value and gradient support and bounds are hypotheses about actual source functions, not an acceptance of desired membership or convergence.",
+  "examples": "Concrete normalized bump fields in two and three dimensions have nonzero L2 values, certified weak gradients, actual strong smooth approximations, and constructed nonzero Dirichlet states in the radius-two open ball. Example essential bounds are proved from smoothness and compact support.",
+  "foundation": "Two additional Mathlib modules are owned source imports from the existing pinned revision, with mathematical bodies unchanged and declared import relocation. Their provenance is reconstructable. The approved base runtime is unchanged; compiled imports remain part of the TCB.",
+  "source_profile": null,
+  "producer_lean_execution_authorized": false,
+  "not_established": [
+    "No convergence rate, effective mesh-dependent smoothing radius, certified numerical quadrature or executable convolution evaluator is supplied by these existence/convergence theorems.",
+    "Original-byte FEM decoding, public nonzero-trial FEM/RT0 source roots, variable/tensor materials and general boundary conditions remain open.",
+    "Physical model validation, scientific units/frames, public source-profile admission, independent production qualification and full-project completion are not established."
+  ],
+  "boundary_follow_on": "boundary-completion.json and BoundaryCompletion extend this compact-interior approximation through actual smooth cutoffs and strong graph convergence, deriving boundary-touching P1 Dirichlet membership and closed nonzero-trial RT0 energy bounds."
+}

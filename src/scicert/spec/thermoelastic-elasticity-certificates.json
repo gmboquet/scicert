@@ -1,0 +1,9 @@
+{
+  "format": "scicert-thermoelastic-elasticity-certificate/0.1",
+  "model": "two-way-p1-thermoelasticity/v1",
+  "mechanical_weak_form": "For each simplex, a_U(u,v)=integral(2*mu*sym(grad(u)):sym(grad(v))+lambda*div(u)*div(v)). Vector P1 basis gradients and all entries are exact rational values; mu>0 and lambda>=0 are required cellwise.",
+  "geometry_and_constraints": "The existing conforming P1 geometry checker verifies the shared mesh. Every vertex on a Dirichlet-tagged facet has a scalar temperature value and a dimension-vector displacement value. Free thermal unknowns are scalar; free mechanical unknowns are ordered by vertex then component.",
+  "coupling": "M is the exact consistent scalar P1 mass matrix and S selects free thermal interface vertices. With declared component directions g and c, G_(i,(j,a))=gamma*g_a*M_ij and C_((i,a),k)=beta*c_a*M_ik*S_kj. Fixed mechanical feedback and all Dirichlet stiffness terms enter the right-hand sides.",
+  "verification": "The verifier reconstructs the scicert-thermoelastic-certificate/0.2 system and independently evaluates the submitted temperature, interface and vector-displacement residuals. The checked small-gain theorem produces error enclosures; it never computes a corrected candidate or calls a solver.",
+  "scope": "Steady small-strain isotropic vector P1 elasticity coupled to scalar P1 diffusion on one conforming 2D or 3D mesh. Exact Python geometry/assembly is not a per-input Lean reconstruction. Continuum discretization error, material adequacy and physical coupling-model validation are not established."
+}

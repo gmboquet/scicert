@@ -1,0 +1,32 @@
+{
+  "format": "scicert-weak-gradient-semantics/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "kind": "OWNED_FORMAL_SEMANTIC_COMPONENT_NOT_A_PUBLIC_PACKET_PROFILE",
+  "coordinates": "Normalized coordinates in R times R^d with product Lebesgue measure and Euclidean gradient coordinates; no dimensional interpretation is inferred from field labels.",
+  "tests": "Test d consists of an actual C-infinity function on the entire ambient space with compact topological support. Its value and each Frechet coordinate derivative have canonical actual L2 classes. All such tests, in every coordinate, are quantified.",
+  "weak_gradient": "IsWeakGradient(u,g) means inner(u,partial_i(test))=-inner(component_i(g),test) for every actual compactly supported smooth test and every coordinate. This is global distributional differentiation, including zero-extended Dirichlet states.",
+  "derivation": "Integration by parts is proved for every smooth raw state using actual Lebesgue integrals and L2 products. Closedness of each bounded test identity extends it to every state in the smooth Dirichlet graph closure.",
+  "separation": "A locally integrable function annihilating every compactly supported smooth test is almost everywhere zero. Applied to each L2 gradient-component difference, this proves weak-gradient uniqueness from the same value field. It is derived from pinned Mathlib proofs, not accepted as producer evidence.",
+  "field_identity": "The value projection on the completed Dirichlet graph is injective; a zero value cannot conceal an independent nonzero gradient state. Equality of values therefore identifies the complete state and its gradient.",
+  "ambient_h1": "weakGraph is the intersection of kernels of the bounded actual distributional test-defect functionals. It is a closed linear subspace of L2(values) direct-sum L2(gradients), hence a complete Hilbert space. Its value projection is injective.",
+  "dirichlet_interpretation": "The completed Dirichlet space embeds isometrically into the ambient H1 graph, preserving the actual value and weak gradient. Its image is exactly the H1 closure of the compactly supported smooth tests with topological support inside the domain.",
+  "upstream": {
+    "project": "mathlib4",
+    "commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "provenance": "External import record: weak-gradient-closure-import.json. See docs/distribution-scope.md for the source credits in this distribution.",
+    "imported_missing_modules": 71,
+    "changes": "Module import paths only. All declarations and mathematical proof bodies are byte-exact after reversing the relocation.",
+    "base_runtime_changed": false,
+    "compiled_imports_in_tcb": true
+  },
+  "source_profile": null,
+  "producer_lean_execution_authorized": false,
+  "not_established": [
+    "independent source decoding or membership of actual piecewise FEM candidate fields",
+    "identification with a separately defined domain-restricted Sobolev/trace space on general domains",
+    "boundary traces, zero-extension/restriction equivalence and geometry normalization",
+    "H(div) gluing, cellwise integration by parts or computable general numerical majorants",
+    "public source-bound general FEM roots, refinement/convergence and numerical/statistical family integration",
+    "actual floating execution, physical adequacy, default native capacity or production admission"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scicert.invalid/schema/profile-manifest-0.1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "producer", "namespace", "name", "version", "source", "build", "theorem", "witness_schema", "dependencies", "tests", "code_qualification", "limits"],
+  "properties": {
+    "format": {"enum": ["scicert-profile-manifest/0.1", "scicert-profile-manifest/0.2"]},
+    "witness_codec": {"const": "scicert-canonical-json-witness/1"},
+    "trust_policy": {"const": "host-current-independent-review/1"},
+    "producer": {"$ref": "#/$defs/identifier"},
+    "namespace": {"$ref": "#/$defs/namespace"},
+    "name": {"$ref": "#/$defs/identifier"},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "source": {"$ref": "#/$defs/digest"},
+    "build": {"$ref": "#/$defs/digest"},
+    "theorem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["module", "declaration", "artifact", "axioms"],
+      "properties": {
+        "module": {"$ref": "#/$defs/identifier"},
+        "declaration": {"$ref": "#/$defs/identifier"},
+        "artifact": {"$ref": "#/$defs/digest"},
+        "axioms": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"enum": ["propext", "Classical.choice", "Quot.sound"]}
+        }
+      }
+    },
+    "witness_schema": {"$ref": "#/$defs/digest"},
+    "dependencies": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/digest"},
+      "uniqueItems": true
+    },
+    "tests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["positive", "negative", "artifact"],
+      "properties": {
+        "positive": {"type": "integer", "minimum": 1},
+        "negative": {"type": "integer", "minimum": 1},
+        "artifact": {"$ref": "#/$defs/digest"}
+      }
+    },
+    "code_qualification": {"$ref": "#/$defs/digest"},
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_bytes", "max_seconds", "max_memory_mb"],
+      "properties": {
+        "max_bytes": {"type": "integer", "minimum": 1},
+        "max_seconds": {"type": "integer", "minimum": 1},
+        "max_memory_mb": {"type": "integer", "minimum": 1}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"format": {"const": "scicert-profile-manifest/0.2"}}},
+      "then": {"required": ["witness_codec", "trust_policy"]},
+      "else": {"not": {"anyOf": [{"required": ["witness_codec"]}, {"required": ["trust_policy"]}]}}
+    }
+  ],
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "identifier": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.:/-]{0,127}$"},
+    "namespace": {"type": "string", "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$"}
+  }
+}

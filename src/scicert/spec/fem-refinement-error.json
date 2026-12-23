@@ -1,0 +1,34 @@
+{
+  "format": "scicert-fem-refinement-error/0.1",
+  "profile": "fem-refinement-error/v1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "input_fields": [
+    "format",
+    "functional_transfer",
+    "parent_free_vertices",
+    "child_free_vertices",
+    "parent_solution",
+    "child_solution",
+    "parent_target",
+    "child_target",
+    "parent_competitor",
+    "child_competitor",
+    "maximum_child_error",
+    "maximum_error_ratio",
+    "target_relation (optional)"
+  ],
+  "target_relation": "The default nested-p1-target/v1 requires child_target=P parent_target and the exact nested functional identities. The explicit independent-level-targets/v1 mode permits different nodal targets and functionals on the two levels, skips only those cross-level identities, and retains all geometry, operator, local-assembly, nested trial-space, per-level Galerkin and best-approximation checks. It does not itself establish that the targets represent a common continuum function.",
+  "projection": "Reuse exact functional/operator transfer and nested homogeneous trial-space checks. Verify each solution and target normal equation on every free row and each submitted competitor's energy Pythagorean identity.",
+  "error_bound": "Compute exact squared stiffness-energy errors, require child_error <= parent_error, check the submitted maximum_child_error, and when parent_error>0 require the exact child/parent ratio to be at most maximum_error_ratio.",
+  "diameter_bound": "Compute exact maximum element diameter squared on each mesh, require nonincrease, and report the child/parent squared-diameter ratio.",
+  "scope": "Two-level observations for one nested discrete target by default, or two explicitly independent level targets in independent-level-targets/v1 mode. Independent mode establishes no common-target or common-continuum identity by itself. No asymptotic rate, uniform-family constant, continuum-target interpretation or physical validation is inferred.",
+  "not_established": [
+    "asymptotic convergence rates and uniform refinement-family constants",
+    "physical interpretation of the submitted target as a continuum PDE solution",
+    "physical source-field, quadrature or acquisition derivation of submitted functionals",
+    "physical domain adequacy and empirical validation",
+    "public original-byte native refinement-error replay",
+    "independent review, production admission and measured capacity"
+  ],
+  "qualification_status": "NOT_QUALIFIED"
+}

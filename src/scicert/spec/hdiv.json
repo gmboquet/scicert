@@ -1,0 +1,24 @@
+{
+  "format": "scicert-hdiv-semantics/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "kind": "OWNED_FORMAL_NUMERICAL_COMPONENT_NOT_A_PUBLIC_PACKET_PROFILE",
+  "boundary_witness": "For every fixed facet slot and every other cell, MeshBoundary contains a FacetExclusion: actual cell separation plus a strict inequality at at least one actual vertex of that facet. RationalFacetExclusion checks this finite inequality using the proved original-cell facet vertex index and exact rational casts. Strictness at an unrelated cell vertex is insufficient.",
+  "frontier": "Barycentric extension proves every strict facet point lies outside the other cell. A proper covector halfspace proves the facet is outside its own cell interior. Finite closedness of all other cells excludes strict facet points from the union interior. A barycenter approach and closedness extend this to every closed facet point, including edges and vertices. Retained facet points are proved to lie on the actual cell-union frontier.",
+  "shared_face_guard": "A proved FacetMatch prevents any FacetExclusion of that facet against the matched cell: all its vertices lie in that cell, contradicting the required strict inequality. The same interface cannot be laundered into a retained exterior face by a non-strict vertex witness.",
+  "trace": "Any scalar function whose actual support lies in the open mesh interior is zero at every retained facet point. Compact smooth tests with topological support contained there therefore satisfy the actual Green boundary traces. These trace equations are derived, not submitted premises.",
+  "lp": "Continuous local functions are bounded on actual compact cells and belong to every Lp of the restricted finite Lebesgue measure. Measurable indicators and finite summation derive global Lp membership of assembled fields. In particular the physical Piola flux and actual transported divergence are L2. This qualitative membership proof supplies no numerical norm radius.",
+  "weak_divergence": "WeakDivergenceOn(domain,Q,d) quantifies over every globally C-infinity compact scalar test with topological support inside domain and asserts the actual restricted Lebesgue integral of df(Q)+d*f is zero. InHdivOn additionally requires actual L2 membership of Q and d. MeshBoundary derives this predicate on the open cell-union interior from actual local C1 fields and checked interface traces.",
+  "source": "Finite rational RT0 trace checks and actual-Jacobian checks against an independently prescribed load derive InHdivOn(interior union,Q,-source). The negative sign follows the integration-by-parts convention. No boundary-trace premise or exact solution is required for this constructor.",
+  "nonvacuity": "Every actual nondegenerate cell has a constructed nonzero C-infinity compact scalar test strictly inside it. The function is the product of the pinned smooth positive glue applied to barycentric inverse coordinates minus margin 1/(2*(n+1)). Closed support has every weight at least that positive margin and lies inside the actual cell interior; the value at its mapped barycenter is positive. Every nonempty mesh therefore has a nonzero compact smooth test on its interior.",
+  "norm_scope": "Coordinates use the existing finite real coordinate array and its norm. Membership concerns actual Lebesgue L2 functions and actual derivative pairings. Euclidean energy/flux Hilbert-space interpretation, quantitative norm transport and the Dirichlet variational bridge require explicit further proofs.",
+  "domain_scope": "The domain is the open interior of the actual cell union. The boundary-exclusion witnesses prove the needed retained-face frontier and trace facts. They do not by themselves prove coverage of an independently specified physical domain, a complete boundary classification, connectedness, shape regularity or empirical adequacy. No whole-space H(div) membership is asserted for a zero-extended field with nonzero boundary flux.",
+  "source_profile": null,
+  "producer_lean_execution_authorized": false,
+  "not_established": [
+    "independent original-byte geometry, pair-table, boundary-witness, flux and load decoding or public FEM roots",
+    "dense equilibrium transport to the existing Dirichlet variational Hilbert space and quantitative Euclidean norm interpretation",
+    "actual P1 candidate and gradient membership in the homogeneous Dirichlet completion",
+    "higher-order traces and complete PDE energy/QoI/refinement certificates",
+    "independent physical-domain coverage, actual execution, scientific validation or production admission"
+  ]
+}

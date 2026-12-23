@@ -1,0 +1,31 @@
+{
+  "formats": [
+    "scicert-equilibrated-flux-certificate/0.1",
+    "scicert-equilibrated-flux-certificate/0.2",
+    "scicert-equilibrated-flux-certificate/0.3"
+  ],
+  "models": [
+    "equilibrated-flux-p1-diffusion/v1",
+    "equilibrated-flux-p1-tensor-diffusion/v1",
+    "equilibrated-flux-p1-affine-scalar-diffusion/v1"
+  ],
+  "problem": "On each conforming simplex K, q approximates A_K grad(u), div(q)=-f for cellwise constant f, and Dirichlet facets supply the P1 trace. The 0.1 form uses positive scalar diffusion; the 0.2 form uses cellwise constant symmetric positive-definite tensors. Neumann facets are homogeneous. Every facet-connected component must have a Dirichlet facet.",
+  "flux": "The external producer supplies RT0 flux q_K(x)=offset_K+scale_K*x. The verifier checks divergence, opposite normal traces on every interior facet and zero normal traces on Neumann facets.",
+  "error_identity": "For every admissible test v, a(u-u_h,v)=sum_K integral_K (q_K-A_K grad(u_h))^T grad(v).",
+  "error_bound": "The exact energy error is bounded by sqrt(sum_K integral_K (q_K-A_K grad(u_h))^T A_K^-1 (q_K-A_K grad(u_h))). Polynomial moments, including anisotropic cross terms, are integrated exactly. A supplied rational upper bound is checked against the squared value.",
+  "qoi": "The optional 0.2 cellwise-constant-energy-dual/v1 record bounds offset + sum_K integral_K dual_K^T A_K grad(u). It reports the candidate value and a lower/upper enclosure from weighted Cauchy--Schwarz and the supplied rational dual-norm and output-radius bounds. No exact solution or dual PDE solve is inferred.",
+  "material": "The 0.2 verifier checks tensor symmetry, positive leading principal minors and exact tensor inverses. It reports the explicit coercivity lower bound 1/sum(abs(inverse)); this is a bound, not a claim of spectral optimality.",
+  "scope": "This is a constant-free continuum energy-norm certificate for scalar coercive diffusion and an externally supplied P1 candidate and RT0 flux, with an optional declared energy-dual output. It does not solve the algebraic or continuous problem, return pointwise or arbitrary L2 output bounds, admit inhomogeneous Neumann or Robin data, or certify coupled continuum thermoelasticity.",
+  "facet_trace_geometry": "Use the shared exact physical facet conormal from sorted face coordinates: rotated edge in 2D or cross product in 3D, sign chosen away from the apex. Compare opposite traces at the same face scale; do not compare bare inverse-height barycentric gradients.",
+  "affine_load_profile": {
+    "profile": "equilibrated-flux-p1-affine-load/v1",
+    "format": "scicert-equilibrated-flux-certificate/0.3",
+    "status": "EXPERIMENTAL_HOST_REPLAY",
+    "load": "Each triangle or tetrahedron supplies a constant rational load or an affine-vertex-load/v1 record with exact rational values bound to its local vertex identities.",
+    "equilibrium": "RT0 balances the exact cell mean. For an affine load, add -sum_i f_i*lambda_i*(x-v_i)/(d+1). Its divergence is the negative load fluctuation and every facet normal trace vanishes.",
+    "reliability": "Integrate the full degree-four quadratic-lift residual contracted with the exact inverse of a constant SPD tensor. For a 2D affine scalar material integrate the squared residual times the reciprocal of the checked uniform coercivity lower bound.",
+    "request": "An optional scicert-equilibrated-affine-load-request/0.1 binds the mesh, load, candidate, prescribed trace, output functional and allowed energy radius.",
+    "scope": "The host checks rational geometry, full load balance, exact moments and the submitted rational candidate. Kernel source replay, physical model correspondence and release admission remain open."
+  },
+  "kernel_scope": "General face/normal/trace algebra and the anisotropic reliability theorems are mechanized separately. Host checks do not establish independent full-packet decoding, mesh-to-Sobolev/H(div) interpretation, weak-solution existence, physical adequacy or complete instance reliability."
+}

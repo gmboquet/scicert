@@ -1,0 +1,59 @@
+{
+  "format": "scicert-quantitative-validation/0.1",
+  "partitions": ["calibration", "validation", "replication"],
+  "world_states": ["compatible", "contradictory", "unknown"],
+  "measurements": "Real identified observations carry exact source and measurement-operator identities, units, covariance, calibration/censoring semantics and shared systematic-error groups.",
+  "covariance": "The generic validation route checks square exact-rational covariance matrices for symmetry and positive semidefiniteness by LDLᵀ elimination without matrix inversion. Singular PSD matrices, including zero-variance directions, are admitted and reported explicitly; negative variances, asymmetry and indefinite matrices reject. The real/public/interval observation adapters retain their stronger scalar positive-definite covariance requirement.",
+  "protocol": "Intended use, PIRT/hierarchy, discrepancy and adopted thresholds are versioned and independently reviewed before held-out evaluation. Synthetic consistency has no physical authority.",
+  "native_replay": "The bounded basic-two-measurement-small-covariance/v1 profile freshly decodes the original JSON bytes in owned Lean code for exactly one calibration and one held-out validation measurement with 1x1 or 2x2 exact-rational covariance matrices. It independently recomputes covariance symmetry/definiteness/singularity, identifier and bias-partition separation, scope-warrant guards, discrepancy threshold comparison and final LOCAL_DECISION_VERIFIED, OPEN or REJECTED status. A host result is only an expected value and cannot override native rejection. Digest fields are checked as identities, not as authenticated measurement or review payloads.",
+  "decisions": "Contradictory compatible-world analyses reject, unknown compatibility remains OPEN, and extrapolation or unobserved regimes require an explicit transport warrant.",
+  "real_evidence_profile": "scicert-real-quantitative-validation/0.1 binds unique original CSV cells, exact affine operator bytes and adopted calibration bytes to study/regime/unit identities. Held-out excess error is recomputed after measurement, structural-discrepancy and tolerance allowances. Only exact uncensored, nonmissing scalar observations are admitted; publisher authentication and physical validity remain external.",
+  "public_observation_profile": "scicert-public-observation/0.1 reads series, regime, partition, observed value, model output, censoring and missingness from unique digest-bound public CSV rows instead of accepting those fields from the request. scicert-observation-calibration/0.2 recomputes a two-point affine fit from exact calibration cells. Held-out evaluation requires the complete declared fit set to equal calibration-partition source rows and rejects any calibration/validation row or series overlap.",
+  "interval_observation_profile": "scicert-public-observation/0.2 and scicert-interval-quantitative-validation/0.1 admit exact, left-censored, right-censored and interval-censored validation rows with finite original-byte lower/upper brackets. Exact rational minimum/maximum absolute discrepancy over each bracket yields a set-valued held-out excess interval after allowances. Threshold-straddling intervals remain OPEN and definite lower-bound violations reject. Unassessed missing rows use NA brackets, never contribute agreement or numeric bounds, and force an unresolved OPEN outcome; calibration rows must remain exact and nonmissing.",
+  "registered_pirt": {
+    "request": "scicert-registered-pirt-request/1",
+    "entry_point": "scicert.api.verify_registered_pirt",
+    "original_inputs": "The host selects exact coverage, intended-use, domain, rationale, hierarchy support and observation and calibration bytes. Each source reference contains sha256 and bytes.",
+    "measurement_scope": "A level reopens an original public point or interval observation in the intended study, regime and unit. Its source row belongs to validation or replication. Within one phenomenon, each original row supports one hierarchy level.",
+    "authority": "Typed censoring, covariance and shared-error groups remain visible. An unassessed high-importance measurement leaves coverage OPEN. Intended-use qualification requires independent acquisition and scientific evidence."
+  },
+  "registered_replication": {
+    "request": "scicert-replicated-validation-request/1 as original requested_claim bytes",
+    "selection": ["Original scicert-validation-allowance-request/1", "Original candidate", "Validation and replication regimes", "Maximum absolute excess gap", "Transport request and report for a regime change"],
+    "calculation": "Recompute the worst residual excess interval in each held-out partition. Apply the selected transport radius to the validation interval and bound the absolute gap. Complete point and interval results retain the full computed support.",
+    "authority": "Unassessed readings leave the gap unresolved. Shared bias identities stay visible. Physical use requires independently authenticated custody, causal applicability and scientific review."
+  },
+  "promice_observation_control": {
+    "availability": "External contract only. This distribution includes no implementation.",
+    "request": "scicert-promice-observation-control-request/1 selects the original PROMICE CEN/DY2 manifest, normalized candidate ensemble, protocol and zero-extra criterion. The host supplies its selected raw digest separately.",
+    "observations": "Reopen the publisher Level 3 monthly upper-boom temperature values, original station locations and sensor height. Match each candidate row to the same station, time, cell, support label, partition, unit, bias group and declared affine observation operator.",
+    "criterion": "The adopted zero-extra rule measures disagreement in Celsius differences for this negative control. Instrument uncertainty, measurement covariance, assimilation independence, and physical correspondence to the normalized grid remain open."
+  },
+  "signed_measurement_provenance": {
+    "entry_point": "scicert.api.verify_validation_provenance",
+    "request": "scicert-validation-provenance-request/1 pins the released allowance request identity, prospective acquisition design, its signed adoption, and the distinct signed releases for the registered sessions.",
+    "design": "scicert-validation-acquisition-design/1 fixes the original checkpoint, physical sessions, acquisition families, methods and intended regimes. Its criterion freezes the row definitions, covariance and allowance basis, scope, method and threshold before the held-out source digests and outcome scores exist.",
+    "release": "The designated calibration and held-out authorities sign independently over the exact session releases. Each release pins original CSV and upstream acquisition bytes. The selected trust snapshot checks keys, restrictions, sources, signed times and cross-partition source and family reuse.",
+    "scope": "The signed claims and resulting observed regimes are reproducible from the originals. Independent time notarization, actual checkpoint execution, empirical review and physical qualification retain their own evidence obligations."
+  },
+  "source_interval_workflow_provenance": {
+    "entry_point": "scicert.api.verify_interval_workflow_provenance",
+    "request": "scicert-selected-interval-workflow-provenance-request/1 pins the original workflow selection and signed acquisition selection. The host supplies its own adopted request digest and evaluation trust snapshot.",
+    "binding": "Re-evaluate the original workflow, reopen the selected interval_validation block and verify the signed acquisition provenance against its actual quantitative packet. The original observation records, censoring identification mode and excess interval must match the workflow finding.",
+    "authority": "The receipt carries signed measurement lineage and the original language finding. Source restriction, phenomenon coverage, intended-use qualification and native proof retain their own gates."
+  },
+  "source_interval_workflow_prediction_checkpoint": {
+    "entry_point": "scicert.api.verify_interval_workflow_provenance",
+    "request": "scicert-selected-interval-workflow-provenance-request/2 additionally selects the original scicert-interval-workflow-prediction-checkpoint/1 named by the signed acquisition design.",
+    "binding": "The checkpoint names the exact model original and the complete held-out roster. For each row, compare the raw model output, original operator and calibration, and the partition, study, series, regime and unit with the verified workflow finding.",
+    "authority": "Signed prediction declarations are checked against the original held-out model-output cells. Establishing actual execution of the model, independently trusted time, empirical adequacy and intended-use qualification requires separate evidence."
+  },
+  "intended_use_as_of": {
+    "entry_point": "scicert.campaign.intended_use_qualification.verify_intended_use_qualification",
+    "request": "scicert-intended-use-qualification-request/1 pins the checkpoint, quantitative allowance request, required shared-systematic world roster and designated authorities. The host supplies its independently selected raw digest.",
+    "world_binding": "The protected packet binds the roster and its exact derived report. Each available world names the selected checkpoint, allowance request, regime, hypothesis and the ordered original validation observation IDs. Compare the world predictions and readings with the recalculated held-out values in the same unit. Retain the checked endpoint of each compatible world.",
+    "review": "A detached scicert-intended-use-domain-review/1 attestation signs the exact selection, packet, protected plan and decision. The reviewer is independent of candidate production, measurement custody and the authorities involved in local confirmation. Verify it against the selected trust snapshot and time, with the review issued at or after signed feedback.",
+    "decision": "Contradiction, definite threshold excess or authenticated rejection produce REJECTED. Incomplete world evidence, missing review or unchecked transport stays OPEN. A positive decision is limited to the selected regimes and local confirmation history. The checker preserves external custody, model execution, native proof and physical qualification as separate obligations."
+  },
+  "qualification": "Local contract decisions never establish physical adequacy. Authenticated domain review, real-data provenance and final intended-use acceptance are external evidence gates."
+}

@@ -1,0 +1,9 @@
+{
+  "format": "scicert-thermoelastic-fem-certificate/0.1",
+  "model": "two-way-p1-thermoelastic/v1",
+  "geometry": "Thermal and mechanical meshes must have identical verified conforming P1 geometry. Diffusion coefficients may differ. Every vertex on a Dirichlet-tagged boundary facet has exactly one supplied value; all other vertices are free.",
+  "operators": "A_T and A_U are constrained exact P1 stiffness matrices. Known Dirichlet stiffness contributions are moved to the right-hand side.",
+  "coupling": "M is the exact consistent P1 mass matrix, S selects free thermal interface vertices, G=gamma*M_FF and C=beta*M_FF*S^T. Fixed mechanical feedback contributions are included in the thermal right-hand side.",
+  "verification": "The assembled scicert-thermoelastic-certificate/0.2 system is checked by the exact two-way residual and small-gain verifier. No preassembled operator or producer convergence flag is trusted.",
+  "scope": "This certifies an external candidate for the constrained finite-dimensional P1 weak system on the supplied mesh. Scalar thermal and mechanical operators are supported. It does not assemble general vector Cauchy elasticity, verify physical coupling models or establish continuum discretization error."
+}

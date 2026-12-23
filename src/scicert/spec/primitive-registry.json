@@ -1,0 +1,47 @@
+[
+  {
+    "id": "q.add/v1",
+    "input": "Quantity[u], Quantity[u]",
+    "output": "Quantity[u]",
+    "denotation": "exact real addition",
+    "guards": []
+  },
+  {
+    "id": "q.sub/v1",
+    "input": "Quantity[u], Quantity[u]",
+    "output": "Quantity[u]",
+    "denotation": "exact real subtraction",
+    "guards": []
+  },
+  {
+    "id": "q.mul/v1",
+    "input": "Quantity[u], Quantity[v]",
+    "output": "Quantity[u+v]",
+    "denotation": "exact real multiplication",
+    "guards": []
+  },
+  {
+    "id": "q.div/v1",
+    "input": "Quantity[u], Quantity[v]",
+    "output": "Quantity[u-v]",
+    "denotation": "real division",
+    "guards": [
+      "denominator != 0"
+    ],
+    "guard_discharge": "Exact closed nonzero denominator; unknown/zero and all inherited branch guards remain obligations."
+  },
+  {
+    "id": "q.le/v1",
+    "input": "Quantity[u], Quantity[u]",
+    "output": "Bool",
+    "denotation": "decidable comparison for computable admitted inputs; exact order relation in propositions",
+    "guards": []
+  },
+  {
+    "id": "if/v1",
+    "input": "Bool, T, T",
+    "output": "T",
+    "denotation": "branch on Boolean value; effects include both branches",
+    "guards": []
+  }
+]

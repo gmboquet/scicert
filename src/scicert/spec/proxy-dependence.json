@@ -1,0 +1,25 @@
+{
+  "format": "scicert-proxy-dependence/0.1",
+  "profile": "proxy-dependence/v1",
+  "scope": "Bounded host accounting for shared proxy, chronology, calibration, archive and specimen exposure on one declared probability law. The checker does not establish the empirical law or any premise represented by a digest.",
+  "law": "Every record and bad event belongs to the single declared law. study_sampling may be actual, hypothetical or synthetic; the label never establishes actual acquisition or an empirical joint law.",
+  "inference_units": "An inference_unit binds one archive identity, specimen identity, source family, chronology group, calibration group and bad-event premise. Multiple proxy types and encoding digests may share that unit, but all such records must have identical shared metadata and premises. Neither one archive nor one specimen can be relabeled as multiple inference units.",
+  "duplicates": "Duplicate records and re-encoded representations retain separate record and encoding identities but add neither an inference unit, archive, specimen, bad event nor scientific evidence weight.",
+  "risk": "Independence must be not-assumed. Identical bad events have identical risk and measurability premises and are charged once. The risk upper bound is min(1, sum of unique bad-event risks), reusing the dependence-safe finite union theorem. Product-of-marginals coverage is rejected.",
+  "claims": "claimed_risk_upper, claimed_coverage_lower_bound=1-risk and claimed_effective_units are recomputed exactly. Incorrect values reject closed. The result remains OPEN/SOURCE_PREMISES_REQUIRED because host arithmetic does not prove empirical premises.",
+  "theorem": "SciCert.EventBounds.finite_union",
+  "resources": {
+    "maximum_records": 256,
+    "rational_input_max_bits": 4096
+  },
+  "not_established": [
+    "empirical joint-law or marginal-risk validity",
+    "actual-study sampling or acquisition",
+    "independence or product-risk coverage",
+    "additional scientific evidence from duplicate or re-encoded records",
+    "native original-byte profile replay",
+    "realized target membership",
+    "physical or production qualification"
+  ],
+  "qualification_status": "NOT_QUALIFIED"
+}

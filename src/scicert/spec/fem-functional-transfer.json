@@ -1,0 +1,27 @@
+{
+  "format": "scicert-fem-functional-transfer/0.1",
+  "profile": "fem-functional-transfer/v1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "input_fields": [
+    "format",
+    "operator_transfer",
+    "parent_element_loads",
+    "child_element_loads",
+    "parent_boundary_loads",
+    "child_boundary_loads"
+  ],
+  "local_functionals": "Each element has dimension+1 rational local values aligned with its declared vertex order. Each external facet has dimension rational local values aligned with its boundary record's declared vertex order. These are submitted numerical linear functionals, not a claimed reconstruction of a physical source field or quadrature rule.",
+  "operator_prerequisite": "Reuse the full fem-operator-transfer/v1 geometry, material, unique global prolongation, stiffness and physical-boundary correspondence checks.",
+  "volume_identity": "Independently assemble parent and child element contributions, then require f_parent_volume = P^T f_child_volume entrywise with exact rational arithmetic.",
+  "boundary_identity": "Independently assemble parent and child external-facet contributions, then require f_parent_boundary = P^T f_child_boundary entrywise with exact rational arithmetic.",
+  "total_identity": "Require f_parent_total = P^T f_child_total for the sum of volume and boundary contributions.",
+  "not_established": [
+    "physical source-field, quadrature or acquisition derivation of submitted functionals",
+    "solved Galerkin problems and best-approximation inequalities",
+    "approximation accuracy, convergence rates and asymptotic refinement families",
+    "physical domain adequacy and empirical validation",
+    "public original-byte native functional-transfer replay",
+    "independent review, production admission and measured capacity"
+  ],
+  "qualification_status": "NOT_QUALIFIED"
+}

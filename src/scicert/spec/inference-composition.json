@@ -1,0 +1,37 @@
+{
+  "format": "scicert-inference-composition/0.2",
+  "proof_origin": "Every scientific descriptor is derived from the checked closed primitive conclusion, independent of its certificate constructor. Descriptors are not proofs.",
+  "scalar_normalization": "Closed rational scalar terms are evaluated exactly for rule dispatch. If the proposition changes syntactically, an owned Lean normalization theorem must convert the original premise into the canonical scalar proposition.",
+  "domain_guards": "Closed nonzero denominators discharge division guards by exact arithmetic. Variable/zero denominators remain guarded; guards from both branches survive even when value evaluation skips a branch.",
+  "primitive_leaves": [
+    "spd-gershgorin/v1",
+    "exp-lower/v1",
+    "nonempty-bernoulli/v1"
+  ],
+  "shared_dag": "All fourteen certificate constructors and coverage reports use one LogicalReplay DAG; high-level scientific rules apply generic theorems to premise proofs.",
+  "numerical_theorems": [
+    "SciCert.Composition.residual_error",
+    "SciCert.Composition.coordinate_of_norm",
+    "SciCert.Composition.unique_solution"
+  ],
+  "scope_checks": [
+    "Positive numerical stability lower bound before inverse-error division",
+    "Exact operator, model, vector-space, RHS and coordinate identities",
+    "Model-mean definition guard applies to pointwise, mean and membership statements even under assume",
+    "Event experiment/parameter/conditioning context identity",
+    "Every retained draw and selected numerical certificate in reports"
+  ],
+  "qualification": [
+    "Nonempty witness must be unconditional",
+    "Nonempty witness trust is in the assessment trust closure and subject to the policy allowlist and advisories",
+    "A separately withdrawn nonempty witness is inadmissible even outside case roots",
+    "No mathematical assumption becomes an empirical warrant because a descriptor is recognized"
+  ],
+  "report": "Coverage and selected numerical proofs may themselves be arbitrary registered certificate DAGs. Entry validity, total trace and exact endpoints remain conditional on the union of their checked assumptions. Report authority never asserts fixed-target membership.",
+  "remaining": [
+    "Independent host/Lean decoding and typing correspondence",
+    "Arbitrary producer proof-term transport",
+    "General scientific spaces, validation, UQ and physical-world nonvacuity profiles",
+    "Release portability and independent review"
+  ]
+}

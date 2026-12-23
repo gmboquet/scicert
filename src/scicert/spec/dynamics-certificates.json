@@ -1,0 +1,230 @@
+{
+  "format": "scicert-dynamics-certificate/0.5",
+  "legacy_formats": [
+    "scicert-dynamics-certificate/0.4",
+    "scicert-dynamics-certificate/0.3",
+    "scicert-dynamics-certificate/0.2",
+    "scicert-dynamics-certificate/0.1",
+    "scicert-coupling-certificate/0.1"
+  ],
+  "coupling_format": "scicert-coupling-certificate/0.2",
+  "static_coupling": {
+    "library_entry": "scicert.numerics.static_coupling.verify_static_coupling",
+    "language_entry": "dynamics.static_coupling",
+    "request": "The adopted static branch of geolean-model-relation-request/1 fixes exact sum and difference equations and an optional left-component equality over real pairs. It indexes original source, target, observable map, regime and assumptions by length and SHA-256.",
+    "packet": "geolean-model-relation-report/1 repeats the identical declaration and reports the unique rational pair or infeasibility. No physical clock occurs in either document.",
+    "result": "scicert-static-coupling-result/1 recomputes the verdict for the structured relation and matches the original byte indices. Native replay, interpretation of external context documents and physical or empirical qualification require separate evidence."
+  },
+  "regulated_model_relation": {
+    "library_entry": "scicert.numerics.model_relations.verify_regulated_model_relation",
+    "language_entry": "dynamics.regulated_model_relation",
+    "scope": "The adopted geolean-model-relation-request/1 selects epsilon, cutoff N, or one order of the two limits of the normalized response epsilon*N/(1+epsilon*N). The original context must describe the actual normalized response, direct scalar observable, exact conditions and the same selected target.",
+    "result": "The host independently evaluates the finite response or checks the exact analytical value for the selected order. Regulator removal first gives zero. Cutoff increase first gives one. The finite branch requires exact evaluation authority and the limits require analytical authority. Truncation and correlated remainder are inapplicable to this exact profile. Checker-owned native acceptance remains separate."
+  },
+  "affine_model_reduction": {
+    "library_entry": "scicert.numerics.model_relations.verify_affine_model_reduction",
+    "language_entry": "dynamics.affine_model_reduction",
+    "scope": "The request selects exact target and reduced affine originals, a finite box of shared dimensionless input coordinates, and a weighted observable on identically dimensioned outputs in one declared frame. The reduced original erases only the declared coordinates' terms.",
+    "remainder": "Reopen the ordered original coefficients and calculate target minus reduced. Preserve the common-coordinate map and its component images. Combine the observable coefficients before bounding the shared box image, then compare its absolute bound to the independent cap.",
+    "intended_use": "The finite_affine_intended_use relation selects an original use box and a separate affine reference model by byte count and SHA-256, with an independent maximum_intended_use_error. The use box must be contained in the adopted regime and retain the coordinate order, frame, output roster and units. Compute reference minus target and target minus reduced separately, combine their affine forms on the same coordinates, and compare the combined observable enclosure with the selected cap.",
+    "authority": "The exact finite relation imposes no probability law or limit exchange. Native correspondence, physical interpretation and empirical adequacy require separate evidence."
+  },
+  "moving_box_intended_use": {
+    "library_entry": "scicert.numerics.moving_box_intended_use.verify_moving_box_intended_use",
+    "language_entry": "dynamics.moving_box_intended_use",
+    "scope": "Two exact typed moving-box stock histories on an identical receiver grid, time datum, frame, observation time, compartment and mass unit. The adopted request fixes the observed reference original, structural-discrepancy original, required mechanism roster and useful interval width.",
+    "result": "Reopen both original sources, numerical histories and grids. Subtract the observed-model interval from the selected reference interval, then combine this discrepancy, the separately declared mechanism shifts and the intended-model interval. Keep a missing structural bound or open numerical history unresolved and retain an above-budget prediction as OPEN_PREDICTIVE_WIDTH.",
+    "authority": "The conditional interval uses the original declared reference and scoped additive structural premises. Independent justification of those premises, stronger domain transport, native correspondence and field qualification remain separate."
+  },
+  "analytic_derivative": {
+    "library_entry": "scicert.numerics.analytic_derivative.verify_analytic_derivative",
+    "language_entry": "dynamics.analytic_derivative",
+    "scope": "The independent request binds the original primal and approximate scalar quadratics, their normalized variable and dimensioned SI basis, the nondegenerate closed domain, analytic relation and ordinary derivative. Event/reset, implicit solves and estimator statistics are inapplicable to this profile.",
+    "result": "Derive the affine slopes and offsets from the original degree-two coefficients. Compute separate uniform forward and derivative bounds using the maximum absolute coordinate on the adopted domain. Compare each to its original independent cap. The host result leaves native and empirical qualification open."
+  },
+  "stochastic_storage": {
+    "library_entry": "scicert.numerics.stochastic_storage.verify_stochastic_storage",
+    "language_entry": "dynamics.stochastic_storage",
+    "model": "A closed two-store model with volumes in cubic metres and elapsed time in seconds. Select one rational signed transfer rate in cubic metres per second from the original finite law for the full interval. The rate is constant on each branch. The surface derivative is minus that rate and the groundwater derivative is plus that rate.",
+    "request": "scicert-stochastic-two-store-request/1 independently selects the original model, full interval, state, observable time and inclusive minimum volume.",
+    "result": "scicert-stochastic-two-store-result/1 checks each exact conditional trajectory for nonnegative volumes and conservation on the full interval. It recomputes the nominal volume law, its mean and the inclusive event probability. The result carries host authority for the declared finite law. Native and empirical qualification are separate."
+  },
+  "reservoir_transit": {
+    "library_entry": "scicert.numerics.reservoir_transit.verify_reservoir_transit",
+    "language_entry": "dynamics.reservoir_transit",
+    "request": "scicert-reservoir-transit-request/1 pins the elapsed-seconds clock, separately oriented route originals, opening stocks in kilograms, original ordered event roster and maximum number of events.",
+    "packet": "scicert-reservoir-transit-report/1 binds the exact adopted request and submits the closing time, both settled stocks, original dispatch lineage, exact outstanding pulses, in-flight mass and combined mass.",
+    "semantics": "Each pulse independently pins its clock and route and includes its dispatch, arrival and kilograms. Debit the dispatch once from available stock and credit the exact same original once on receipt after its positive selected lag. Enforce chronological progress and every due receipt through the inclusive close. Outstanding pulses and dispatches retain reverse dispatch order.",
+    "result": "scicert-reservoir-transit-result/1 preserves the exact original indices, directional lag, trace and complete checked close. The typed source leaves native, physical and geological-time claims open."
+  },
+  "reservoir_transit_windows": {
+    "library_entry": "scicert.numerics.reservoir_transit.verify_reservoir_transit_windows",
+    "language_entry": "dynamics.reservoir_transit_windows",
+    "request": "scicert-reservoir-transit-window-request/1 independently selects the exact original transit request and report, its event clock, a strict partition of the original elapsed horizon and a count cap.",
+    "semantics": "Replay the original event ledger, assign every event once to a right-closed window including the opening instant in its first window, retain both route identities, and verify separate dispatch, receipt and opening-to-closing stock balances. Mean rates are exact kilograms divided by the selected duration in seconds.",
+    "result": "scicert-reservoir-transit-window-result/1 gives per-window amounts, average rates and stocks on the selected elapsed clock. Native, physical and cross-epoch applicability remain open."
+  },
+  "finite_nonlinear_system": {
+    "library_entry": "scicert.numerics.nonlinear_system.verify_nonlinear_system",
+    "language_entry": "dynamics.nonlinear_system",
+    "system": "scicert-finite-polynomial-system/1 stores an ordered normalized square system with one to eight real variables and unique sparse polynomial terms through degree eight.",
+    "request": "scicert-nonlinear-system-request/1 independently selects the exact raw system digest, closed nondegenerate box, initial iterate and caps on contraction, the inverse Jacobian norm and candidate error.",
+    "witness": "scicert-nonlinear-system-witness/1 binds the exact request and supplies a candidate, square rational preconditioner and claimed bounds. Recompute the derivative of T(x)=x-P F(x), bound its weighted supremum norm by q<1, and check that the scaled center correction plus q is at most one. The box radii set the weights.",
+    "result": "scicert-nonlinear-system-result/1 retains the checked invariance and contraction premises, inverse bound ||P||/(1-q), residual and preconditioned correction at the initial iterate and candidate, and a posteriori coordinate bounds for the unique root in the selected box. The source receipt keeps native proof, iteration history and physical qualification open."
+  },
+  "independent_vector_trajectory": {
+    "library_entry": "scicert.numerics.vector_trajectory.verify_vector_trajectory",
+    "language_entry": "dynamics.vector_trajectory",
+    "request": "geolean-vector-quadratic-trajectory-request/1 selects the exact model, box, initial state/error, final clock and endpoint, and maximum error separately from the scicert-dynamics-certificate/0.6 solver packet.",
+    "binding": "The caller pins the original demand bytes. The typed language also pins the raw solver packet. Match the declared source scope, verify both actual RK2 half-stages in each step and require the final state and accumulated radius to match the independently selected horizon and tolerance.",
+    "scope": "The local radius is conditional on an actual in-box solution of the declared ODE and the initial estimate. An optional owned kernel backend independently checks its supported solver packet. Native demand decoding and physical or empirical conclusions require separate evidence."
+  },
+  "registered_dynamics": {
+    "library_entry": "scicert.numerics.registered_dynamics.verify_registered_dynamics",
+    "language_entry": "dynamics.registered_dynamics",
+    "request": "scicert-registered-dynamics-request/1 independently selects vector-quadratic, forced-multirate, or affine-exchange, an exact candidate packet digest, five workload caps and a maximum result radius. The affine exchange carries the separately pinned subordinate selection and its required original file closure. The vector profile may attach the separately selected trajectory demand by its original digest.",
+    "work": "Count actual input bytes and the selected profile's stages, updates, observation rows and finite exponential series terms. Enforce independent caps before mathematical dispatch. The original-byte count includes the wrapper request and the actually consumed file closure.",
+    "result": "Retain the host result, its branch-specific constants, work and selected caps. The wrapper cannot turn an open model premise, insufficient nested bound or conditional host result into native proof or physical qualification. Installed measurements are a separate result."
+  },
+  "scientific_schedule": {
+    "library_entry": "scicert.evidence.scientific_schedule.verify_scientific_schedule",
+    "language_entry": "dynamics.scientific_schedule",
+    "selection": "geolean-scientific-schedule-selection/1 selects the method original and either static equations or the temporal horizon, original port links, exact affine operator, checkpoint budgets, ordered attempt slots and adopted sampling parameters.",
+    "report": "geolean-scientific-schedule-report/1 retains the same method and exact scope. The static branch independently derives a solution or infeasibility without a clock. The temporal branch reconstructs the independent reference, consumed inputs, each propagated error channel, work and the fixed-attempt interval or incomplete status.",
+    "authority": "The source workflow reopens indexed materials by length and raw SHA-256 and checks the structured host arithmetic. Native proof, authenticity of physical observations, applicability of the stochastic law and scientific qualification remain open."
+  },
+  "affine_coupled_exchange_history": {
+    "library_entry": "scicert.numerics.coupled_exchange.verify_coupled_exchange",
+    "language_entry": "dynamics.coupled_exchange",
+    "request": "scicert-affine-coupled-exchange-request/1 binds the adopted clock, exact initial reference and candidate original, separately selected stage models and consumed exchange bytes, finite stage limit and directional error budget. Version 2 additionally binds the maximum absolute candidate mass defect relative to the independently selected initial reference total.",
+    "semantics": "Check exact contiguous horizons. Advance the independent reference with the signed rows on its own previous state. Recompute solver residual against the actual consumed input and interface discrepancy against the actual previous other state. Advance candidate from the separately captured next output.",
+    "errors": "Apply the absolute signed-row coefficients to the initial, solver and interface error channels independently, adding only the matching new local term. Compare their sum against the selected directional cap at every checkpoint.",
+    "closed_mass": "Request version 2 requires a common scalar mass unit and frame, nonnegative input and observed masses, and a nonnegative column-stochastic stage operator with zero forcing. Each operator preserves total mass and has induced L1 norm one. The version 2 result publishes that bound and checks each observed mass total and signed defect against the independently adopted cap, including the initial state.",
+    "packet": "geolean-affine-coupled-exchange-originals/1 contains the selected source indices, complete observed stages and all checkpoints and channels. Its indexes use SHA-256 and exact byte counts for SciCert's selected originals.",
+    "authority": "Finite discrete correspondence in the independently selected normalized context. Continuous convergence, long-term stability, native replay and physical or empirical qualification are separate."
+  },
+  "dynamics_semantics": {
+    "model": "Scalar affine continuous model x'(t)=rate*x+offset with a declared rational Lipschitz upper bound.",
+    "scheme": "The 0.4 scheme field selects implicit_euler, explicit_euler or explicit_midpoint. Actual rational stages are connected by piecewise-linear continuous-time interpolants. The 0.3 profile remains Euler-only and 0.2 remains implicit-only.",
+    "order_scope": "explicit_midpoint is the actual two-stage midpoint RK2 method. Its trajectory certificate uses the recomputed continuous defect, not an assumed order exponent or a generic convergence diagnostic.",
+    "midpoint_correspondence": "For explicit_midpoint, each stage supplies midpoint and state. The checker requires midpoint=previous+(h/2)*(rate*previous+offset) and state=previous+h*(rate*midpoint+offset), with separately reported zero residuals. Changed internal or next stages reject before any trajectory bound is accepted.",
+    "explicit_correspondence": "For explicit_euler, the realized state must exactly equal previous+h*(rate*previous+offset), with zero recomputed equation residual. No implicit contraction or fixed-point premise is invented. An oversized step therefore need not trigger STEP_STABILITY, but its actual defect and Grönwall growth remain checked and can leave accuracy OPEN.",
+    "implicit_correspondence": "For implicit_euler, T(y)=previous+h*(rate*y+offset) maps both endpoints of the declared interval into that interval and |rate|h<1. Affine endpoint invariance covers the whole interval; the exact residual yields |state-fixed_point|<=residual/(1-|rate|h).",
+    "domain": "Initial and realized stage endpoints must lie in the declared interval. Midpoint RK2 additionally checks its internal stage; checking only macro-step endpoints is insufficient for nonmonotone stages. Convexity makes every point of each linear segment domain-valid. Implicit stages separately require map invariance.",
+    "defect": "For Euler, the exact absolute maximum over the linear stage is the larger endpoint residual. For midpoint RK2, the checker computes this bound independently on previous-to-midpoint and midpoint-to-next half-steps, then takes their maximum. The result must not exceed defect_bound. A defect bound without the selected scheme's stage correspondence is insufficient.",
+    "accumulation": "Each macro-step applies the Grönwall recurrence e_next<=e_previous*E+(defect)*(E-1)/L+roundoff for L>0, or e_previous+defect*h+roundoff for L=0. E is a rational Taylor-plus-geometric-tail upper enclosure of exp(Lh). Midpoint uses the supremum over both half-stage defects. Roundoff is additional and is not hidden in stage residuals.",
+    "identities": "model_digest, stage_digest and state_digest are required in addition to actual model coefficients, selected scheme and stage states; a digest or convergence diagnostic cannot replace correspondence.",
+    "accuracy": "A sound bound larger than accuracy_bound returns OPEN with trajectory_accuracy_after_growth. growth_bound must enclose the accumulated rational amplification.",
+    "theorems": [
+      "SciCert.Nonlinear.interval_contraction_exists_unique",
+      "SciCert.Nonlinear.interval_contraction_posterior",
+      "SciCert.Nonlinear.ode_defect_bound",
+      "SciCert.Nonlinear.affine_stage_defect_le_endpoint_max",
+      "SciCert.Nonlinear.explicit_euler_residual_eq_zero_iff",
+      "SciCert.Nonlinear.stage_interpolant_mem_Icc",
+      "SciCert.Nonlinear.explicit_euler_first_candidate_residual",
+      "SciCert.Nonlinear.explicit_euler_first_candidate_defect",
+      "SciCert.Nonlinear.explicit_euler_second_candidate_residual",
+      "SciCert.Nonlinear.explicit_euler_second_candidate_defect",
+      "SciCert.Nonlinear.explicit_euler_changed_candidate_rejected",
+      "SciCert.Nonlinear.explicit_midpoint_residuals_eq_zero_iff",
+      "SciCert.Nonlinear.explicit_midpoint_first_half_defect_le",
+      "SciCert.Nonlinear.explicit_midpoint_second_half_defect_le",
+      "SciCert.Nonlinear.explicit_midpoint_first_candidate_residuals",
+      "SciCert.Nonlinear.explicit_midpoint_first_candidate_defect",
+      "SciCert.Nonlinear.explicit_midpoint_second_candidate_residuals",
+      "SciCert.Nonlinear.explicit_midpoint_second_candidate_defect",
+      "SciCert.Nonlinear.explicit_midpoint_changed_midpoint_rejected",
+      "SciCert.Nonlinear.explicit_midpoint_changed_next_rejected",
+      "SciCert.Nonlinear.explicit_midpoint_internal_domain_counterexample"
+    ]
+  },
+  "quadratic_semantics": {
+    "format": "scicert-dynamics-certificate/0.5",
+    "model": "Scalar quadratic continuous model x'(t)=quadratic*x(t)^2+linear*x(t)+offset on one declared closed rational interval. This is not a vector or general nonlinear profile.",
+    "scheme": "Only actual explicit_midpoint RK2 is admitted. Both internal and next rational stage equations are recomputed and must have zero residual.",
+    "domain": "Initial, internal midpoint and next states must lie in the declared interval. The exact interval Lipschitz bound is max(|2*a*lower+b|,|2*a*upper+b|), and it must not exceed the declared bound.",
+    "defect": "On each linear half-stage the residual is quadratic in normalized time. The checker recomputes both endpoint residuals and the unique critical residual when its normalized time is in [0,1], then takes the exact absolute maximum over both half-stages. Endpoint-only bounds reject when an interior residual is larger.",
+    "accumulation": "The same checked rational Grönwall recurrence as the affine profiles is used, with the exact quadratic continuous defect and explicit roundoff channel. No asymptotic order or convergence rate is inferred.",
+    "theorems": [
+      "SciCert.Nonlinear.quadratic_explicit_midpoint_residuals_eq_zero_iff",
+      "SciCert.Nonlinear.quadratic_field_lipschitz_on_Icc",
+      "SciCert.Nonlinear.quadratic_stage_defect_le",
+      "SciCert.Nonlinear.quadratic_midpoint_defect_le",
+      "SciCert.Nonlinear.quadratic_midpoint_candidate_residuals",
+      "SciCert.Nonlinear.quadratic_midpoint_candidate_endpoint_only_defect",
+      "SciCert.Nonlinear.quadratic_midpoint_candidate_interior_defect",
+      "SciCert.Nonlinear.quadratic_midpoint_candidate_defect",
+      "SciCert.Nonlinear.quadratic_midpoint_changed_midpoint_rejected",
+      "SciCert.Nonlinear.quadratic_midpoint_changed_next_rejected",
+      "SciCert.Nonlinear.quadratic_midpoint_wrong_model_rejected",
+      "SciCert.Nonlinear.quadratic_midpoint_internal_domain_counterexample"
+    ]
+  },
+  "vector_quadratic_semantics": {
+    "format": "scicert-dynamics-certificate/0.6",
+    "model": "A dimension-bounded fully coupled quadratic vector field x'_i=offset_i+sum_j linear_ij*x_j+sum_jk quadratic_ijk*x_j*x_k. Mixed terms and asymmetric coefficient arrays are represented explicitly.",
+    "scheme": "Only actual explicit_midpoint RK2 is admitted. Every component of the internal and next vector stage equations must have zero residual.",
+    "domain": "Initial, internal and next states must lie in the declared rational box. Under the maximum norm, each Jacobian entry is an affine function whose exact absolute supremum is |value_at_center|+sum_k |coefficient_k|*radius_k. The checker sums these entry bounds by row and requires the maximum row sum not to exceed lipschitz_bound.",
+    "defect": "Each component restricted to each linear half-stage is a scalar quadratic residual. Exact samples at normalized times 0, 1/2 and 1 determine its coefficients. Both endpoints and the critical normalized time, when interior, give the exact absolute supremum; the vector defect is the maximum component bound.",
+    "accumulation": "The maximum-norm Lipschitz bound and exact vector defect feed the same checked rational Grönwall recurrence. No asymptotic order, empirical validity or general nonlinear coverage is inferred.",
+    "native_replay": {
+      "profile": "bounded-canonical-vector-quadratic-rk2-stage-defect-gronwall/v2",
+      "kernel_checked_scope": "original-byte-stage-defect-lipschitz-and-one-step-gronwall-only",
+      "source": "The owned Lean decoder checks strict original-byte JSON and every field of the retained Lotka–Volterra fixture, including model, domain, stage, identity, event and Grönwall declarations. Whitespace-only JSON changes are accepted and bound to their new raw digest.",
+      "established": "For this canonical fixture only, Lean reconstructs the midpoint and next state, proves both vector RK2 residual equations are zero, proves the four component half-stage defect bounds and actual defect 81/6400, proves the direct componentwise box-Lipschitz bound 3, proves the degree-64 Taylor-plus-geometric-tail value encloses exp(3/10), and reconstructs the exact one-step trajectory-error recurrence and its bound below accuracy 1.",
+      "not_established": "Arbitrary dynamics/v6 inputs, general multi-stage or full trajectory replay, event completeness, empirical validation, physical qualification and production admission are not established by this native route. The single retained step is not evidence for other coefficients, stages or trajectory lengths."
+    },
+    "theorems": [
+      "SciCert.Nonlinear.vector_quadratic_midpoint_residuals_eq_zero_iff",
+      "SciCert.Nonlinear.vector_quadratic_lotka_volterra_candidate_residuals",
+      "SciCert.Nonlinear.vector_quadratic_lotka_volterra_changed_next_rejected",
+      "SciCert.Nonlinear.quadratic_stage_defect_le",
+      "SciCert.Nonlinear.exp_le_expUpper",
+      "SciCert.Nonlinear.rationalExpUpper_cast",
+      "SciCert.Nonlinear.lotka_volterra_00_defect",
+      "SciCert.Nonlinear.lotka_volterra_01_defect",
+      "SciCert.Nonlinear.lotka_volterra_10_defect",
+      "SciCert.Nonlinear.lotka_volterra_11_defect",
+      "SciCert.Nonlinear.lotka_volterra_actual_defect",
+      "SciCert.Nonlinear.lotka_volterra_box_lipschitz_components",
+      "SciCert.Nonlinear.lotka_volterra_exp_le_growth",
+      "SciCert.Nonlinear.lotka_volterra_trajectory_error_cast",
+      "SciCert.Dynamics.VectorQuadraticSource.OriginalCertificate.sound"
+    ]
+  },
+  "vector_polynomial_semantics": {
+    "format": "scicert-dynamics-certificate/0.7",
+    "profile": "dynamics/v7",
+    "model": "A dimension-bounded fully coupled sparse polynomial vector field. Each component has unique multi-index exponents, nonzero exact rational coefficients, total degree at most eight, and at most 256 terms across the vector field. This is a submitted-trajectory verifier, not an ODE solver.",
+    "scheme": "Only actual explicit_midpoint RK2 is admitted. Every component of the internal and next vector stage equations is recomputed exactly and must have zero residual.",
+    "domain": "Initial, internal and next states must lie in the declared rational box. Every analytic Jacobian entry is differentiated exactly and bounded over the centered box by nonnegative polynomial evaluation. Maximum row sums give a conservative maximum-norm Lipschitz bound.",
+    "defect": "Each component is composed exactly with each linear half-stage. Its power-basis coefficients are converted to the same-degree Bernstein basis. The maximum absolute Bernstein coefficient encloses the continuous residual including interior extrema; it is a certified upper bound, not a claim of exact supremum for degrees above two.",
+    "accumulation": "The checked maximum-norm Lipschitz bound and Bernstein defect feed the existing rational Grönwall recurrence. The generic Grönwall and affine-observable mathematics is reused. This new host profile does not claim a Lean correspondence for sparse-polynomial stage evaluation, differentiation, composition or Bernstein enclosure, and does not establish native profile replay.",
+    "not_established": "General nonpolynomial or stiff dynamics, event completeness, infinite-horizon convergence, empirical validity, native profile replay and production qualification remain unestablished."
+  },
+  "coupling_semantics": {
+    "model": "Two scalar affine transfers destination=slope*source+offset in both directions, with actual candidate values.",
+    "typing": "Both components and both transfer records must have identical seven-dimensional integer units and identical frames; dimension is one. Missing or duplicate directions reject.",
+    "residuals": "The checker recomputes both compatibility residuals from the candidate and maps. Declared gains must bound the absolute slopes and their product must be below one.",
+    "component_bounds": "For x=T1(y), y=T2(x), e_x<=(r_x+g_x*r_y)/(1-g_x*g_y), and symmetrically for e_y.",
+    "interface_bounds": "Each directed transfer reports its exact compatibility residual and residual+gain*source_component_error. coupled_error sums both component and both directed transfer bounds; no interface channel is dropped.",
+    "accuracy": "A sound coupled bound larger than accuracy_bound returns OPEN with coupled_accuracy_after_amplification. Affine offsets are not represented as conservation.",
+    "theorems": [
+      "SciCert.Coupling.small_gain_bounds",
+      "SciCert.Coupling.coupled_exists_unique",
+      "SciCert.Coupling.coupled_error_amplification"
+    ]
+  },
+  "resources": {
+    "maximum_time_stages": 4096,
+    "maximum_vector_quadratic_dimension": 8,
+    "maximum_vector_polynomial_dimension": 8,
+    "maximum_polynomial_degree": 8,
+    "maximum_polynomial_terms": 256,
+    "maximum_gronwall_series_degree": 256,
+    "rational_input_max_bits": 4096,
+    "quadratic_native_max_heartbeats": 800000
+  },
+  "qualification": "These are bounded development profiles with exact rational host checks and separately compiled Lean mathematics where explicitly identified. The 0.5 profile adds scalar quadratic RK2, 0.6 adds fully coupled vector-quadratic RK2, and 0.7 adds bounded sparse-polynomial RK2 through degree eight. The 0.7 host computations have no claimed native profile replay. These profiles do not establish event completeness, general nonlinear or chaotic dynamics, asymptotic convergence, empirical or physical validity, source-rebuilt binary trust or production qualification."
+}

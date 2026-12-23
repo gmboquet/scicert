@@ -1,0 +1,71 @@
+{
+  "format": "scicert-fem-integral-contract/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "profile": "fem-integral/v1",
+  "claim_format": "scicert-fem-integral-claim/0.1",
+  "claim_fields": [
+    "format",
+    "family",
+    "density",
+    "output_radius"
+  ],
+  "rule_fields": [
+    "method",
+    "family",
+    "witness"
+  ],
+  "witness_fields": [
+    "lower",
+    "upper",
+    "slope"
+  ],
+  "functional": "cellwise-density-integral/v1",
+  "coordinate_system": "normalized-cartesian/v1",
+  "density": "Exactly one rational density per original mesh cell; signed densities are supported. Density is part of the requested scientific target, never an unbound witness.",
+  "meaning": "For every real theta in the original nonempty box, the weighted integral J(u(theta)) of the actual unique weak Dirichlet PDE solution differs from the exact weighted integral of its source-defined P1 candidate by at most output_radius. J(v)=integral rho(x)*v(x) dx with actual Lebesgue cell geometry.",
+  "candidate_value": "The affine predictor coefficients are derived exactly from original rational nodal arrays, cell Jacobians, density coefficients and affine polynomial moments. A producer-supplied scalar predictor or asserted integral is not an input.",
+  "finite_checks": [
+    "The exact family atom and spatial dimension match the actual proved premise. All parent assumptions survive.",
+    "Density length equals original cell count; the slab lower/upper are ordered and enclose every original source vertex in coordinate zero. The proof uses the padded open slab (lower-1,upper+1).",
+    "slope>=0, output_radius>=0, density_norm_squared*(upper-lower+2)^2 <= diffusion*slope^2, slope*family.energy_radius <= output_radius.",
+    "density_norm_squared=sum abs(det(edges_i))/dimension! * density_i^2. The actual norm identity is proved from physical cell integrals, not accepted as witness data."
+  ],
+  "kernel_route": [
+    "DirichletGraph.IntegralOutput.output_radius",
+    "MeshVariationalBridge.IntegralOutput.density_norm_sq",
+    "MeshVariationalBridge.IntegralOutput.p1_pairing",
+    "Source.Integral.Claim.compose",
+    "Proof.Program.Evidence.femIntegral",
+    "Proof.Source.OriginalCertificate.sound"
+  ],
+  "display_binding": "Native input proofs bind the original requested atom, output radius, dimension, parameter count, computed density norm squared and every exact predictor coefficient. Host-only replay does not establish uniform numerical accuracy.",
+  "target_independence": "The target owns only the original PDE model and cell density. Candidate nodal arrays and all error bounds, slab/slope/flux/stability proofs cannot choose a different target. Slab-choice independence is proved.",
+  "witness_rational_bits_max": 4096,
+  "not_established": [
+    "Physical units/frames/domain correspondence, point evaluation on arbitrary H1 solutions, variable operators, general boundaries, higher-order/refinement certificates.",
+    "Canonical input laws, expectation or statistical coverage transport from this scalar family; acquisition and floating producer execution.",
+    "Default/large-input capacity, physical qualification, independent admission and full-project completion."
+  ],
+  "producer_lean_execution_authorized": false,
+  "production_admitted": false,
+  "tensor_integral_extension": {
+    "claim_format": "scicert-fem-tensor-integral-claim/0.1",
+    "status": "EXPERIMENTAL_COMMON_HOST_ROUTED_NATIVE_ORIGINAL_BYTE_ADAPTER_REQUIRED",
+    "functional": "cellwise-density-integral-SPD-source-bound/v1",
+    "meaning": "For every real parameter in the SPD affine-load family, the actual Lebesgue integral of cellwise density times the weak solution differs from the exact affine P1 predictor by at most output_radius.",
+    "finite_checks": [
+      "The exact family and density/candidate/geometry list identities match; the common slab encloses every vertex in coordinate zero.",
+      "density_norm_squared*(upper-lower+2)^2 <= slope^2 with exact physical simplex volumes and P1 moments.",
+      "slope^2*family.energy_radius^2 <= material_coercivity_lower*output_radius^2, all in exact rational arithmetic and with nonnegative radii/slope.",
+      "The affine predictor and its global box enclosure are computed from interval signs; output_lower/output_upper widen that enclosure by output_radius."
+    ],
+    "native_theorems": [
+      "SciCert.FEM.DirichletGraph.IntegralOutput.tensor_output_radius",
+      "SciCert.FEM.Variational.LoadFamily.Model.uniform_tensor_output_error",
+      "SciCert.FEM.DirichletGraph.IntegralOutput.spd_family_fixture_budget"
+    ],
+    "no_hidden_oracles": "No exact solution, dual PDE solve, approximate eigenvalue or floating square root is supplied. Coercivity is derived from the checked SPD inverse.",
+    "common_host_route": "The common host proof graph requires the exact checked tensor-family premise, replays its coefficient certificates and preserves every coefficient assumption through the integral conclusion.",
+    "native_boundary": "Native mathematical theorems do not supply an original-byte SPD mesh/proof-program adapter. Native replay is rejected until that adapter exists; host routing does not establish original-byte/native closure, physical qualification or production admission."
+  }
+}

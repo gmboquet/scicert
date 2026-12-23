@@ -1,0 +1,24 @@
+{
+  "format": "scicert-simplex-integration-semantics/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "kind": "OWNED_FORMAL_NUMERICAL_COMPONENT_NOT_A_PUBLIC_PACKET_PROFILE",
+  "domain": "reference n = {x : Fin n -> R | all coordinates are nonnegative and sum(x)<=1}, with actual product Lebesgue measure. n=0 is the normalized auxiliary point measure; triangle/tetrahedron applications use n=2/3.",
+  "geometry": "Closedness, compactness, coordinate bounds, exact insertion slices and slice height 1-sum(x) are derived from the actual domain. The set integral equals iterated interval integrals in any coordinate by measure-preserving coordinate extraction and Fubini.",
+  "boundary": "For a C1 scalar function, the volume integral of coordinate derivative i equals the top-face parameter integral minus the bottom-face parameter integral. topFace inserts height(x); bottomFace inserts zero. Both use actual lower-dimensional reference Lebesgue integrals. These are parameterized facet flux terms, not an unproved Hausdorff surface-measure identification.",
+  "green_gauss": "The actual Frechet product rule and fundamental theorem of calculus derive Green's identity and the coordinate-sum Gauss formula for every finite dimension and coordinate. No quadrature or numerical trace label is a hypothesis.",
+  "monomial": "For powers p : Fin n -> Nat and height power k, integral(product_i x_i^(p_i) * (1-sum(x))^k) = product_i(p_i!)*k!/(n+k+sum_i p_i)!. The proof uses elementary polynomial beta recurrences and actual simplex slicing. It is uniform in degree and dimension.",
+  "volume": "The actual reference volume is 1/n!, including 1/2 for triangles and 1/6 for tetrahedra. These are unnormalized geometric integrals, not probability expectations.",
+  "polynomial": "A finite family of rational coefficients, coordinate exponent vectors and height exponents defines an actual real polynomial. The exact rational moment recipe is proved equal to its Lebesgue integral. Squared moments use every ordered term pair, all cross terms and the sums of the actual exponents.",
+  "l2_bound": "If radius>=0 and the exact squared rational moment <= radius^2, then sqrt(integral(polynomial^2))<=radius. The bound concerns exactly that coefficient-defined polynomial on the reference simplex. Dropping coefficients/cross terms or changing the geometry does not supply the same certificate.",
+  "upstream_provenance": "External import record: simplex-integration-import.json. See docs/distribution-scope.md for the source credits in this distribution.",
+  "source_profile": null,
+  "producer_lean_execution_authorized": false,
+  "not_established": [
+    "affine physical-cell volume/Jacobian/Piola transport and correspondence with source-bound conormal geometry",
+    "mesh partition/gluing, H(div) normal traces and global equilibrium on every actual smooth test",
+    "actual piecewise FEM candidate membership, restricted trace-space equivalence and general boundary handling",
+    "original-byte mesh/polynomial packet decoding and a public numerical FEM root",
+    "complete computable global energy/dual-QoI majorants and refinement/convergence",
+    "physical dimensional maps, actual floating execution, physical validation or production admission"
+  ]
+}

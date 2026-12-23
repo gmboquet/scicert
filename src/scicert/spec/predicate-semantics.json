@@ -1,0 +1,50 @@
+{
+  "format": "scicert-predicate-semantics/0.2",
+  "implementation": "SciCert.Semantics and core/lean_denotation.py interpret the shared native profile. The exact host checker interprets compartment_domain_nonempty/v1. SciCert.CompartmentOriginals interprets its direct, literal, discrete Cartesian-box subset and checks the endpoint in GeoLean. Attachment identity and source selection remain host responsibilities. SciCert.CompartmentReductionOriginals decodes the full and finite-memory dynamics for the direct two-compartment discrete error theorem. SciCert.NetworkMemoryOriginals and SciCert.NetworkMemoryBound extend the direct proof to arbitrary finite partitions of the positive transfer matrix with an explicitly bounded decoded dimension and rational precision.",
+  "types": {
+    "quantity": "Real with host-checked unit index",
+    "bool": "Bool",
+    "nat": "Nat",
+    "index": "Fin extent",
+    "vector": "Fin length -> Real with host-checked unit/frame/domain",
+    "interval": "{p : Real x Real | p.first <= p.second}"
+  },
+  "context": "Nearest binder is index zero. A statement context closes universally from its outermost binder. forall/exists prepend one binder.",
+  "terms": "Exact rational real embedding, Boolean/natural literals, de Bruijn variables, real arithmetic, classical decidable real comparison and Boolean branch. Host-checked nonzero guards are mandatory for division.",
+  "logical": [
+    "True",
+    "False",
+    "finite conjunction with True identity",
+    "finite disjunction with False identity",
+    "implication",
+    "forall",
+    "exists"
+  ],
+  "targets": "Each exact physical-target reference denotes a separate arbitrary Parameter -> Real function. Public conditional theorems quantify over this target world.",
+  "model_mean": "Choose the coordinate of the unique solution of the exact model coefficient equation. Owned rational SPD witnesses prove existence/uniqueness; no assumed coverage statement can bypass this definition guard.",
+  "predicates": {
+    "matrix_stable/v1": "s>0 and forall x, s^2 * squareNorm(x) <= squareNorm(Ax)",
+    "vector_error/v1": "Unique solution of Au=rhs exists, and every solution has Euclidean distance from candidate at most error",
+    "qoi_error/v1": "Unique solution of Au=rhs exists, and every solution has coordinate distance from candidate at most error",
+    "pointwise_enclosure/v1": "The exact model coordinate at input bit equals bit*q; 0 and q lie in the declared support; the clipped candidate/error interval contains bit*q",
+    "exp_lower/v1": "lower <= exp(argument) over reals",
+    "mean_coverage/v1": "forall theta in [0,1], forall total valid numerical traces, probability of noncoverage of theta*q is at most the procedure delta",
+    "mean_discrepancy/v1": "forall theta in [0,1], abs(target(theta)-theta*q) <= discrepancy",
+    "physical_mean_coverage/v1": "forall theta in [0,1] and all valid numerical traces, the discrepancy-expanded interval misses target(theta) with probability at most the procedure delta",
+    "false_acceptance_upper/v1": "forall theta and all valid numerical traces, probability(upper+discrepancy <= threshold and threshold < target(theta)) <= delta; discrepancy=0 and target=theta*q for a model-only source",
+    "parameter_class_nonempty/v1": "exists theta : Real, 0 <= theta and theta <= 1 in this canonical experiment profile",
+    "parameter_in_class/v1": "0 <= theta and theta <= 1 in this canonical experiment profile",
+    "coverage_membership/v1": "data is binary and every valid numerical trace at decode(data) covers theta*q; false off binary support",
+    "event_failure_upper/v1": "forall theta satisfying the exact event parameter scope, probability of the complement of its interpreted success predicate is at most delta",
+    "joint_event_failure_upper/v1": "forall theta satisfying the shared exact parameter scope, probability of the finite union of interpreted event failures is at most delta",
+    "event_inclusion/v1": "forall theta satisfying the shared parameter scope and all Boolean data, source success implies destination success",
+    "compartment_domain_nonempty/v1": "There exists at least one admissible initial inventory and complete forcing history for the compartment model and time window identified by this domain. A declared Cartesian product permits a jointly attainable corner. Outer bounds alone do not establish joint attainability. This predicate concerns the adopted mathematical model; physical validity, data support and empirical qualification require separate evidence.",
+    "compartment_reduction_error/v1": "For every rational initial inventory and rate history in the adopted discrete Cartesian model class, the difference between full and finite-memory retained target inventories under the same inputs stays within the requested absolute tolerance at every knot. The class has an admissible history. No interpolation, measurement or physical accuracy claim follows."
+  },
+  "assumptions": "Exact interpreted propositions are theorem arguments indexed by assumption digest; no axiom declarations, opaque hash propositions or proof of physical truth.",
+  "cut": "Apply the reconstructed replacement proof to the source hypothesis; preserve self-dependent hypotheses.",
+  "scope_limitations": [
+    "Independent Lean decoding/typing correspondence, general physical-world nonvacuity and data-only arbitrary proof-term transport remain OPEN"
+  ],
+  "inference": "Registered scientific rules consume the exact interpreted proposition from any registered proof DAG, including assume/cut. Closed scalar normalization is itself kernel checked."
+}

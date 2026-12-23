@@ -1,0 +1,56 @@
+{
+  "format": "scicert-fem-family-contract/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "profile": "fem-family/v1",
+  "claim_format": "scicert-fem-family-claim/0.1",
+  "rule": "fem-family/v1",
+  "coordinate_system": "normalized-cartesian/v1",
+  "model_fields": [
+    "dimension",
+    "coordinate_system",
+    "points",
+    "cells",
+    "diffusion",
+    "parameter_count",
+    "load_coefficients",
+    "parameter_box"
+  ],
+  "claim_fields": [
+    "format",
+    "model",
+    "candidate_coefficients",
+    "energy_radius"
+  ],
+  "parameter_count_max": 15,
+  "coefficient_count": "parameter_count + 1; coefficient zero has weight one",
+  "coefficient_hypotheses": "Ordered actual fem-energy/v1 claims for the exact same geometry, positive constant diffusion, source load row and nodal candidate row. The common typed rule checks the dimension separately. Mathematical assumptions remain explicit effects.",
+  "meaning": "For every real theta in the original nonempty box, the actual weak Dirichlet PDE has source f0 + sum theta_j*f_(j+1), and its unique solution u(theta) satisfies ||sqrt(kappa) grad(u(theta) - (v0 + sum theta_j*v_(j+1)))||_L2 <= energy_radius. States, membership, existence and coefficient errors are derived from actual source certificates.",
+  "budget": "r0 + sum max(abs(lower_j),abs(upper_j))*r_(j+1) <= requested energy_radius; coefficient and parent radii are nonnegative. Every coefficient identity and all original list lengths must match.",
+  "target_independence": "The model owns geometry, diffusion, load coefficients and the input box. Candidates, radii, fluxes, stability/slab proofs and numerical witnesses cannot select another target. The actual combined problem is identified with the Dirichlet weak PDE; no exact solution or asserted uniform error is an input.",
+  "kernel_route": [
+    "Source.Family.Claim.compose",
+    "Source.Family.Claim.from_coefficients",
+    "Proof.Program.Evidence.femFamily",
+    "Proof.Source.OriginalCertificate.sound"
+  ],
+  "composition": "All coefficient assumptions are conservatively unioned. The host result reports uniform_pde_energy_established false until native replay succeeds; a conditional native root retains false establishment flags. Original graph/request decoding and displayed dimensions/count/radius are independently checked.",
+  "normalization": "Only normalized Cartesian coordinates and the intrinsic diffusion-weighted gradient L2 metric are admitted. Physical unit/frame/domain correspondence is separate; a physical energy radius can require fractional dimension exponents or an explicitly typed quadratic/square-root norm transport.",
+  "producer_lean_execution_authorized": false,
+  "production_admitted": false,
+  "tensor_family_extension": {
+    "claim_format": "scicert-fem-tensor-family-claim/0.1",
+    "status": "EXPERIMENTAL_COMMON_HOST_ROUTED_NATIVE_ORIGINAL_BYTE_ADAPTER_REQUIRED",
+    "model_fields": ["mesh", "dirichlet_values", "parameter_count", "load_coefficients", "parameter_box"],
+    "coefficient_hypotheses": "One fully replayed scicert-equilibrated-flux-certificate/0.2 per load row, with exact mesh/material/Dirichlet/load/candidate/radius identity and no energy-dual QoI substituted for the family premise.",
+    "meaning": "For every real parameter in the nonempty box, the affine combination of the checked P1 candidates approximates the actual fixed-SPD-operator weak solution in cellwise A-energy by the requested uniform radius.",
+    "budget": "r0 + sum max(abs(lower_j),abs(upper_j))*r_(j+1) <= energy_radius using exact rational arithmetic; the common material_coercivity_lower is derived from checked SPD inverses.",
+    "native_theorem": "SciCert.FEM.Variational.LoadFamily.Model.uniform_tensor_output_error",
+    "common_host_route": "The common host proof graph validates each tensor coefficient atom, replays every equilibrated-flux certificate and conservatively unions all coefficient assumptions.",
+    "native_boundary": "Native mathematical theorems do not supply an original-byte SPD mesh/proof-program adapter. Native replay is rejected until that adapter exists; host routing does not establish original-byte/native closure, physical qualification or production admission."
+  },
+  "not_established": [
+    "QoI/point-value/physical unit and frame transports, canonical statistical-law/expectation composition and actual acquisition/sampling.",
+    "Parameter-dependent operators/materials/domains, general boundaries, refinement/convergence, higher-order fields and full UQ.",
+    "Default/large-input native capacity, physical validation, independent production admission and full-project completion."
+  ]
+}

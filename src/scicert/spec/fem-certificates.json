@@ -1,0 +1,25 @@
+{
+  "format": "scicert-fem-certificate/0.1",
+  "formats": [
+    "scicert-fem-certificate/0.1",
+    "scicert-fem-certificate/0.2"
+  ],
+  "materials": {
+    "0.1": "A positive rational string denotes cellwise constant isotropic diffusion.",
+    "0.2": "Each diffusion entry is either a positive rational string or {kind: constant-symmetric-tensor/v1, tensor: rational[][]}. Exact symmetry and positive leading principal minors certify SPD. The exported inverse and 1/sum(abs(inverse)) rational coercivity bound are witnesses, not approximate eigenvalues."
+  },
+  "dimensions": [
+    2,
+    3
+  ],
+  "element": "conforming-affine-simplex-P1/v1",
+  "boundary_conditions": [
+    "dirichlet/v1",
+    "neumann/v1"
+  ],
+  "geometry": "Exact-rational vertex coordinates, positive oriented Jacobians, explicit shape-regularity witnesses and unique interior facets.",
+  "semantics": "The weak solution is defined by the declared Lebesgue/Sobolev trial-test space, diffusion bilinear form, load functional and boundary interpretation, never by a submitted exact solution.",
+  "reliability": "An equilibrated-flux or dual certificate must be source-bound to the assembled discrete problem and include algebraic, quadrature, geometry, boundary, reconstruction and QoI errors.",
+  "qualification": "The local checker verifies geometric and assembly witnesses. Functional-analysis kernel audit, nonmanufactured physical validation, adaptive-refinement execution and independent review remain separate.",
+  "facet_conormals": "Use exact rotated-edge vectors in 2D and face cross products in 3D, with shared coordinate ordering and apex-selected outward sign. Magnitude depends on the face alone. Inverse-height barycentric gradients are not valid common trace scales."
+}

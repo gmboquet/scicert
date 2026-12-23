@@ -1,0 +1,908 @@
+{
+  "assume/v1": {
+    "type": "object",
+    "properties": {
+      "assumption": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "assumption"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "assumption"
+    ],
+    "additionalProperties": false
+  },
+  "cut/v1": {
+    "type": "object",
+    "properties": {
+      "assumption": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "assumption"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "source": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "certificate"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "replacement": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "certificate"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "assumption",
+      "source",
+      "replacement"
+    ],
+    "additionalProperties": false
+  },
+  "spd-gershgorin/v1": {
+    "type": "object",
+    "properties": {
+      "matrix": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "matrix"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "stability_lower": {
+        "type": "string",
+        "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+        "maxLength": 2474
+      }
+    },
+    "required": [
+      "matrix",
+      "stability_lower"
+    ],
+    "additionalProperties": false
+  },
+  "linear-residual/v1": {
+    "type": "object",
+    "properties": {
+      "model": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "model"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "candidate": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "vector"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "rhs": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "vector"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "residual_upper": {
+        "type": "string",
+        "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+        "maxLength": 2474
+      },
+      "stability": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "certificate"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "model",
+      "candidate",
+      "rhs",
+      "residual_upper",
+      "stability"
+    ],
+    "additionalProperties": false
+  },
+  "coordinate-qoi/v1": {
+    "type": "object",
+    "properties": {
+      "model": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "model"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "candidate": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "vector"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "solution_bound": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "certificate"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "coordinate": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9223372036854775807
+      },
+      "error_upper": {
+        "type": "string",
+        "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+        "maxLength": 2474
+      }
+    },
+    "required": [
+      "model",
+      "candidate",
+      "solution_bound",
+      "coordinate",
+      "error_upper"
+    ],
+    "additionalProperties": false
+  },
+  "bernoulli-enclosure/v1": {
+    "type": "object",
+    "properties": {
+      "model": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "model"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "candidate_coefficient": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "vector"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "qoi_bound": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "certificate"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "error_upper": {
+        "type": "string",
+        "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+        "maxLength": 2474
+      }
+    },
+    "required": [
+      "model",
+      "candidate_coefficient",
+      "qoi_bound",
+      "error_upper"
+    ],
+    "additionalProperties": false
+  },
+  "exp-lower/v1": {
+    "type": "object",
+    "properties": {
+      "argument": {
+        "type": "string",
+        "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+        "maxLength": 2474
+      },
+      "degree": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9223372036854775807
+      },
+      "lower": {
+        "type": "string",
+        "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+        "maxLength": 2474
+      }
+    },
+    "required": [
+      "argument",
+      "degree",
+      "lower"
+    ],
+    "additionalProperties": false
+  },
+  "bounded-mean/v1": {
+    "type": "object",
+    "properties": {
+      "experiment": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "experiment"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "procedure": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "procedure"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "pointwise_enclosure": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "certificate"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "tail": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "certificate"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "experiment",
+      "procedure",
+      "pointwise_enclosure",
+      "tail"
+    ],
+    "additionalProperties": false
+  },
+  "coverage-event/v1": {
+    "type": "object",
+    "properties": {
+      "coverage": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "certificate"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "event": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "event"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "coverage",
+      "event"
+    ],
+    "additionalProperties": false
+  },
+  "event-union/v1": {
+    "type": "object",
+    "properties": {
+      "atoms": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "digest": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "kind": {
+              "const": "risk-atom"
+            },
+            "schema_version": {
+              "const": "0.2"
+            }
+          },
+          "required": [
+            "digest",
+            "kind",
+            "schema_version"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "atoms"
+    ],
+    "additionalProperties": false
+  },
+  "event-implication/v1": {
+    "type": "object",
+    "properties": {
+      "source": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "risk-atom"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "destination": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "event"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "implication": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "certificate"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "source",
+      "destination",
+      "implication"
+    ],
+    "additionalProperties": false
+  },
+  "physical-transport/v1": {
+    "type": "object",
+    "properties": {
+      "procedure": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "procedure"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "coverage": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "certificate"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "discrepancy": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "assumption"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "discrepancy_upper": {
+        "type": "string",
+        "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+        "maxLength": 2474
+      }
+    },
+    "required": [
+      "procedure",
+      "coverage",
+      "discrepancy",
+      "discrepancy_upper"
+    ],
+    "additionalProperties": false
+  },
+  "false-accept/v1": {
+    "type": "object",
+    "properties": {
+      "coverage": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "certificate"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "threshold": {
+        "type": "string",
+        "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+        "maxLength": 2474
+      },
+      "relation": {
+        "const": "le"
+      }
+    },
+    "required": [
+      "coverage",
+      "threshold",
+      "relation"
+    ],
+    "additionalProperties": false
+  },
+  "nonempty-bernoulli/v1": {
+    "type": "object",
+    "properties": {
+      "experiment": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "experiment"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "parameter_witness": {
+        "type": "string",
+        "pattern": "^(0|-?[1-9][0-9]*)/[1-9][0-9]*$",
+        "maxLength": 2474
+      }
+    },
+    "required": [
+      "experiment",
+      "parameter_witness"
+    ],
+    "additionalProperties": false
+  },
+  "nonempty-compartment-box/v1": {
+    "type": "object",
+    "properties": {
+      "domain": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "compartment-domain"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "domain"
+    ],
+    "additionalProperties": false
+  },
+  "compartment-memory-error/v1": {
+    "type": "object",
+    "properties": {
+      "domain": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "kind": {
+            "const": "compartment-domain"
+          },
+          "schema_version": {
+            "const": "0.2"
+          }
+        },
+        "required": [
+          "digest",
+          "kind",
+          "schema_version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "domain"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format": "scicert-long-horizon-dynamics/0.1",
+  "profile": "long-horizon/v1",
+  "nonlinear_semantics": {
+    "format": "scicert-long-horizon-dynamics/0.2",
+    "profile": "long-horizon/v2",
+    "trajectory": "A complete scicert-dynamics-certificate/0.6 vector-quadratic or /0.7 bounded sparse-polynomial explicit-midpoint document is nested and fully reverified. The resulting trajectory_profile is dynamics/v6 or dynamics/v7 respectively.",
+    "observable": "A supplied linear observable matrix is applied to every actual initial, midpoint and next state. Its exact maximum absolute row sum must not exceed observable.lipschitz_bound; accumulated maximum-norm state errors are multiplied by that bound.",
+    "half_stages": "Every macro-step is split at its actual internal midpoint. Both half-stage durations and trapezoidal observable averages enter the time average, so endpoint-only macro-step averaging is not accepted.",
+    "error": "The macro-end Grönwall error is conservatively reused for both half-stages. Endpoint occurrence uses the corresponding left/right bounds, while exclusion and guaranteed-throughout use the conservative right bound at both ends.",
+    "not_established": "Dynamics outside the selected bounded quadratic or sparse-polynomial representation, stiff dynamics, infinite-horizon convergence, event probabilities/frequencies, empirical validation and production admission remain unestablished."
+  },
+  "trajectory": "A complete scicert-model-reduction/0.1 document is nested and fully reverified. Changed stages, invalid projection identities, domain extrapolation and understated defects fail before any statistic or event result is produced.",
+  "statistic": "For each realized stage, the reduced linear observable is averaged exactly by the trapezoidal rule. The nondecreasing Grönwall right-endpoint error bound conservatively encloses the resolved observable throughout that stage. Exact time weights produce a finite-horizon reduced time average and resolved-observable enclosure.",
+  "events": "Each threshold event is recomputed for every stage from its affine reduced-observable endpoints and conservative error bound. PRESENT requires a lower endpoint at or above the threshold; EXCLUDED requires both upper endpoints strictly below it; all other cases are INDETERMINATE. Guaranteed-throughout is reported separately. Event identifiers are labels, not supplied occurrence witnesses.",
+  "elapsed_fraction": "In either format an event may request maximum_elapsed_fraction_width as an exact rational in [0,1]. For each stage the verifier measures the portion at or above the threshold for the affine lower and upper envelopes formed with the uniform stage error. It sums each measure over the horizon and divides by the horizon length. The elapsed_fraction_at_or_above result reports lower, upper and maximum_width. This is a deterministic finite-time measure conditional on the trajectory enclosure.",
+  "status": "Statistic error above statistic_accuracy_bound, any horizon-INDETERMINATE event or an elapsed-fraction enclosure wider than requested returns OPEN. Finite stage coverage does not establish infinite-horizon convergence, event probabilities, empirical frequencies or physical adequacy.",
+  "independent_vector_readout": {
+    "library": "scicert.numerics.long_horizon_dynamics.verify_vector_trajectory_readout",
+    "language": "dynamics.trajectory_readout",
+    "request": "scicert-vector-trajectory-readout-request/1 selects the exact trajectory demand and solver digests, linear observable, whole-window accuracy cap and threshold event targets.",
+    "semantics": "Verify the exact independently chosen vector trajectory, then reuse its checked RK2 half-stages and accumulated errors for the readout. The event target may require PRESENT or EXCLUDED. An unresolved or opposite classification leaves that expectation open without altering the observed event classification.",
+    "scope": "The result remains conditional on the original in-box solution and carries any upstream trajectory accuracy obligation. These results do not establish a native replay or empirical event claim."
+  },
+  "two_regime_semantics": {
+    "library_entry": "scicert.numerics.long_horizon_dynamics.verify_regime_window",
+    "request": "scicert-regime-window-request/1 requires clock_digest, response_digest, target and maximum_absolute_error. The caller pins the raw request bytes independently of the submitted report. The scicert-regime-window-report/1 packet repeats request_digest and supplies the exact target-kind report.",
+    "context": "Original clock and response documents are indexed by raw SHA-256. The clock supplies its datum and seconds (s); the response supplies a named quantity and a seven-exponent SI dimension. Each exact local decay law and bias or limit document repeats both identities. These documents declare the applicable scientific premises.",
+    "mean": "Two nonempty selected supports must be adjacent, and the second law must begin at the transition. Recompute a duration-weighted center, transient and discretization. The local mean transient is scale times initial_radius divided by (1+margin times elapsed start), multiplied by min(1,1/(margin times duration)). Use separate interval-mean bias originals.",
+    "point": "The supported endpoint uses a local decay bound at the point and its own time-indexed point bias. The report gives center and total radius.",
+    "jump": "The exact transition uses one selected left-limit document and one selected right-limit document. The report gives right center minus left center and the sum of both radii.",
+    "authority": "Accuracy and byte correspondence are checked by the host. Scientific applicability of the local laws, transient assumptions and bias or limit evidence requires independent qualification. The result establishes no invariant law, native replay, or acceptance."
+  },
+  "resources": {
+    "maximum_stages": 512,
+    "maximum_dimension": 8,
+    "maximum_events": 64,
+    "rational_input_max_bits": 4096
+  },
+  "not_established": [
+    "asymptotic or infinite-horizon convergence",
+    "event probability or observed frequency",
+    "chaotic predictability",
+    "general nonlinear or stiff dynamics",
+    "empirical or physical validation",
+    "production admission"
+  ],
+  "qualification_status": "NOT_QUALIFIED"
+}

@@ -1,0 +1,83 @@
+{
+  "format": "scicert-scientific-chain-replay-contract/0.1",
+  "profile": "scientific-chain-replay/v1",
+  "packet": {
+    "format": "scicert-scientific-chain-replay/0.1",
+    "fields": ["format", "source", "claim", "observations"],
+    "reference_fields": ["sha256", "bytes"],
+    "original_source_format": "scicert-scientific-chain/0.1",
+    "original_claim_format": "scicert-w48-scientific-chain-semantic-request/0.1",
+    "observations": "Sorted unique detached raw byte references with exact lengths."
+  },
+  "selection": {
+    "format": "scicert-scientific-chain-replay-selection/0.1",
+    "fields": ["format", "packet_sha256", "scope", "expected_scientific_sha256"],
+    "host_scope": "MODEL_CONDITIONAL_HOST_PREVIEW",
+    "native_observation_scope": "NATIVE_ORIGINAL_OBSERVATION_LINKS",
+    "native_scope": "FULL_NATIVE_SCIENTIFIC_CHAIN",
+    "expected_scientific_sha256": "Null for initial verification or an externally selected digest for exact replay."
+  },
+  "published_native_affine": {
+    "format": "scicert-scientific-chain-native-host/1",
+    "entrypoint": "scicert verify or scicert replay with --backend strict-lean, --scientific-chain-host, and --scientific-chain-host-sha256",
+    "requested_scope": "FULL_NATIVE_SCIENTIFIC_CHAIN",
+    "retained_scope": "NATIVE_PUBLISHED_AFFINE_CONDITIONAL_REPORT",
+    "host_inputs": "Independently select the exact signed GeoLean handoff, publication, formal original store, current trust original, and verifier-owned local GeoLean command, checker, registry, bundle and artifact store. The publication supplies the packet's original source, claim and observation bytes.",
+    "point_climate_proxy": "When the original source selects a proxy at the held-out forcing point, the report adds the climate-proxy acquisition row and a climate_proxy projection. Both carry the raw and canonical measurement identities. The projection also binds the exact support, time unit, time datum, point age and affine-converted interval in the model unit.",
+    "marginal_affine_forcing": "The verified-stage-error-through-affine-history/v1 profile retains the exact expanded inverse and marginal predicted bands for point observations. A selected measured window instead intersects the registered inverse-parameter domain with the signed prediction band. The result preserves the registered distinction between marginal overlap and the shared-state joint profile.",
+    "finite_joint_forcing": "The verified-stage-error-through-joint-affine-history/v2 finite profile compares forcing_transport and propagated_target in the same signed and locally checked report. It binds both forcing knots, a selected measured age window with its exact stage clips, and all shared-state world enclosures. The target projection preserves any gaps and exact empty results. Unchecked discriminator exclusions remain explicit obligations.",
+    "continuous_joint_forcing": "The verified-stage-error-through-continuous-joint-history/v3 profile compares the same forcing projection and a target report that retains each original age support, affine state range, exact mass, posterior weight and conditional target interval. It retains both the normalized disjoint union and the separate hull.",
+    "affine_discriminators": "A selected affine-inverse-parameter-bands/v1 map compares each original prediction source, error commitment, support, signed affine preimage and joint constrained domain. The uniform error statements remain model premises. The report retains a compatible world only when at least one selected component or finite parameter domain survives.",
+    "original_branch_proofs": {
+      "selection": "A signed return can select the main conditional report plus all four named original branch declarations. Each branch statement binds the publication, candidate, GeoLean revision, proof environment, original packet roles, detached observations, branch digest and report.",
+      "coverage": "The installed verifier requires the exact archived and freshly observed axiom audits for all selected branches. The fresh diagnostics must belong to the compiler execution on the exact original packet and checked proof object. Partial rosters and omitted declarations are refused.",
+      "export": "The scoped proof projection retains each original branch digest, statement identity and both named audits. It retains the independently approved GeoLean checker, registry and runner identities separately from the installed SciCert candidate."
+    },
+    "measured_native_replay": {
+      "selection": "Use scicert-scientific-chain-geolean-handoff-selection/2 with the corresponding version-two signed handoff and checked replay. Each adds objects_sha256. The referenced scicert-scientific-chain-geolean-objects/1 original binds the approved proof-environment and import-inventory digests and the exact map of module names to archived compiled-object digests.",
+      "applicability": "Select the exact expected scientific-result digest and require checked affine accuracy, all original dated and fossil measurements, and the climate-proxy original when required by the source request. Reject incomplete applicable proof coverage before claiming the full native replay scope. Retain scientific contradictions and adverse outcomes in the nested original result.",
+      "execution": "Reopen all archived modules, request a new GeoLean run with --retain-imports, and bind the approved sources to the exact ordered fresh compiler executions, method objects, per-input proof, named axioms and original scientific report. Keep fresh module bytes, compilation records and library manifest as originals. Fresh and archived compiled-object identities are recorded from their respective executions.",
+      "output": "The full native result stays OPEN with published_native_proof in training export. It retains the exact six archived proof originals, four named roles, and current proof and runner identities. Independent empirical, release and training qualification require their own evidence."
+    },
+    "authority": "A version-one affine conditional report returns the existing OPEN scoped receipt. The version-two path establishes the full requested native replay for its admitted measured profile and retains the nested scientific outcome under the adopted premises."
+  },
+  "climate_proxy_correspondence": {
+    "format": "scicert-scientific-chain-climate-proxy-correspondence/1",
+    "receipt_field": "proof_coverage.climate_proxy_correspondence",
+    "binding": "An audited projection of the owned original-observations replay matches the exact withheld climate record and original byte digest, on the same packet, selection, source, claim, scientific result, checker, registry and approved proof environment.",
+    "measurement": "Retains the exact measurement document, its canonical SHA-256, and the host's interval in the declared model unit. The original-byte decoder checks the time datum, support, age, affine centre and difference radius. The interval is the host projection of this checked correspondence.",
+    "identity": "Raw SHA-256 of the canonical correspondence receipt with its identity field omitted. Current trust must admit this identity and all referenced digests.",
+    "authority": "CONDITIONAL_ORIGINAL_CLIMATE_PROXY_CORRESPONDENCE is scoped to the selected original observation and modeled binding. Field independence, whole-chain closure and training credit remain open."
+  },
+  "conditional_target": {
+    "format": "scicert-scientific-chain-conditional-target/1",
+    "receipt_field": "proof_coverage.conditional_target",
+    "binding": "Binds the exact packet, replay selection, original source and claim, stable scientific outcome, checker and registry identities. The ordered measurement roles match the checked original acquisitions.",
+    "statement": "The named conditional theorem encloses the selected target over the declared horizon in the exact interval union. The statement preserves gaps, an empty union and the hull separately, and binds the complete checked readout by raw SHA-256.",
+    "proof": "Carries the expected theorem, premises and scope, passing input and method audits retained in the observation node, and the approved environment and proof source and object identities.",
+    "identity": "Raw SHA-256 of the canonical conditional-target receipt with its identity field omitted.",
+    "authority": "CONDITIONAL_KERNEL_OUTER_ENCLOSURE applies only under the stated model and observed-reading premises. Empirical validation, training credit and full native scientific-chain closure remain open."
+  },
+  "native_evidence_graph": {
+    "profile": "scientific-chain-conditional-target/v1",
+    "source": "Original scicert-scientific-chain-replay/0.1 packet bytes",
+    "claim": "Original replay selection bytes selecting NATIVE_ORIGINAL_OBSERVATION_LINKS",
+    "attachments": "The exact source, claim and observation originals in the packet. Each graph attachment kind is original: followed by the digest of its bytes.",
+    "scope": "Freshly checks the conditional target under the graph-pinned environment and current trust. The graph retains the scoped climate proxy correspondence from the same replay, the supporting-document identities and the exact sources of the six uncertainty channels. Plain dependency edges retain byte identities and replay order.",
+    "selected_conditional_targets": "Directly selected conditional-target nodes retain their exact scoped results.",
+    "conditional_target_dependencies": "An unselected conditional-target node reachable through dependencies of a selected node retains the same scoped result and the sorted dependent_selected_node_ids. Required conditional nodes outside those paths are replayed and retained in node_results.",
+    "reward": "Both scoped result lists carry their conditional targets and uncertainty provenance into reported_conditional_targets. The decision withholds reward with SCIENTIFIC_GRAPH_REWARD_SCOPE_OPEN. The installed training-export command returns exit status 3 for this scoped result."
+  },
+  "training_export": {
+    "reported_scientific_chain": "Retain the packet-bound scoped scientific result, original source and claim, detached observations, target and enclosure, and exact uncertainty channels. A missing channel or divergent stable report digest fails closed.",
+    "scientific_exposure": "A separately selected original training-exposure declaration and its raw SHA-256. The declaration must bind the packet and the contract generation. The full native scope requires it. A host preview can report no exposure. Selecting the declaration alone does not authenticate training lineage.",
+    "cli": "training-export --scientific-exposure PATH --scientific-exposure-sha256 SHA256. Current CLI trust and installed capture/intake reject restricted exposure and lineage references."
+  },
+  "trust": "Current host trust applies to the packet, original materials, referenced premises, acquisition content identities, build and both profile identities.",
+  "scientific_sha256": "Raw SHA-256 of the canonical original source-bound scientific outcome with resource instrumentation removed.",
+  "authority": "The host preview retains the recomputed scientific enclosure and uncertainty under its source premises. Native closure, empirical validation and training credit remain unestablished.",
+  "cli_exit": {
+    "2": "Rejected, unsupported, withdrawn or resource-limited.",
+    "3": "Completed scoped host preview, checked conditional native replay or ineligible training export."
+  }
+}

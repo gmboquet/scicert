@@ -1,0 +1,40 @@
+{
+  "format": "scicert-boundary-completion-semantics/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "kind": "OWNED_FORMAL_NUMERICAL_COMPONENT_NOT_A_PUBLIC_PACKET_PROFILE",
+  "source_bounds": "Finite rational valueEnvelope=sum_cells sum_local_nodes abs(value) and gradientEnvelope_j=sum_cells abs(gradient_j) bound actual assembled P1 values and gradient coordinates. The bounds include literal overlap sums. The actual compact essential support is the chart preimage of the closed source mesh union. No envelope, compact support or desired convergence assertion is a producer field.",
+  "representative": "Actual mollification derivatives inherit the certified weak-gradient coordinate bounds. Basis expansion and the mean value theorem give a uniform global Lipschitz constant equal to the sum of coordinate envelopes. The almost-everywhere limit is Lipschitz on a full-measure set; real Lipschitz extension supplies a continuous representative of the L2 value. Open-positive measure proves uniqueness, transfers essential bounds pointwise and derives zero values outside the interior of the compact source support, including the boundary. This is a classical existence/uniqueness result, not an executable point-evaluation profile.",
+  "chain_rule": "ScalarTransform retains an actual smooth real function F, F(0)=0 and a proved global derivative bound. The transformed L2 value is Lipschitz composition; its candidate gradient is actual deriv(F)(u)*g. Actual smooth approximations, the ordinary smooth chain rule, dominated convergence of derivative components and closedness of the weak graph prove the weak chain rule. Arbitrary producer functions, derivative labels or proof execution are not admitted through a public packet.",
+  "cutoff": "The concrete weight is smoothTransition((s/radius_n)^2-1), with radius_n=1/(n+1). The cutoff is its actual oriented integral from zero to s. The fundamental theorem gives its derivative equal to that weight, hence 0<=F_n_deriv<=1 at every scale. Both value and derivative vanish when abs(s)<=radius_n. Actual dominated convergence proves F_n(s)->s; the derivative is eventually one for s!=0.",
+  "zero_level": "Cutoff gradients converge strongly to the actual source gradient with its zero-value level erased. Cutoff values converge strongly to the original value. The derived weak chain rule and closedness make that erased field another weak gradient of the same actual value. Weak-gradient uniqueness proves it equals the original gradient, deriving zero gradient almost everywhere on the zero level. No zero-level gradient or trace-locality assertion is a certificate field.",
+  "boundary_completion": "Positive value levels of the continuous representative are compact subsets of the actual support interior. Each cutoff value and its derived weak gradient have essential support in such a level. Existing compact-interior regularization constructs their Dirichlet membership. Strong cutoff value/gradient convergence and closedness then derive actual homogeneous Dirichlet completion membership of the original boundary-touching source pair. This theorem quantifies over actual compactly supported bounded global H1 zero extensions; applying it to source P1 data discharges the membership, value and gradient obligations automatically.",
+  "energy_composition": "RationalP1Data.dirichlet is the actual constructed state on the chart preimage of the mesh-union interior, with source value and physical weak gradient. automatic_energy_radius composes it with the existing fixed-load RationalRT0Certificate, independently specified positive rational diffusion, checked physical boundary, source-derived slab/coercivity and a nonnegative rational R satisfying diffusion_inverse*residualSquared<=R^2. The conclusion bounds the energy norm of the fixed weak solution minus the actual nonzero P1 trial. No exact solution, desired membership, submitted value/gradient correspondence or integral-error majorant is an input.",
+  "examples": [
+    {
+      "dimension": 2,
+      "cells": 3,
+      "load": "1",
+      "diffusion": "1",
+      "source_value_norm_squared": "3/4",
+      "rt0_residual_squared": "51/8",
+      "energy_error_bound": "3"
+    },
+    {
+      "dimension": 3,
+      "cells": 4,
+      "load": "1",
+      "diffusion": "1",
+      "source_value_norm_squared": "16/15",
+      "rt0_residual_squared": "736/45",
+      "energy_error_bound": "5"
+    }
+  ],
+  "source_profile": null,
+  "producer_lean_execution_authorized": false,
+  "not_established": [
+    "Independent original-byte mesh, geometry, nodal values, load/material, complete facet matching, boundary and flux decoders with public common scientific roots.",
+    "Executable continuous point/trace evaluation, certified convolution/cutoff evaluators, quantitative approximation rates and practical default/large-input capacity.",
+    "Variable/tensor materials, mixed/inhomogeneous boundaries, higher-order fields, reconstruction/quadrature/geometry-error channels, dual outputs, refinement and uniform solver/statistical-family roots.",
+    "Independent physical-domain/unit/frame interpretation, actual execution conformance, physical validation, independent production admission and full-project completion."
+  ]
+}

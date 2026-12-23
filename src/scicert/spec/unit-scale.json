@@ -1,0 +1,43 @@
+{
+  "format": "scicert-unit-scale-contract/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "profile": "unit-scale/v1",
+  "claim_format": "scicert-unit-scale-claim/0.1",
+  "claim_fields": [
+    "format",
+    "bases",
+    "dimension",
+    "lower",
+    "upper"
+  ],
+  "witness_fields": [
+    "degree",
+    "powers"
+  ],
+  "dimension_contract": "scientific-context.json",
+  "meaning": "All seven rational unit bases are positive. The actual real scale is their product raised to the declared rational exponents; it lies between the requested rational lower and upper bounds. Target scale is independent of root witnesses and requested enclosures.",
+  "root_witness": "A strictly positive natural degree times every dimension exponent equals the corresponding supplied integer power. Exact rational product/power inequalities certify the nonnegative-root enclosure.",
+  "bounds": {
+    "vector_length": 7,
+    "rational_bits": "min(input_integer_bits,256)",
+    "degree": [
+      0,
+      4096
+    ],
+    "integer_powers": [
+      -4096,
+      4096
+    ],
+    "semantic_degree_strictly_positive": true,
+    "semantic_unit_bases_strictly_positive": true,
+    "semantic_bounds_nonnegative": true
+  },
+  "arithmetic": "Host exponentiation checks intermediate fractions against the arithmetic budget. Independent native finite checks use exact rationals and existing heartbeat/stack/time caps; exhausted resources are not certified mathematical rejections or admitted capacity.",
+  "common_semantics": "DimensionSource and core.dimensions own the shared rational-vector grammar; UnitScales defines positive-real scales, reading conversion, magnitude readings and coherent derived scales. UnitScale supplies a reusable source certificate and measure-generic interval-coverage transport.",
+  "not_established": [
+    "Empirical unit calibration or physical coordinate/measure transport.",
+    "Finite-IEEE execution or production capacity for every grammar-bounded exponent.",
+    "Production admission and full project completion."
+  ],
+  "production_admitted": false
+}

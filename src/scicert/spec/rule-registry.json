@@ -1,0 +1,258 @@
+[
+  {
+    "id": "assume/v1",
+    "conclusion_constructor": "assumption.statement",
+    "certificate_premises": "None",
+    "semantic_checks": "Return the referenced statement and add exactly the assumption digest to A. No empirical authority is inferred.",
+    "theorem_obligation": "Logical assumption introduction",
+    "implementation_status": "EXACT_REPLAY_IMPLEMENTED; STRICT_SHARED_DAG_IMPLEMENTED_LOCAL_TESTS",
+    "failure_codes": [
+      "TYPE_MISMATCH",
+      "STATEMENT_MISMATCH",
+      "PREMISE_NOT_ACCEPTED",
+      "WITNESS_INVALID",
+      "RESOURCE_LIMIT"
+    ],
+    "schema": "rule-witness-schemas.json#assume/v1"
+  },
+  {
+    "id": "cut/v1",
+    "conclusion_constructor": "source.conclusion",
+    "certificate_premises": "source; replacement",
+    "semantic_checks": "Require replacement.conclusion == assumption.statement. Output the source proposition. Compute A=(A_source minus assumption) union A_replacement, including the replacement assumption itself if still used.",
+    "theorem_obligation": "Implication application with dependency preservation",
+    "implementation_status": "EXACT_REPLAY_IMPLEMENTED; STRICT_SHARED_DAG_IMPLEMENTED_LOCAL_TESTS",
+    "failure_codes": [
+      "TYPE_MISMATCH",
+      "STATEMENT_MISMATCH",
+      "PREMISE_NOT_ACCEPTED",
+      "WITNESS_INVALID",
+      "RESOURCE_LIMIT"
+    ],
+    "schema": "rule-witness-schemas.json#cut/v1"
+  },
+  {
+    "id": "spd-gershgorin/v1",
+    "conclusion_constructor": "matrix_stable(A,s)",
+    "certificate_premises": "None",
+    "semantic_checks": "Require finite square rational CSR, exact symmetry, s>0 and a_ii - sum_(j!=i)|a_ij| >= s for every row. The generated conclusion is a lower bound on the Euclidean singular value for the exact stored matrix.",
+    "theorem_obligation": "Gershgorin/symmetric positivity and norm lower bound",
+    "implementation_status": "EXACT_REPLAY_IMPLEMENTED; STRICT_SHARED_DAG_IMPLEMENTED_LOCAL_TESTS",
+    "failure_codes": [
+      "TYPE_MISMATCH",
+      "STATEMENT_MISMATCH",
+      "PREMISE_NOT_ACCEPTED",
+      "WITNESS_INVALID",
+      "RESOURCE_LIMIT"
+    ],
+    "schema": "rule-witness-schemas.json#spd-gershgorin/v1"
+  },
+  {
+    "id": "linear-residual/v1",
+    "conclusion_constructor": "vector_error(M,v,b,r/s)",
+    "certificate_premises": "stability",
+    "semantic_checks": "Require stable matrix exactly M.operator, vectors in the same space, rhs b exactly the specified input RHS, r>=0; check sum_i(b_i-(Av)_i)^2 <= r^2 by exact rational arithmetic. The model equation at this b has a unique solution u; conclude ||u-v||_2 <= r/s.",
+    "theorem_obligation": "Inverse stability times residual",
+    "implementation_status": "EXACT_REPLAY_IMPLEMENTED; STRICT_SHARED_DAG_IMPLEMENTED_LOCAL_TESTS",
+    "failure_codes": [
+      "TYPE_MISMATCH",
+      "STATEMENT_MISMATCH",
+      "PREMISE_NOT_ACCEPTED",
+      "WITNESS_INVALID",
+      "RESOURCE_LIMIT",
+      "STABILITY_LOWER"
+    ],
+    "schema": "rule-witness-schemas.json#linear-residual/v1"
+  },
+  {
+    "id": "coordinate-qoi/v1",
+    "conclusion_constructor": "qoi_error(M,v,b,j,e)",
+    "certificate_premises": "solution_bound",
+    "semantic_checks": "Require j == M.coordinate and j<dimension; model, candidate and RHS match the solution-bound statement. Require e>=r/s. Coordinate projection is 1-Lipschitz in Euclidean norm.",
+    "theorem_obligation": "Coordinate error bounded by vector norm",
+    "implementation_status": "EXACT_REPLAY_IMPLEMENTED; STRICT_SHARED_DAG_IMPLEMENTED_LOCAL_TESTS",
+    "failure_codes": [
+      "TYPE_MISMATCH",
+      "STATEMENT_MISMATCH",
+      "PREMISE_NOT_ACCEPTED",
+      "WITNESS_INVALID",
+      "RESOURCE_LIMIT"
+    ],
+    "schema": "rule-witness-schemas.json#coordinate-qoi/v1"
+  },
+  {
+    "id": "bernoulli-enclosure/v1",
+    "conclusion_constructor": "pointwise_enclosure(M,v,e)",
+    "certificate_premises": "qoi_bound",
+    "semantic_checks": "Require M.input_support == [0/1,1/1], candidate coefficient v, QoI-bound RHS == M.rhs_coefficient and e>=its bound. For x=0 use exact zero; x=1 use coordinate interval intersected with the proved model range. The model-range premise must be proved: this first profile checks an exact rational solution for the unit RHS and both support values.",
+    "theorem_obligation": "Linearity and finite support cases",
+    "implementation_status": "EXACT_REPLAY_IMPLEMENTED; STRICT_SHARED_DAG_IMPLEMENTED_LOCAL_TESTS",
+    "failure_codes": [
+      "TYPE_MISMATCH",
+      "STATEMENT_MISMATCH",
+      "PREMISE_NOT_ACCEPTED",
+      "WITNESS_INVALID",
+      "RESOURCE_LIMIT"
+    ],
+    "schema": "rule-witness-schemas.json#bernoulli-enclosure/v1"
+  },
+  {
+    "id": "exp-lower/v1",
+    "conclusion_constructor": "exp_lower(z,L)",
+    "certificate_premises": "None",
+    "semantic_checks": "Require z>=0, degree in [0,4096], L rational. Sum z^k/k! for k=0..degree exactly; require sum>=L. This is a lower bound on exp(z), never a floating approximation claim.",
+    "theorem_obligation": "Nonnegative exponential series truncation",
+    "implementation_status": "EXACT_REPLAY_IMPLEMENTED; STRICT_SHARED_DAG_IMPLEMENTED_LOCAL_TESTS",
+    "failure_codes": [
+      "TYPE_MISMATCH",
+      "STATEMENT_MISMATCH",
+      "PREMISE_NOT_ACCEPTED",
+      "WITNESS_INVALID",
+      "RESOURCE_LIMIT"
+    ],
+    "schema": "rule-witness-schemas.json#exp-lower/v1"
+  },
+  {
+    "id": "bounded-mean/v1",
+    "conclusion_constructor": "mean_coverage(E,P)",
+    "certificate_premises": "pointwise_enclosure; tail",
+    "semantic_checks": "Require identical model, E and procedure; N>0, 0<delta<1, h>=0, a<b, support theorem and pointwise bound. Require tail proves exp_lower(2*N*h^2/(b-a)^2, 2/delta) or a stronger L. C(D)=[mean(lower(D))-h,mean(upper(D))+h]. Conclusion quantifies every theta in [0,1] under Bernoulli(theta)^N. P uses fixed N and total fallback.",
+    "theorem_obligation": "Two-sided Hoeffding plus enclosure monotonicity",
+    "implementation_status": "EXACT_REPLAY_IMPLEMENTED; STRICT_SHARED_DAG_IMPLEMENTED_LOCAL_TESTS",
+    "failure_codes": [
+      "TYPE_MISMATCH",
+      "STATEMENT_MISMATCH",
+      "PREMISE_NOT_ACCEPTED",
+      "WITNESS_INVALID",
+      "RESOURCE_LIMIT"
+    ],
+    "schema": "rule-witness-schemas.json#bounded-mean/v1"
+  },
+  {
+    "id": "coverage-event/v1",
+    "conclusion_constructor": "event_failure_upper(Ev,delta)",
+    "certificate_premises": "coverage",
+    "semantic_checks": "Require coverage concludes mean_coverage(E,P). Require event == canonical model-membership event constructed from that E/P, including parameter-scope statement and unconditional context. Output the exact procedure delta.",
+    "theorem_obligation": "Definition unfolding of procedure coverage",
+    "implementation_status": "EXACT_REPLAY_IMPLEMENTED; STRICT_SHARED_DAG_IMPLEMENTED_LOCAL_TESTS",
+    "failure_codes": [
+      "TYPE_MISMATCH",
+      "STATEMENT_MISMATCH",
+      "PREMISE_NOT_ACCEPTED",
+      "WITNESS_INVALID",
+      "RESOURCE_LIMIT"
+    ],
+    "schema": "rule-witness-schemas.json#coverage-event/v1"
+  },
+  {
+    "id": "event-union/v1",
+    "conclusion_constructor": "joint_event_failure_upper(sorted unique event refs, alpha)",
+    "certificate_premises": "Every input atom.bound_certificate",
+    "semantic_checks": "Check each atom bound certificate has exact event_failure_upper(atom.event,atom.delta) conclusion. All events have identical experiment, parameter_scope and conditioning. Group identical event digests; choose smallest delta, tie-break by certificate digest; selected premise closures only. alpha=min(1,sum selected deltas). Output conjunction of sorted unique success events.",
+    "theorem_obligation": "Finite union bound on complements",
+    "implementation_status": "EXACT_REPLAY_IMPLEMENTED; STRICT_SHARED_DAG_IMPLEMENTED_LOCAL_TESTS",
+    "failure_codes": [
+      "TYPE_MISMATCH",
+      "STATEMENT_MISMATCH",
+      "PREMISE_NOT_ACCEPTED",
+      "WITNESS_INVALID",
+      "RESOURCE_LIMIT"
+    ],
+    "schema": "rule-witness-schemas.json#event-union/v1"
+  },
+  {
+    "id": "event-implication/v1",
+    "conclusion_constructor": "event_failure_upper(destination,delta_source)",
+    "certificate_premises": "source.bound_certificate; implication",
+    "semantic_checks": "Require identical joint-law indices. Source atom is a success event E, destination F. Require implication proves event_inclusion(E,F), universally over parameter scope. Then P(F complement)<=P(E complement)<=delta.",
+    "theorem_obligation": "Probability monotonicity",
+    "implementation_status": "EXACT_REPLAY_IMPLEMENTED; STRICT_SHARED_DAG_IMPLEMENTED_LOCAL_TESTS",
+    "failure_codes": [
+      "TYPE_MISMATCH",
+      "STATEMENT_MISMATCH",
+      "PREMISE_NOT_ACCEPTED",
+      "WITNESS_INVALID",
+      "RESOURCE_LIMIT"
+    ],
+    "schema": "rule-witness-schemas.json#event-implication/v1"
+  },
+  {
+    "id": "physical-transport/v1",
+    "conclusion_constructor": "physical_mean_coverage(P,T,d)",
+    "certificate_premises": "coverage",
+    "semantic_checks": "Require coverage is mean_coverage(E,P); discrepancy assumption statement is exactly mean_discrepancy(E.model,T,d), same units and domain, d>=0. Add that assumption to A. Shift both endpoints by d outward. A warrant is not required for the conditional theorem, but is required by physical qualification policy.",
+    "theorem_obligation": "Triangle inequality plus uniform discrepancy premise",
+    "implementation_status": "EXACT_REPLAY_IMPLEMENTED; STRICT_SHARED_DAG_IMPLEMENTED_LOCAL_TESTS",
+    "failure_codes": [
+      "TYPE_MISMATCH",
+      "STATEMENT_MISMATCH",
+      "PREMISE_NOT_ACCEPTED",
+      "WITNESS_INVALID",
+      "RESOURCE_LIMIT"
+    ],
+    "schema": "rule-witness-schemas.json#physical-transport/v1"
+  },
+  {
+    "id": "false-accept/v1",
+    "conclusion_constructor": "false_acceptance_upper(coverage,threshold,delta)",
+    "certificate_premises": "coverage",
+    "semantic_checks": "Require a model or physical mean coverage theorem with same procedure. Accept only if its realized upper endpoint <= tau. For each admissible target above tau, acceptance implies coverage failure. Conclude unconditional false-acceptance probability <=delta under that theorem assumptions, not P(false|accepted).",
+    "theorem_obligation": "Event inclusion of false acceptance in noncoverage",
+    "implementation_status": "EXACT_REPLAY_IMPLEMENTED; STRICT_SHARED_DAG_IMPLEMENTED_LOCAL_TESTS",
+    "failure_codes": [
+      "TYPE_MISMATCH",
+      "STATEMENT_MISMATCH",
+      "PREMISE_NOT_ACCEPTED",
+      "WITNESS_INVALID",
+      "RESOURCE_LIMIT"
+    ],
+    "schema": "rule-witness-schemas.json#false-accept/v1"
+  },
+  {
+    "id": "nonempty-bernoulli/v1",
+    "conclusion_constructor": "parameter_class_nonempty(E)",
+    "certificate_premises": "None",
+    "semantic_checks": "Require theta witness in [0,1]. Witness shows the formal statistical parameter class is inhabited. It does not show the intended physical world satisfies the sampling or discrepancy model.",
+    "theorem_obligation": "Existential introduction",
+    "implementation_status": "EXACT_REPLAY_IMPLEMENTED; STRICT_SHARED_DAG_IMPLEMENTED_LOCAL_TESTS",
+    "failure_codes": [
+      "TYPE_MISMATCH",
+      "STATEMENT_MISMATCH",
+      "PREMISE_NOT_ACCEPTED",
+      "WITNESS_INVALID",
+      "RESOURCE_LIMIT"
+    ],
+    "schema": "rule-witness-schemas.json#nonempty-bernoulli/v1"
+  },
+  {
+    "id": "nonempty-compartment-box/v1",
+    "conclusion_constructor": "compartment_domain_nonempty/v1(domain)",
+    "certificate_premises": "None",
+    "semantic_checks": "Read the original SciCert source, pinned source dependencies, adopted request, model and forcing schedule referenced by the domain. Require the selected source binding, request and compartment profile, and an admissible Cartesian product of initial inventories and stage rates. Construct one allowed initial inventory and forcing history over the complete requested window. An outer bound can contain physically or jointly inadmissible points and supplies no inhabitant by itself.",
+    "theorem_obligation": "Existence of a trajectory over the complete adopted horizon. For the direct discrete subset, decode the source, request, model and forcing bytes and prove a lower-corner trajectory reaches the declared vector of final inventories.",
+    "implementation_status": "EXACT_RATIONAL_HOST_REPLAY; PARTIAL_ORIGINAL_BYTE_KERNEL_REPLAY",
+    "failure_codes": [
+      "TYPE_MISMATCH",
+      "STATEMENT_MISMATCH",
+      "PREMISE_NOT_ACCEPTED",
+      "WITNESS_INVALID",
+      "RESOURCE_LIMIT"
+    ],
+    "schema": "rule-witness-schemas.json#nonempty-compartment-box/v1"
+  },
+  {
+    "id": "compartment-memory-error/v1",
+    "conclusion_constructor": "compartment_reduction_error/v1(domain)",
+    "certificate_premises": "None",
+    "semantic_checks": "Read the bound source, request, transfer matrix and forcing stages. Check the discrete Cartesian input domain and horizon. Compare the full and finite-memory retained trajectories at every knot under the same admissible inputs.",
+    "theorem_obligation": "Bound the absolute target error for every rational input history across the adopted discrete horizon. Decode the full transfer matrix, original named retained partition, observed retained target, finite hidden-memory length and inflow boxes. Compare against the complete full-network recurrence.",
+    "implementation_status": "EXACT_RATIONAL_HOST_REPLAY; PARTIAL_ORIGINAL_BYTE_KERNEL_REPLAY",
+    "schema": "rule-witness-schemas.json#compartment-memory-error/v1",
+    "failure_codes": [
+      "COMPARTMENT_DOMAIN_SOURCE",
+      "COMPARTMENT_REDUCTION_COUNTEREXAMPLE",
+      "UNRESOLVED_OBLIGATION",
+      "RESOURCE_LIMIT"
+    ]
+  }
+]

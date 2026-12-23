@@ -1,0 +1,9 @@
+{
+  "format": "scicert-thermoelastic-full-field-joint-certificate/0.1",
+  "discrete_format": "scicert-thermoelastic-full-field-certificate/0.1",
+  "model": "two-way-full-field-p1-algebraic-and-continuum/v1",
+  "assembly": "The transfer is the identity on all free temperature degrees of freedom. Thermal feedback and mechanical thermal load use the same consistent P1 mass and component directions as the continuum full-field L2 coupling. Fixed displacement and fixed temperature coupling contributions are moved to their respective right-hand sides.",
+  "compatibility": "Cellwise thermal and mechanical base loads are integrated exactly and must equal the supplied nodal base-load vectors. The joint checker reconstructs the same full nodal candidate for algebraic and continuum verification.",
+  "results": "The algebraic checker returns small-gain Euclidean error enclosures for the discrete coupled equations. The continuum checker independently returns frozen-source residuals, cross-field transport gains and total energy-error bounds. The transfer candidate residual is zero by construction, not omitted from checking.",
+  "scope": "This is a compatible algebraic and total continuum certificate for the declared linear full-field system. It neither solves nor corrects either system and does not establish pointwise error, nonlinear-contact accuracy or physical validation."
+}

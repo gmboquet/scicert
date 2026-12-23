@@ -1,0 +1,22 @@
+{
+  "format": "scicert-uniform-box-contract/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "carrier": "scicert-proof-program/0.5",
+  "atom_profile": "uniform-box-mean/v1",
+  "claim_format": "scicert-uniform-box-mean-claim/0.1",
+  "claim_fields": ["format", "base", "law"],
+  "law_fields": ["kind"],
+  "law_kind": "continuous-uniform-box/v1",
+  "law_semantics": "Pushforward of independent Lebesgue U[0,1] coordinates by theta_k=lower_k+(upper_k-lower_k)*u_k, into the exact model's ordered closed parameter box",
+  "degenerate_axes": "lower=upper is permitted and yields a constant coordinate; lower>upper is rejected",
+  "sampling_semantics": "The n-fold independent product of the entire input-vector law, not n reused or correlated vectors",
+  "target_semantics": "Typed expectation of the exact model output under that law; the output type may be a difference or an affine point",
+  "target_excludes": ["candidate coefficients", "solver witnesses", "numerical radius", "statistical count", "reported radius", "risk"],
+  "application_rule": {"method": "uniform-box-mean/v1", "premises": ["source"], "guards": ["source is an affine-mean/v1 atom", "source claim equals base exactly", "base.family.model.Valid"], "effects": "Preserve every active mathematical assumption of source"},
+  "soundness": "SciCert.Statistics.UniformBox.compose",
+  "source_decoder": "SciCert.Statistics.UniformBoxSource.claim?",
+  "source_binding": "Independent owned Lean decoding of original program and request bytes; exact model and law tag retained",
+  "proved_properties": ["probability normalization and nonzero input law", "nonatomic Lebesgue base law", "singleton-axis behavior", "measurable exact input transform and exact model output", "integrability of exact model output under every finite input measure", "target independent of existence/uniqueness proof choices", "independence and common expectation under the concrete product law", "coverage with all mathematical sampling premises discharged", "reported uniform numerical bounds bound to the requested specialized root"],
+  "identity_scope": "Host SHA256 addresses law kind plus ordered box, and target kind plus exact model identity plus law identity. Digests identify bytes; mathematical coverage is established by the kernel theorem, not the digest.",
+  "not_established": ["physical input-law adequacy", "actual acquisition or PRNG conformance", "recorded-data equality", "realized target membership", "spatial or temporal dependence", "parameter-dependent operators", "nonlinear model coverage", "physical or continuum qualification", "release admission"]
+}

@@ -1,0 +1,22 @@
+{
+  "format": "scicert-mesh-variational-semantics/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "kind": "OWNED_FORMAL_NUMERICAL_COMPONENT_NOT_A_PUBLIC_PACKET_PROFILE",
+  "coordinates": "For D=d+1, chart maps product-coordinate Point d to finite coordinate arrays by cons. Its inverse separates the first coordinate from the tail. The continuous linear equivalence preserves actual product Lebesgue measure. This is not an isometry from the array supremum norm to the Euclidean vector norm.",
+  "pairing": "The chain rule and finite coordinate expansion prove df(chart_inverse)(q)=inner(toVector(q),smoothGradient(f)). The vector conversion uses the actual Euclidean continuous linear equivalence. Actual scalar and vector L2 representatives, not labels, are transported through the measure-preserving chart.",
+  "norms": "The squared transported flux norm is the actual whole-space Lebesgue integral of sum_j q_j^2. The squared source norm is the actual integral of s^2. For positive constant diffusion k, normalizedFlux=q/sqrt(k), so its squared norm is k^(-1)*integral(sum_j q_j^2). The assembled fields are zero outside the closed mesh union, up to seams of measure zero.",
+  "equilibrium": "WeakDivergenceOn(Omega,q,-s), together with actual global L2 membership, derives inner(q,gradient(v))=inner(s,value(v)) on every raw compact smooth Dirichlet graph test. Test support and vanishing derivatives justify passing from the restricted domain integral to the global integral. Equality of bounded functionals extends through the actual dense graph completion. No exact solution, sampled-test assertion or supplied equilibrium-functional equality is accepted as a premise of this construction.",
+  "mesh_target": "The domain is chart_inverse(interior(actual union of cells)). The separated mesh, positive constant scalar diffusion and independently prescribed rational cell loads define the Dirichlet problem. The problem contains no trial candidate, flux data, slab or stability witness. Finite exact vertex enclosures supply an open slab after padding by one on each side; the existing Poincare theorem derives coercivity and Lax-Milgram gives the unique graph-space solution. Different valid slab witnesses define the same target.",
+  "mesh_certificate": "Existing MeshBoundary geometry and finite rational RT0 interface trace checks, with J_i*s_i+D*b_i=0 for the prescribed load, derive actual distributional balance. Global L2 membership and coordinate transport then construct Variational.Equilibrated for the weighted gradient G=sqrt(k)*gradient of that same fixed problem.",
+  "energy": "For the unique model-defined solution u and every actual Dirichlet graph-space trial v, norm(G(u-v)) <= norm(q/sqrt(k)-G(v)). The zero-trial specialization bounds norm(G(u)) by a nonnegative radius r when the actual scalar integral k^(-1)*integral(sum_j q_j^2) <= r^2 is proved. This last integral bound is still a mathematical premise; this component supplies no public finite moment certificate decoder.",
+  "units": "Coordinates and material are normalized real quantities. Scientific dimensions, frames and physical normalization must be supplied by later source-bound interpretation rules; they are not inferred from these Lean types.",
+  "source_profile": null,
+  "producer_lean_execution_authorized": false,
+  "not_established": [
+    "independent original-byte geometry, material, pair-table, boundary-witness, flux, load and candidate decoding or public FEM roots",
+    "automatic piecewise P1 trial and weak-gradient membership in the actual homogeneous Dirichlet completion",
+    "finite computable RT0 residual norm and radius recipes composed with original source data",
+    "variable or tensor materials, non-equilibrated loads, higher-order fluxes, mixed or inhomogeneous boundaries, full dual-QoI and refinement certificates",
+    "independent physical-domain coverage, scientific dimensional interpretation, empirical validation or production admission"
+  ]
+}

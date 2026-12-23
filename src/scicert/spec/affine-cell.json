@@ -1,0 +1,24 @@
+{
+  "format": "scicert-affine-cell-semantics/0.1",
+  "status": "EXPERIMENTAL_NOT_ADMITTED",
+  "kind": "OWNED_FORMAL_NUMERICAL_COMPONENT_NOT_A_PUBLIC_PACKET_PROFILE",
+  "cell": "Cell n contains an actual origin b, actual edge matrix A and a proof det(A)!=0. Its map is T(x)=b+A*x, inverse is the derived affine inverse, and domain is the actual image of the reference simplex. It contains no independently supplied volume/Jacobian or exact solution.",
+  "vertices": "The edge matrix is derived columnwise as vertex(j+1)-vertex(0). The constructor proves every reconstructed vertex equals the supplied vertex. Rational vertices derive actual real geometry by exact casts, including determinant and absolute-Jacobian correspondence.",
+  "jacobian": "J=abs(det(A))>0 is derived from actual geometry. Pushed Lebesgue measure scales by 1/J. Actual cell set integrals satisfy integral_cell(f)=J*integral_reference(f composed T). Cell volume is J/n!, including reflected cells.",
+  "polynomial": "For the actual inverse-coordinate polynomial p(T^-1(y)), the integral is J times the exact rational polynomial moment, and its squared integral is J times the all-cross-term squared moment. A nonnegative radius and the exact rational inequality J_rat*squaredMoment<=radius^2 yield the physical-cell local L2 bound.",
+  "gradient": "The actual Frechet chain rule derives gradient(f composed T)=transpose(A)*gradient(f) composed T. Cartesian gradient here is the coordinate array of actual partial derivatives; no norm or physical unit is inferred from an array label.",
+  "piola": "The contravariant flux is Q(y)=J^-1*A*q(T^-1(y)). Its pairing with actual scalar derivatives, multiplied by J, equals the reference pairing with the pulled scalar function. The derived physical-cell Green identity identifies the transported weak divergence as J^-1*div(q) composed T^-1 and retains every parameterized facet term.",
+  "conormal": "Reference conormals are continuous linear functionals. Physical conormal is J*normal composed A^-1. Its pairing with a Piola flux is exactly the reference pairing. Applied to actual affine displacements it is J times the reference normal displacement. Standard bottom/top facets have negative apex-side value -J, proving outward orientation.",
+  "finite_normal_check": "A candidate continuous linear normal equals the derived conormal exactly when it agrees on every actual transformed coordinate basis vector: candidate(A*e_j)=J*normal(e_j). A coefficient-array covector has its actual dot-product denotation. This is a finite geometry-bound equality, not an inverse-height-normal label.",
+  "coordinates": "Geometric coordinates and scalar norms are interpreted in the declared normalized chart. Scientific dimensions, frames, physical quantity maps and physical adequacy require their explicit separate interpretations. Geometric integrals are not normalized probability expectations.",
+  "source_profile": null,
+  "producer_lean_execution_authorized": false,
+  "not_established": [
+    "independent original-byte vertex/mesh/polynomial packet decoding or public FEM source roots",
+    "actual mesh partitions, facet null sets and paired-face parameterization/normal correspondence",
+    "global interface cancellation, H(div) gluing and source-equilibrated reliability",
+    "actual P1 candidate membership and domain-restricted trace/zero-extension equivalence",
+    "complete global numerical/dual-QoI error-channel composition and refinement/convergence",
+    "actual floating execution, physical validation, independent review or production admission"
+  ]
+}
